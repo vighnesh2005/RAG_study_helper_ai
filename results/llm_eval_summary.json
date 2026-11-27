@@ -1,0 +1,60 @@
+{
+  "provider": "ollama",
+  "model": "qwen3:4b",
+  "budget": 2000,
+  "n_questions": 16,
+  "systems": {
+    "full_file_grep": {
+      "det_correct": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "judge_correct": {
+        "mean": 0.0625,
+        "ci_low": 0.0,
+        "ci_high": 0.1875
+      },
+      "tokens_sent": {
+        "mean": 1964.0,
+        "ci_low": 1935.4344,
+        "ci_high": 1988.8781
+      }
+    },
+    "dense_snapshot": {
+      "det_correct": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "judge_correct": {
+        "mean": 0.0625,
+        "ci_low": 0.0,
+        "ci_high": 0.1891
+      },
+      "tokens_sent": {
+        "mean": 1883.1875,
+        "ci_low": 1792.0656,
+        "ci_high": 1948.5703
+      }
+    },
+    "versionrag": {
+      "det_correct": {
+        "mean": 0.5,
+        "ci_low": 0.25,
+        "ci_high": 0.75
+      },
+      "judge_correct": {
+        "mean": 0.5625,
+        "ci_low": 0.3125,
+        "ci_high": 0.8125
+      },
+      "tokens_sent": {
+        "mean": 1976.5,
+        "ci_low": 1964.0625,
+        "ci_high": 1987.6906
+      }
+    }
+  },
+  "elapsed_sec": 1082.11
+}

@@ -1,0 +1,91 @@
+{
+  "n_questions": 80,
+  "budget": 2000,
+  "systems": {
+    "full_file_grep": {
+      "sym_recall": {
+        "mean": 0.7375,
+        "ci_low": 0.6375,
+        "ci_high": 0.825
+      },
+      "exact_version": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "answer_correct": {
+        "mean": 0.1,
+        "ci_low": 0.0375,
+        "ci_high": 0.175
+      }
+    },
+    "dense_snapshot": {
+      "sym_recall": {
+        "mean": 0.675,
+        "ci_low": 0.5625,
+        "ci_high": 0.775
+      },
+      "exact_version": {
+        "mean": 0.025,
+        "ci_low": 0.0,
+        "ci_high": 0.0625
+      },
+      "answer_correct": {
+        "mean": 0.1125,
+        "ci_low": 0.05,
+        "ci_high": 0.1875
+      }
+    },
+    "bm25_only": {
+      "sym_recall": {
+        "mean": 0.7875,
+        "ci_low": 0.7,
+        "ci_high": 0.875
+      },
+      "exact_version": {
+        "mean": 0.0125,
+        "ci_low": 0.0,
+        "ci_high": 0.0375
+      },
+      "answer_correct": {
+        "mean": 0.15,
+        "ci_low": 0.075,
+        "ci_high": 0.2375
+      }
+    },
+    "versionrag": {
+      "sym_recall": {
+        "mean": 0.9125,
+        "ci_low": 0.85,
+        "ci_high": 0.975
+      },
+      "exact_version": {
+        "mean": 0.6125,
+        "ci_low": 0.5,
+        "ci_high": 0.7125
+      },
+      "answer_correct": {
+        "mean": 0.575,
+        "ci_low": 0.4625,
+        "ci_high": 0.6875
+      }
+    },
+    "ablation_no_lineage": {
+      "sym_recall": {
+        "mean": 0.925,
+        "ci_low": 0.8625,
+        "ci_high": 0.975
+      },
+      "exact_version": {
+        "mean": 0.475,
+        "ci_low": 0.3625,
+        "ci_high": 0.5875
+      },
+      "answer_correct": {
+        "mean": 0.575,
+        "ci_low": 0.4625,
+        "ci_high": 0.675
+      }
+    }
+  }
+}

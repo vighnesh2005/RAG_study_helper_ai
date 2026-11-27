@@ -1,0 +1,14 @@
+node_modules
+venv
+.env
+data/
+__pycache__/
+*.py[cod]
+*.sqlite
+*.db
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.toc
