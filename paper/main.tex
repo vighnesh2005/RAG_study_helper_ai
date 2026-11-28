@@ -1,4 +1,7 @@
-\documentclass[sigconf,nonacm]{acmart}
+%%
+%% This is file `GenAI_IIITDM2026.tex', based on the provided IIITDM ACM sigconf template.
+%%
+\documentclass[sigconf]{acmart}
 
 \AtBeginDocument{%
   \providecommand\BibTeX{{%
@@ -10,10 +13,6 @@
 \usepackage{float}
 \usepackage{placeins}
 \usepackage{balance}
-
-\settopmatter{printacmref=false}
-\renewcommand\footnotetextcopyrightpermission[1]{}
-\pagestyle{plain}
 
 \begin{document}
 \sloppy
@@ -54,11 +53,13 @@ We introduce \textbf{ChronoGraphRAG}, a progressive, token-budgeted code retriev
 We evaluate ChronoGraphRAG using \texttt{jinaai/\allowbreak jina-embeddings-\allowbreak v2-base-code} (768-d), \texttt{BM25Okapi}, and four local GPU models on an RTX~3050 (4\,GB VRAM)---\texttt{gemma4:e4b}, \texttt{gemma3:4b}, \texttt{qwen3:4b}, and \texttt{qwen2.5-coder:3b}---across 955 commits of five permissive Python libraries (\texttt{click}, \texttt{flask}, \texttt{httpx}, \texttt{requests}, \texttt{rich}) and 30 real GitHub issues from SWE-bench Lite. Across 2k-token budgets, ChronoGraphRAG achieves \textbf{91.1\%} exact-version accuracy (\textbf{93.3\%} answer correctness) vs.\ \textbf{0.0--1.7\%} for snapshot baselines, raises multi-function cluster full-hit rate from \textbf{34.0\%} to \textbf{48.0\%}, saves \textbf{87.93\%} cumulative tokens via caching, and multiplies downstream local LLM accuracy across all four SLM families.
 
 \section{Related Works}
-Token efficiency in agentic AI and repository-level code RAG has converged around three research threads (summarized against ChronoGraphRAG in Table~\ref{tab:lit_survey}):
+Token efficiency in agentic AI and repository-level code RAG spans three research threads across 20+ recent NLP, ML, and systems works (summarized against ChronoGraphRAG in Table~\ref{tab:lit_survey}):
 
-\textbf{Token-Efficient Agentic RAG \& Compression.} Multi-step agents accumulate heavy token overhead across iterative retrieval turns. \emph{LLMLingua} (EMNLP 2023)~\cite{jiang2023llmlingua} introduces coarse-to-fine perplexity-based prompt compression for black-box LLMs, while \emph{TERAG}~\cite{xiao2025terag} reduces graph construction and query costs via lightweight entity extraction paired with Personalized PageRank (PPR). Extending PPR into multi-turn reasoning, \emph{TeaRAG}~\cite{zhang2025tearag} jointly compresses retrieved graph triplets and trims reasoning steps via Iterative Process-aware DPO. \emph{Graph-R1} (ICML 2025)~\cite{luo2025graphr1} optimizes multi-turn agentic retrieval over structured knowledge graphs via end-to-end reinforcement learning to penalize redundant hops, and \emph{A-RAG}~\cite{du2026arag} exposes hierarchical keyword, semantic, and chunk-read interfaces so agents dynamically scale test-time context. Unlike text-centric knowledge graphs, source code breaks under lossy perplexity pruning and demands exact syntax, symbol boundaries, and git diff fidelity.
+\textbf{Token-Efficient Agentic RAG \& Context Compression.} Feeding verbose context degrades reasoning via position bias (\emph{Lost in the Middle}, TACL 2024~\cite{liu2024lost}). \emph{LLMLingua} (EMNLP 2023)~\cite{jiang2023llmlingua} and \emph{LongLLMLingua} (ACL 2024)~\cite{jiang2024longllmlingua} prune surface tokens via perplexity and question-aware key-term scoring, while \emph{TERAG}~\cite{xiao2025terag} reduces graph construction and query cost via Personalized PageRank (PPR). Extending PPR into multi-turn reasoning, \emph{TeaRAG}~\cite{zhang2025tearag} compresses retrieved graph triplets via Iterative Process-aware DPO. \emph{Graph-R1} (ICML 2025)~\cite{luo2025graphr1} trains multi-turn knowledge-graph agents with reinforcement learning to curb redundant hops, and \emph{A-RAG}~\cite{du2026arag} exposes hierarchical keyword, semantic, and chunk-read interfaces. Unlike prose, source code breaks under lossy perplexity pruning and demands exact syntax and diff fidelity.
 
-\textbf{Repository-Level Code Graphs \& Localization.} Foundational community graph summarization (\emph{GraphRAG}~\cite{edge2024graphrag}) and iterative similarity-generation retrieval (\emph{RepoCoder}, EMNLP 2023~\cite{zhang2023repocoder}) established that flat text chunking misses cross-file semantics. \emph{SWE-agent} (NeurIPS 2024)~\cite{yang2024sweagent} designed Agent-Computer Interfaces for bash/editor navigation, whereas \emph{Agentless}~\cite{xia2024agentless} demonstrated that deterministic three-stage hierarchical localization (file $\to$ symbol $\to$ edit lines) rivals autonomous loops at far lower token cost. \emph{cAST}~\cite{zhang2025cast} aligns chunk boundaries with Abstract Syntax Trees (ASTs) to preserve syntactic coherence. Structure-aware graph agents—specifically \emph{CodexGraph} (NAACL 2025)~\cite{liu2025codexgraph} (Cypher queries over external code graph DBs), \emph{RepoGraph} (ICLR 2025)~\cite{ouyang2025repograph} (line-level static call/definition ego-graphs), \emph{LocAgent} (ACL 2025)~\cite{chen2025locagent} (multi-hop graph localization), and \emph{RANGER}~\cite{shah2025ranger} (Cypher + MCTS graph exploration)—significantly improve snapshot localization.
+\textbf{Neural Code Representations \& Hybrid Indexing.} Pre-trained encoders including \emph{CodeBERT} (EMNLP 2020)~\cite{feng2020codebert}, \emph{GraphCodeBERT} (ICLR 2021)~\cite{guo2021graphcodebert} (incorporating data-flow edges), and \emph{UniXcoder} (ACL 2022)~\cite{guo2022unixcoder} (AST-linearized multi-modal pre-training) established semantic code matching. Production retrievers fuse dense vector search (\emph{FAISS}, IEEE TBD 2021~\cite{johnson2021faiss}) with lexical \emph{BM25}~\cite{robertson2009bm25} via \emph{Reciprocal Rank Fusion} (SIGIR 2009)~\cite{cormack2009rrf}, yet treat repositories as static bags of files.
+
+\textbf{Repository-Level Code Graphs \& Localization.} Foundational community graph summarization (\emph{GraphRAG}~\cite{edge2024graphrag}) and iterative retrieval-generation (\emph{RepoCoder}, EMNLP 2023~\cite{zhang2023repocoder}) showed flat chunking misses cross-file semantics. On \emph{SWE-bench} (ICLR 2024)~\cite{jimenez2024swebench}, \emph{SWE-agent} (NeurIPS 2024)~\cite{yang2024sweagent} designed shell/editor interfaces, while \emph{Agentless}~\cite{xia2024agentless} proved deterministic three-stage localization rivals agent loops at lower token cost. \emph{cAST}~\cite{zhang2025cast} aligns chunk boundaries with ASTs, and structure-aware graph agents—\emph{CodexGraph} (NAACL 2025)~\cite{liu2025codexgraph}, \emph{RepoGraph} (ICLR 2025)~\cite{ouyang2025repograph}, \emph{LocAgent} (ACL 2025)~\cite{chen2025locagent}, and \emph{RANGER}~\cite{shah2025ranger}—advance snapshot graph localization.
 
 \textbf{Differentiation \& Research Gap.} As summarized in Table~\ref{tab:lit_survey}, existing token-optimization and code-graph methods index only a single static \texttt{HEAD} state: they neither deduplicate recurring AST bodies across hundreds of git commits ($D_4$ lineage + \texttt{CO\_CHANGED\_WITH}), nor isolate live uncommitted \texttt{WORKING\_TREE} edits from committed history, nor persist frequency-aware Hot-Chunk Caches for multi-turn MCP agents. ChronoGraphRAG unifies all five dimensions inside a lightweight CPU index.
 
@@ -144,7 +145,7 @@ All code, benchmarks, and artifacts are reproducibly evaluated under fixed seeds
 
 \begin{itemize}[leftmargin=*,nosep]
   \item \textbf{Datasets.} (1) \textbf{Corpus}: 955 commits across \texttt{click}, \texttt{flask}, \texttt{httpx}, \texttt{requests}, and \texttt{rich} (14,824 AST occurrences $\to$ 8,933 unique chunks, 39.74\% dedup, 82.37\,MB vs.\ 32,104 sliding-window chunks / 173.43\,MB; 3,056 graph nodes, 26,162 edges in 1.05\,s). (2) \textbf{HistoryQA}: 200 stratified git-grounded items (20 sanity, 180 eval) across four types: \texttt{version\_at\_commit}, \texttt{param\_added\_commit}, \texttt{version\_diff}, \texttt{why\_changed}. (3) \textbf{SHA-Free Stress Test}: 80 HistoryQA queries stripped of all commit SHAs. (4) \textbf{Bug-Commit Localization}: 50 bug-fix PR prompts. (5) \textbf{Multi-Function Coupling}: 50 queries targeting 2--4 co-changed/calling symbols. (6) \textbf{SWE-bench Lite}: 30 real GitHub issues across \texttt{pytest} (11), \texttt{pylint} (6), \texttt{requests} (6), \texttt{seaborn} (4), and \texttt{flask} (3).
-  \item \textbf{Models.} Embedding: \texttt{jinaai/\allowbreak jina-embeddings-v2-base-code} (768-d, CPU); lexical: \texttt{BM25Okapi}; optional English reranker ablation: \texttt{cross-encoder/\allowbreak ms-marco-MiniLM-L-12-v2}; Local GPU SLMs via Ollama: \textbf{Google \texttt{gemma4:e4b}} (4.5B active), \textbf{\texttt{gemma3:4b}} (4B), \textbf{\texttt{qwen3:4b}} (4B), and \textbf{\texttt{qwen2.5-coder:3b}} (3B).
+  \item \textbf{Models.} Embedding: \texttt{jinaai/\allowbreak jina-embeddings-v2-base-code} (768-d, CPU) indexed in FAISS~\cite{johnson2021faiss}; lexical: \texttt{BM25Okapi}~\cite{robertson2009bm25} fused via RRF~\cite{cormack2009rrf}; optional English reranker ablation: \texttt{cross-encoder/\allowbreak ms-marco-MiniLM-L-12-v2}; Local GPU SLMs via Ollama: \textbf{Google \texttt{gemma4:e4b}} (4.5B active), \textbf{\texttt{gemma3:4b}} (4B), \textbf{\texttt{qwen3:4b}} (4B), and \textbf{\texttt{qwen2.5-coder:3b}} (3B).
   \item \textbf{Evaluation Metrics.} Token-budgeted \textbf{Recall@B}, \textbf{Precision@B} (fraction of packed chunks matching ground truth), \textbf{F1@B}, \textbf{MRR}, \textbf{Exact-Version Accuracy}, deterministic \textbf{Answer Correctness}, \textbf{LLM-Judged Accuracy} (under unified 4B judges), \textbf{Token Savings (\%)}, \textbf{Warm-Cache Speedup}, and 1,000-sample 95\% bootstrap CIs.
   \item \textbf{Hyperparameters.} Token budgets $B\in\{500,1000,2000,4000,8000\}$; RRF $k=60$; top-$k$ candidate pool $80\to 35$; Stage-1 top files $=5$ with per-file diversity decay $0.72\times$ after 2 chunks; 1-hop graph top seeds $=5$; LLM \texttt{num\_ctx}=4096, \texttt{max\_tokens}=500, \texttt{temperature}=0.0.
   \item \textbf{System Configurations.} Windows 11, Python 3.13.2, CPU FAISS / BM25 / SentenceTransformers, and single NVIDIA GeForce RTX~3050 Laptop GPU (4\,GB VRAM) running local Ollama servers.
@@ -259,23 +260,23 @@ ChronoGraph (+MS-MARCO) & 56.7\% & 36.7\% & 0.204 & 80.0\% & 53.3\% & 9.7\% \\
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{../results/figures/historyqa_by_type.png}
+\includegraphics[width=0.96\linewidth]{../results/figures/historyqa_by_type.png}
 \Description{Grouped bar chart breaking down HistoryQA answer correctness at 2,000 tokens across version_at_commit, param_added_commit, version_diff, and why_changed.}
 \caption{HistoryQA answer correctness breakdown by question type at a 2,000-token budget.}
 \label{fig:hqa_type}
 \end{figure}
 
-\begin{figure*}[t]
+\begin{figure}[H]
 \centering
-\includegraphics[width=0.90\textwidth]{../results/figures/coupling_and_swebench.png}
+\includegraphics[width=\linewidth]{../results/figures/coupling_and_swebench.png}
 \Description{Bar charts showing Multi-Function Agent Coupling recall at 2k and 4k budgets on the left, and SWE-bench Lite file and symbol recall at 2k budget on the right.}
 \caption{Multi-Function Agent Coupling ($N=50$, left) and SWE-bench Lite Localization ($N=30$, right) at 2k and 4k token budgets.}
 \label{fig:cpl_swe}
-\end{figure*}
+\end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{../results/figures/ablations.png}
+\includegraphics[width=0.96\linewidth]{../results/figures/ablations.png}
 \Description{Grouped bar chart comparing core indexing and routing ablations against full VersionRAG across HistoryQA exact version, answer correctness, and bug localization recall at 2,000 tokens.}
 \caption{Core indexing and routing ablations at a 2,000-token budget (AST chunking, hybrid search, lineage, and routing).}
 \label{fig:ablation_chart}
@@ -283,7 +284,7 @@ ChronoGraph (+MS-MARCO) & 56.7\% & 36.7\% & 0.204 & 80.0\% & 53.3\% & 9.7\% \\
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{../results/figures/localization_vs_budget.png}
+\includegraphics[width=0.96\linewidth]{../results/figures/localization_vs_budget.png}
 \Description{Line plot of Bug-Commit Function Localization Recall across 500 to 4,000 token budgets comparing ChronoGraphRAG against baselines.}
 \caption{Bug-commit function localization recall vs.\ token budget ($N=50$).}
 \label{fig:loc_budget}
