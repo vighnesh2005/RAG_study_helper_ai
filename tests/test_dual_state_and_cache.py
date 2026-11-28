@@ -13,11 +13,46 @@ from src.graph.hot_cache import HotChunkCache
 from src.indexer.git_indexer import VersionRAGIndexer
 
 
+import subprocess
+
+
+def _create_fallback_git_repo(repo_dir: Path) -> None:
+    """Create a self-contained multi-commit Python git repo when data/repos/click is absent."""
+    pkg = repo_dir / "src" / "click"
+    pkg.mkdir(parents=True, exist_ok=True)
+    utils_py = pkg / "utils.py"
+    subprocess.run(["git", "init"], cwd=repo_dir, check=True, capture_output=True)
+    subprocess.run(["git", "config", "user.email", "test@chronographrag.local"], cwd=repo_dir, check=True)
+    subprocess.run(["git", "config", "user.name", "ChronoTest"], cwd=repo_dir, check=True)
+
+    utils_py.write_text(
+        "def echo(message: str | None = None, nl: bool = True) -> None:\n"
+        "    if message is not None:\n"
+        "        print(message)\n",
+        encoding="utf-8",
+    )
+    subprocess.run(["git", "add", "."], cwd=repo_dir, check=True, capture_output=True)
+    subprocess.run(["git", "commit", "-m", "initial echo"], cwd=repo_dir, check=True, capture_output=True)
+
+    utils_py.write_text(
+        "def echo(message: str | None = None, file=None, nl: bool = True, err: bool = False) -> None:\n"
+        "    if message is not None:\n"
+        "        print(message)\n",
+        encoding="utf-8",
+    )
+    subprocess.run(["git", "add", "."], cwd=repo_dir, check=True, capture_output=True)
+    subprocess.run(["git", "commit", "-m", "add file and err params to echo"], cwd=repo_dir, check=True, capture_output=True)
+
+
 def test_dual_state_and_cache() -> None:
     tmp = Path(tempfile.mkdtemp(prefix="chrono_test_"))
     try:
         repo_dir = tmp / "click_clone"
-        shutil.copytree("data/repos/click", repo_dir)
+        click_src = Path("data/repos/click")
+        if click_src.exists():
+            shutil.copytree(click_src, repo_dir)
+        else:
+            _create_fallback_git_repo(repo_dir)
         idx_dir = tmp / "idx"
         indexer = VersionRAGIndexer(index_dir=idx_dir)
         indexer.index_repo("click_test", repo_dir, commit_limit=20)

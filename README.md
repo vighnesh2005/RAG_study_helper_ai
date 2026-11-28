@@ -6,19 +6,44 @@
 3. **Commit Time (`D4`)**: Normalized SHA-256 content-hash deduplication, SQLite `lineage` (`EVOLVES_TO`, `RENAMED_FROM`), and historical `CO_CHANGED_WITH` commit coupling.
 4. **Dual State (`WORKING_TREE` vs. `COMMITTED_HISTORY`)**: Strictly isolates live uncommitted edits (`git status --porcelain`) from immutable committed git history, backed by a two-tier **Hot-Chunk LRU & SQLite Frequency Cache**.
 
-All experimental artifacts live cleanly in [`results/`](results/) (kept separate from `analysis/results/`).
+All experimental artifacts live in [`results/`](results/) and the compiled IEEE/ACM report is in [`paper/GenAI_IIITDM2026.pdf`](paper/GenAI_IIITDM2026.pdf).
 
 ---
 
-## Attach to Antigravity / Codex / Claude Code (6-Tool MCP Server)
+## Quick Start (Fresh Clone)
+
+### 1. Environment Setup (Python 3.10+)
+```bash
+git clone https://github.com/vighnesh2005/GenAI-Project.git
+cd GenAI-Project
+
+python -m venv .venv
+# Windows PowerShell:
+.venv\Scripts\Activate.ps1
+# Linux / macOS:
+# source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+### 2. Verify Installation & Run Smoke Tests
+```bash
+# Self-contained unit test for Dual-State isolation & Hot-Chunk Cache (no prior index needed):
+python -m tests.test_dual_state_and_cache
+
+# End-to-end search + 6-tool MCP server test (auto-builds a quick click demo index on first run):
+python -m tests.smoke_test
+```
+
+### 3. Attach to Antigravity / Codex / Claude Code (6-Tool MCP Server)
 Add this server to your MCP client config (e.g., `mcp_config.json` / `.codex/config.toml`):
 ```json
 {
   "mcpServers": {
     "chronographrag": {
-      "command": "D:/project-collage/home_work_helper/backend/venv/Scripts/python.exe",
+      "command": "python",
       "args": ["-m", "src.retriever.mcp_server", "--mcp"],
-      "cwd": "D:/project-collage/home_work_helper"
+      "cwd": "/path/to/GenAI-Project"
     }
   }
 }
@@ -95,14 +120,17 @@ Add this server to your MCP client config (e.g., `mcp_config.json` / `.codex/con
 
 ---
 
-## One-Command Reproduction
+## One-Command Full Reproduction (After Cloning)
 ```bash
-backend/venv/Scripts/python.exe run_all.py
-# Additional ChronoGraphRAG, Coupling, SWE-bench Lite, and Dual-State suites:
-backend/venv/Scripts/python.exe -m tests.test_dual_state_and_cache
-backend/venv/Scripts/python.exe -m tests.smoke_test
-backend/venv/Scripts/python.exe -m src.eval.run_chronograph_eval
-backend/venv/Scripts/python.exe -m src.eval.run_swebench_lite
-backend/venv/Scripts/python.exe -m src.eval.run_llm_eval --provider ollama --model qwen3:4b --per-type 4 --budget 2000
-backend/venv/Scripts/python.exe -m src.eval.generate_figures_and_tables
+# Full end-to-end indexing (clones 5 Python repos, 955 commits), benchmarks, ablations & figures:
+python run_all.py
+
+# Individual test & benchmark suites:
+python -m tests.test_dual_state_and_cache
+python -m tests.smoke_test
+python -m src.eval.run_swebench_lite
+python -m src.eval.generate_figures_and_tables
+
+# Optional local GPU SLM evaluations (requires Ollama with 4 GB+ VRAM):
+python -m src.eval.run_llm_eval --provider ollama --model gemma4:e4b --judge-model gemma4:e4b --per-type 4 --budget 2000 --out-stem llm_eval_gemma4_e4b
 ```

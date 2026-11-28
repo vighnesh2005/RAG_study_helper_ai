@@ -6,11 +6,22 @@ import json
 import subprocess
 import sys
 
+from src.config import INDEX_DIR, REPOS_DIR, ensure_dirs
 from src.graph.graph_retriever import ChronoGraphRetriever
+from src.indexer.cli import DEFAULT_REPOS, clone_repo
+from src.indexer.git_indexer import VersionRAGIndexer
 from src.retriever.search import search
 
 
 def main() -> None:
+    ensure_dirs()
+    if not (INDEX_DIR / "versionrag.db").exists():
+        print("[Setup] No prebuilt index found in data/index; building quick click demo index (30 commits)...")
+        repo_path = clone_repo("click", DEFAULT_REPOS["click"], REPOS_DIR, depth=80)
+        idx = VersionRAGIndexer(index_dir=INDEX_DIR)
+        idx.index_repo("click", repo_path, commit_limit=30)
+        idx.build_vectors_and_bm25()
+
     queries = [
         "How does click.option parse multiple arguments?",
         "What did echo look like in earlier commits?",
