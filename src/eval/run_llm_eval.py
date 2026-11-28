@@ -11,22 +11,38 @@ from pathlib import Path
 from typing import Dict, List
 
 from src.config import INDEX_DIR, RESULTS_DIR, ensure_dirs
-from src.eval.run_experiments import bootstrap_ci, build_systems, load_jsonl
+from src.eval.baselines import FullFileGrepBaseline
+from src.eval.run_experiments import bootstrap_ci, load_jsonl
 from src.graph.graph_retriever import ChronoGraphRetriever
 from src.indexer.ast_chunker import normalize_code
 from src.indexer.git_indexer import tokenize_code
 from src.llm import CachedLLMClient
+from src.retriever.search import VersionRAGRetriever
 
 ANSWER_SYSTEM_PROMPT = (
-    "You are a concise coding assistant. Answer using ONLY the Context below. "
-    "Output ONLY the direct answer (commit SHA, code body, diff summary, or commit reason) with no preamble. "
-    "If the Context lacks the requested commit or version, output strictly: INSUFFICIENT_CONTEXT"
+    "You are a precise code repository assistant. Answer strictly using ONLY the retrieved Context below. "
+    "Follow the required output format cleanly with no filler preamble. "
+    "If the Context does not contain the requested commit, diff, or symbol version, output strictly: INSUFFICIENT_CONTEXT"
 )
 
 JUDGE_SYSTEM_PROMPT = (
     "You are a strict technical evaluator. Compare Candidate Answer against Ground Truth. "
     "Respond ONLY with JSON: {\"correct\": true} or {\"correct\": false}."
 )
+
+
+def format_hint_for_question(question: str) -> str:
+    """Infer expected answer shape strictly from the user question text (identical across all retrievers)."""
+    ql = question.lower().strip()
+    if ql.startswith("which commit") or "first add" in ql or "first added" in ql:
+        return "Output format: ONLY the exact 8-character commit SHA from Context (or INSUFFICIENT_CONTEXT)."
+    if "look like" in ql or "implementation" in ql:
+        return "Output format: the exact Python function/method code block from that version in Context (or INSUFFICIENT_CONTEXT)."
+    if "what changed" in ql or "diff" in ql:
+        return "Output format: quote the exact changed code lines (- old / + new) from the diff and a 1-line summary (or INSUFFICIENT_CONTEXT)."
+    if ql.startswith("why ") or "why was" in ql:
+        return "Output format: the exact commit reason / commit message explaining why the change was made (or INSUFFICIENT_CONTEXT)."
+    return "Output format: concise factual answer from Context (or INSUFFICIENT_CONTEXT)."
 
 
 def stratified_subset(rows: List[Dict[str, object]], per_type: int = 10) -> List[Dict[str, object]]:
@@ -116,25 +132,42 @@ def judge_with_llm(llm: CachedLLMClient, q: Dict[str, object], answer: str) -> f
 def run_llm_eval(
     provider: str = "ollama",
     model: str = "qwen3:4b",
+    judge_model: str | None = None,
     per_type: int = 5,
     budget: int = 2000,
     eval_sys: List[str] | None = None,
+    out_stem: str = "llm_eval",
 ) -> Dict[str, object]:
     ensure_dirs()
     t0 = time.perf_counter()
     hqa = load_jsonl(INDEX_DIR.parent / "benchmarks" / "historyqa_eval.jsonl")
     subset = stratified_subset(hqa, per_type=per_type)
-    systems = build_systems(INDEX_DIR, INDEX_DIR.parent / "index_no_ast")
     chrono = ChronoGraphRetriever(index_dir=INDEX_DIR, use_cache=False, use_dual_state=False)
-    systems["chronographrag"] = lambda q, b, r: chrono.search(q, budget=b, repo=r, state="committed").to_dict()
+    shared_emb = chrono._get_embedder()
+    full_file = FullFileGrepBaseline(index_dir=INDEX_DIR)
+    dense_head = VersionRAGRetriever(
+        index_dir=INDEX_DIR,
+        use_router=False,
+        use_lineage=False,
+        retrieval_mode="dense",
+        shared_embedder=shared_emb,
+    )
+    systems = {
+        "full_file_grep": lambda q, b, r: full_file.search(q, budget=b, repo=r).to_dict(),
+        "dense_snapshot": lambda q, b, r: dense_head.search(q, budget=b, mode="CURRENT", repo=r).to_dict(),
+        "chronographrag": lambda q, b, r: chrono.search(q, budget=b, repo=r, state="committed").to_dict(),
+    }
     if eval_sys is None:
         eval_sys = ["full_file_grep", "dense_snapshot", "chronographrag"]
 
+    j_model = judge_model or ("qwen3:4b" if provider == "ollama" else model)
     llm = CachedLLMClient(provider=provider, model=model)
-    raw_path = RESULTS_DIR / "llm_eval_raw.jsonl"
+    judge_llm = llm if j_model == model else CachedLLMClient(provider=provider, model=j_model)
+    raw_path = RESULTS_DIR / f"{out_stem}_raw.jsonl"
     summary: Dict[str, object] = {
         "provider": provider,
         "model": model,
+        "judge_model": j_model,
         "budget": budget,
         "n_questions": len(subset),
         "systems": {},
@@ -147,11 +180,12 @@ def run_llm_eval(
             for idx, q in enumerate(subset, start=1):
                 resp = fn(str(q["question"]), budget, str(q["repo"]))
                 ctx = str(resp.get("context_text", ""))[:14000]
-                ans_prompt = f"Context:\n{ctx}\n\nQuestion: {q['question']}\nDirect final answer (no repetition):"
-                llm_resp = llm.complete(prompt=ans_prompt, system=ANSWER_SYSTEM_PROMPT, max_tokens=300, json_mode=False)
+                fmt_hint = format_hint_for_question(str(q["question"]))
+                ans_prompt = f"Context:\n{ctx}\n\nQuestion: {q['question']}\n{fmt_hint}\nDirect answer:"
+                llm_resp = llm.complete(prompt=ans_prompt, system=ANSWER_SYSTEM_PROMPT, max_tokens=500, json_mode=False)
                 ans_text = llm_resp.text.strip()
                 det_ok = deterministic_llm_answer_score(q, ans_text)
-                judge_ok = judge_with_llm(llm, q, ans_text)
+                judge_ok = judge_with_llm(judge_llm, q, ans_text)
                 rec = {
                     "qid": q["qid"],
                     "type": q["type"],
@@ -179,7 +213,7 @@ def run_llm_eval(
             print(f"[LLM Eval DONE] {sys_name}: {summary['systems'][sys_name]}", flush=True)
 
     summary["elapsed_sec"] = round(time.perf_counter() - t0, 2)
-    (RESULTS_DIR / "llm_eval_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    (RESULTS_DIR / f"{out_stem}_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     return summary
 
 
@@ -187,16 +221,20 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run end-to-end LLM evaluation")
     parser.add_argument("--provider", default="ollama")
     parser.add_argument("--model", default="qwen3:4b")
+    parser.add_argument("--judge-model", default=None)
     parser.add_argument("--per-type", type=int, default=5)
     parser.add_argument("--budget", type=int, default=2000)
     parser.add_argument("--systems", nargs="+", default=["full_file_grep", "dense_snapshot", "chronographrag"])
+    parser.add_argument("--out-stem", default="llm_eval")
     args = parser.parse_args()
     res = run_llm_eval(
         provider=args.provider,
         model=args.model,
+        judge_model=args.judge_model,
         per_type=args.per_type,
         budget=args.budget,
         eval_sys=args.systems,
+        out_stem=args.out_stem,
     )
     print(json.dumps(res, indent=2))
 

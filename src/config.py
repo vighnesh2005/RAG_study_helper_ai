@@ -21,7 +21,7 @@ FIGURES_DIR = RESULTS_DIR / "figures"
 PAPER_DIR = PROJECT_ROOT / "paper"
 CACHE_DB_PATH = DATA_DIR / "llm_cache.sqlite"
 
-EMBEDDING_MODEL = os.getenv("VERSIONRAG_EMBED_MODEL", "all-MiniLM-L6-v2")
+EMBEDDING_MODEL = os.getenv("VERSIONRAG_EMBED_MODEL", "jinaai/jina-embeddings-v2-base-code")
 DEFAULT_COMMIT_LIMIT = int(os.getenv("VERSIONRAG_COMMIT_LIMIT", "200"))
 
 LLM_PROVIDER = os.getenv("VERSIONRAG_LLM_PROVIDER", "opencode")

@@ -63,11 +63,25 @@ def main() -> None:
     parser.add_argument("--commits", type=int, default=DEFAULT_COMMIT_LIMIT)
     parser.add_argument("--index-dir", type=Path, default=INDEX_DIR)
     parser.add_argument("--no-ast", action="store_true", help="Use sliding window instead of AST")
+    parser.add_argument(
+        "--reembed",
+        action="store_true",
+        help="Re-embed all existing SQLite chunks with the current embedding model without re-cloning",
+    )
     args = parser.parse_args()
 
     ensure_dirs()
     t0 = time.perf_counter()
     indexer = VersionRAGIndexer(index_dir=args.index_dir, use_ast=not args.no_ast)
+
+    if args.reembed:
+        stats = indexer.reembed_all()
+        total_elapsed = round(time.perf_counter() - t0, 2)
+        payload = {"mode": "reembed", "global_stats": stats.__dict__, "total_elapsed_sec": total_elapsed}
+        (args.index_dir / "reembed_report.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
+        print("\n=== Re-embed Index Stats ===")
+        print(json.dumps(payload, indent=2))
+        return
 
     per_repo = {}
     for name in args.repos:

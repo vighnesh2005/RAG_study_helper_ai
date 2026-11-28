@@ -17,6 +17,7 @@ from src.config import EMBEDDING_MODEL, INDEX_DIR
 from src.graph.dual_state import DualStateManager
 from src.graph.hot_cache import HotChunkCache
 from src.indexer.ast_chunker import count_tokens
+from src.indexer.git_indexer import tokenize_code
 from src.retriever.search import RetrievedChunk, SearchResponse, VersionRAGRetriever
 from src.router.query_router import RouteDecision, route_query
 
@@ -32,9 +33,10 @@ class ChronoGraphRetriever(VersionRAGRetriever):
         index_dir: Path = INDEX_DIR,
         embedding_model_name: str = EMBEDDING_MODEL,
         reranker_model_name: str = "cross-encoder/ms-marco-MiniLM-L-12-v2",
-        use_reranker: bool = True,
+        use_reranker: bool = False,
         use_graph_expansion: bool = True,
         use_hierarchical_pruning: bool = True,
+        use_two_stage_hier: bool = True,
         use_dependency_edges: bool = True,
         use_temporal_4d: bool = True,
         use_cache: bool = True,
@@ -54,6 +56,7 @@ class ChronoGraphRetriever(VersionRAGRetriever):
         self.use_reranker = use_reranker
         self.use_graph_expansion = use_graph_expansion
         self.use_hierarchical_pruning = use_hierarchical_pruning
+        self.use_two_stage_hier = use_two_stage_hier
         self.use_dependency_edges = use_dependency_edges
         self.use_temporal_4d = use_temporal_4d
         self.use_cache = use_cache
@@ -64,6 +67,8 @@ class ChronoGraphRetriever(VersionRAGRetriever):
         self._class_has_methods: set[str] = set()
         self._pagerank: Dict[str, float] = {}
         self._skeletons: Dict[str, str] = {}
+        self._module_pr: Dict[Tuple[str, str], float] = {}
+        self._file_imports: Dict[Tuple[str, str], List[Tuple[str, str]]] = defaultdict(list)
         self._file_tokens_cache: Dict[Tuple[str, str], int] = {}
 
         self.hot_cache = HotChunkCache(self.db_path) if use_cache else None
@@ -80,16 +85,32 @@ class ChronoGraphRetriever(VersionRAGRetriever):
             }
             if "graph_nodes" not in tables:
                 return
-            for nid, _, skel, pr in conn.execute(
-                "SELECT node_id, node_type, skeleton_text, pagerank FROM graph_nodes"
+            node_repo_path: Dict[str, Tuple[str, str]] = {}
+            for nid, repo_n, ntype, fpath, skel, pr in conn.execute(
+                "SELECT node_id, repo, node_type, path, skeleton_text, pagerank FROM graph_nodes"
             ).fetchall():
-                self._pagerank[nid] = float(pr or 0.0)
+                pr_val = float(pr or 0.0)
+                self._pagerank[nid] = pr_val
                 self._skeletons[nid] = str(skel or "")
+                if fpath:
+                    node_repo_path[nid] = (str(repo_n), str(fpath))
+                    if ntype == "module" or pr_val > self._module_pr.get((str(repo_n), str(fpath)), 0.0):
+                        self._module_pr[(str(repo_n), str(fpath))] = max(
+                            self._module_pr.get((str(repo_n), str(fpath)), 0.0), pr_val
+                        )
             for (src_id,) in conn.execute(
                 "SELECT DISTINCT src_id FROM graph_edges WHERE edge_type='CONTAINS' AND dimension='D2_HIER'"
             ).fetchall():
                 if "::" in src_id and not src_id.startswith("mod::"):
                     self._class_has_methods.add(src_id)
+            for src_id, dst_id in conn.execute(
+                "SELECT src_id, dst_id FROM graph_edges WHERE edge_type='IMPORTS'"
+            ).fetchall():
+                s_rp = node_repo_path.get(src_id)
+                d_rp = node_repo_path.get(dst_id)
+                if s_rp and d_rp and s_rp != d_rp:
+                    self._file_imports[s_rp].append(d_rp)
+                    self._file_imports[d_rp].append(s_rp)
 
     def _get_reranker(self) -> CrossEncoder:
         if self._reranker is None:
@@ -160,6 +181,54 @@ class ChronoGraphRetriever(VersionRAGRetriever):
                 self._file_tokens_cache[key] = tok
             total += tok
         return total
+
+    def _apply_two_stage_hierarchical(
+        self,
+        query: str,
+        candidates: List[Dict[str, object]],
+        top_files: int = 5,
+    ) -> None:
+        """Stage 1: file-level ranking (chunks + path + PageRank + D3 IMPORTS); Stage 2: boost symbols inside top-K files."""
+        if not candidates:
+            return
+        q_toks = {t for t in tokenize_code(query) if len(t) > 2}
+        file_chunk_scores: Dict[Tuple[str, str], List[float]] = defaultdict(list)
+        for rec in candidates:
+            rk = (str(rec["repo"]), str(rec["path"]))
+            file_chunk_scores[rk].append(float(rec["score"]))
+
+        base_file_scores: Dict[Tuple[str, str], float] = {}
+        for rk, sc_list in file_chunk_scores.items():
+            sc_sorted = sorted(sc_list, reverse=True)
+            agg = sc_sorted[0] + 0.35 * sum(sc_sorted[1:4])
+            path_toks = set(tokenize_code(rk[1]))
+            path_bonus = 0.015 * len(q_toks & path_toks)
+            pr_bonus = 0.12 * self._module_pr.get(rk, 0.0)
+            base_file_scores[rk] = agg + path_bonus + pr_bonus
+
+        # Propagate Stage-1 evidence across D3 IMPORTS file edges
+        prop_scores: Dict[Tuple[str, str], float] = dict(base_file_scores)
+        if self.use_dependency_edges and self._file_imports:
+            top_seeds = sorted(base_file_scores.items(), key=lambda kv: kv[1], reverse=True)[:5]
+            for src_rk, src_sc in top_seeds:
+                for nb_rk in self._file_imports.get(src_rk, []):
+                    if nb_rk in base_file_scores:
+                        prop_scores[nb_rk] = prop_scores.get(nb_rk, 0.0) + 0.22 * src_sc
+
+        ranked_files = sorted(prop_scores.items(), key=lambda kv: kv[1], reverse=True)[:top_files]
+        if not ranked_files:
+            return
+        max_f = max(1e-6, ranked_files[0][1])
+        file_boost_map: Dict[Tuple[str, str], float] = {
+            rk: 0.40 * (sc / max_f) + (0.20 / (1.0 + 0.35 * idx))
+            for idx, (rk, sc) in enumerate(ranked_files)
+        }
+        for rec in candidates:
+            rk = (str(rec["repo"]), str(rec["path"]))
+            fb = file_boost_map.get(rk, 0.0)
+            pr = self._pagerank.get(str(rec["symbol_id"]), 0.0)
+            rec["score"] = float(rec["score"]) + fb + 0.08 * pr
+        candidates.sort(key=lambda r: float(r["score"]), reverse=True)
 
     def _rerank_candidates(self, query: str, candidates: List[Dict[str, object]], top_n: int = 25) -> None:
         if not self.use_reranker or not candidates:
@@ -299,7 +368,9 @@ class ChronoGraphRetriever(VersionRAGRetriever):
         seed_items: List[Dict[str, object]],
         repo_filter: Optional[str],
     ) -> List[Dict[str, object]]:
-        base_expanded = self._expand_lineage(decision, seed_items, repo_filter=repo_filter, top_symbols=5)
+        base_expanded = self._expand_lineage(
+            decision, seed_items, repo_filter=repo_filter, top_symbols=5, query=query
+        )
         if not self.use_temporal_4d:
             return base_expanded
 
@@ -458,6 +529,7 @@ class ChronoGraphRetriever(VersionRAGRetriever):
             self.use_reranker,
             self.use_graph_expansion,
             self.use_hierarchical_pruning,
+            self.use_two_stage_hier,
             self.use_dependency_edges,
             self.use_temporal_4d,
         )
@@ -563,6 +635,8 @@ class ChronoGraphRetriever(VersionRAGRetriever):
                 ordered_candidates.sort(key=lambda r: float(r["score"]), reverse=True)
 
             if head_only:
+                if self.use_two_stage_hier:
+                    self._apply_two_stage_hierarchical(query, ordered_candidates, top_files=5)
                 self._rerank_candidates(query, ordered_candidates, top_n=25)
                 ordered_candidates = self._expand_4d_graph_neighbors(
                     ordered_candidates, repo_filter=repo, top_seeds=5

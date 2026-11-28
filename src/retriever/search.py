@@ -5,6 +5,7 @@ from __future__ import annotations
 import difflib
 import json
 import pickle
+import re
 import sqlite3
 import subprocess
 import time
@@ -20,6 +21,11 @@ from src.config import EMBEDDING_MODEL, INDEX_DIR
 from src.indexer.ast_chunker import count_tokens
 from src.indexer.git_indexer import tokenize_code
 from src.router.query_router import RouteDecision, route_query
+
+PRIOR_VERSION_RE = re.compile(
+    r"\b(previous|before|earlier|prior|used\s+to|old(?:er)?|original)\b",
+    re.IGNORECASE,
+)
 
 
 @dataclass
@@ -130,10 +136,17 @@ class VersionRAGRetriever:
         if self._embedder is None:
             try:
                 self._embedder = SentenceTransformer(
-                    self.embedding_model_name, device="cpu", local_files_only=True
+                    self.embedding_model_name,
+                    device="cpu",
+                    local_files_only=True,
+                    trust_remote_code=True,
                 )
             except Exception:
-                self._embedder = SentenceTransformer(self.embedding_model_name, device="cpu")
+                self._embedder = SentenceTransformer(
+                    self.embedding_model_name,
+                    device="cpu",
+                    trust_remote_code=True,
+                )
         return self._embedder
 
     def _dense_rank(self, query: str, top_k: int = 60) -> List[Tuple[str, float]]:
@@ -269,6 +282,7 @@ class VersionRAGRetriever:
         seed_items: List[Dict[str, object]],
         repo_filter: Optional[str],
         top_symbols: int = 5,
+        query: str = "",
     ) -> List[Dict[str, object]]:
         """Expand candidate symbols via the SQLite lineage table for HISTORICAL/DIFF queries."""
         candidate_symbol_ids: List[str] = []
@@ -406,6 +420,9 @@ class VersionRAGRetriever:
                     LIMIT 20
                 """
                 rows = conn.execute(sql, (sid,)).fetchall()
+                if not decision.commit_refs and PRIOR_VERSION_RE.search(query) and len(rows) > 1:
+                    # Rank prior historical versions ahead of HEAD when user asks for previous/before without a SHA
+                    rows = rows[1:] + rows[:1]
                 for idx_r, row in enumerate(rows):
                     key = (row[2], row[5], row[6])
                     if key in seen_pairs:
@@ -510,7 +527,9 @@ class VersionRAGRetriever:
 
         # Lineage expansion for HISTORICAL / DIFF when enabled
         if self.use_lineage and decision.route in ("HISTORICAL", "DIFF"):
-            lin_items = self._expand_lineage(decision, ordered_candidates, repo_filter=repo)
+            lin_items = self._expand_lineage(
+                decision, ordered_candidates, repo_filter=repo, query=query
+            )
             seen = {(str(it["content_hash"]), str(it["commit_sha"])) for it in lin_items}
             merged: List[Dict[str, object]] = []
             for idx, it in enumerate(lin_items):

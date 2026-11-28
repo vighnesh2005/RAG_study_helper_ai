@@ -134,10 +134,17 @@ class VersionRAGIndexer:
         if self._embedder is None:
             try:
                 self._embedder = SentenceTransformer(
-                    self.embedding_model_name, device="cpu", local_files_only=True
+                    self.embedding_model_name,
+                    device="cpu",
+                    local_files_only=True,
+                    trust_remote_code=True,
                 )
             except Exception:
-                self._embedder = SentenceTransformer(self.embedding_model_name, device="cpu")
+                self._embedder = SentenceTransformer(
+                    self.embedding_model_name,
+                    device="cpu",
+                    trust_remote_code=True,
+                )
         return self._embedder
 
     def _init_db(self) -> None:
@@ -638,6 +645,16 @@ class VersionRAGIndexer:
             "unique_chunks_in_repo": len(new_chunks),
             "lineage_rows": len(all_lineage),
         }
+
+    def reembed_all(self) -> IndexStats:
+        """Reset embedded flags and rebuild FAISS + BM25 using the configured embedding model."""
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute("UPDATE chunks SET embedded = 0")
+        if self.faiss_path.exists():
+            self.faiss_path.unlink()
+        if self.hashes_path.exists():
+            self.hashes_path.unlink()
+        return self.build_vectors_and_bm25()
 
     def build_vectors_and_bm25(self) -> IndexStats:
         """Embed only un-embedded unique content_hash chunks and rebuild FAISS + BM25."""

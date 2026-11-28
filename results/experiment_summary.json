@@ -16,12 +16,32 @@
           "ci_low": 0.711,
           "ci_high": 0.8333
         },
+        "sym_precision": {
+          "mean": 0.7722,
+          "ci_low": 0.711,
+          "ci_high": 0.8333
+        },
+        "sym_f1": {
+          "mean": 0.7722,
+          "ci_low": 0.711,
+          "ci_high": 0.8333
+        },
         "mrr": {
           "mean": 0.7722,
           "ci_low": 0.711,
           "ci_high": 0.8333
         },
         "exact_version": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ver_precision": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ver_f1": {
           "mean": 0.0,
           "ci_low": 0.0,
           "ci_high": 0.0
@@ -37,13 +57,23 @@
           "ci_high": 493.2671
         },
         "latency_ms": {
-          "mean": 28.4347,
-          "ci_low": 25.6685,
-          "ci_high": 31.2791
+          "mean": 36.316,
+          "ci_low": 32.5396,
+          "ci_high": 40.0329
         }
       },
       "1000": {
         "sym_recall": {
+          "mean": 0.7722,
+          "ci_low": 0.711,
+          "ci_high": 0.8333
+        },
+        "sym_precision": {
+          "mean": 0.7722,
+          "ci_low": 0.711,
+          "ci_high": 0.8333
+        },
+        "sym_f1": {
           "mean": 0.7722,
           "ci_low": 0.711,
           "ci_high": 0.8333
@@ -54,6 +84,16 @@
           "ci_high": 0.8333
         },
         "exact_version": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ver_precision": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ver_f1": {
           "mean": 0.0,
           "ci_low": 0.0,
           "ci_high": 0.0
@@ -69,9 +109,9 @@
           "ci_high": 991.2062
         },
         "latency_ms": {
-          "mean": 23.2299,
-          "ci_low": 20.5767,
-          "ci_high": 25.9196
+          "mean": 30.0918,
+          "ci_low": 26.7443,
+          "ci_high": 33.663
         }
       },
       "2000": {
@@ -80,12 +120,32 @@
           "ci_low": 0.711,
           "ci_high": 0.8333
         },
+        "sym_precision": {
+          "mean": 0.7611,
+          "ci_low": 0.6944,
+          "ci_high": 0.8241
+        },
+        "sym_f1": {
+          "mean": 0.7639,
+          "ci_low": 0.6972,
+          "ci_high": 0.825
+        },
         "mrr": {
           "mean": 0.7722,
           "ci_low": 0.711,
           "ci_high": 0.8333
         },
         "exact_version": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ver_precision": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ver_f1": {
           "mean": 0.0,
           "ci_low": 0.0,
           "ci_high": 0.0
@@ -101,9 +161,9 @@
           "ci_high": 1978.9125
         },
         "latency_ms": {
-          "mean": 27.5259,
-          "ci_low": 24.6286,
-          "ci_high": 30.395
+          "mean": 30.8536,
+          "ci_low": 27.5221,
+          "ci_high": 34.1585
         }
       },
       "4000": {
@@ -112,12 +172,32 @@
           "ci_low": 0.7167,
           "ci_high": 0.8389
         },
+        "sym_precision": {
+          "mean": 0.6854,
+          "ci_low": 0.6226,
+          "ci_high": 0.7435
+        },
+        "sym_f1": {
+          "mean": 0.7108,
+          "ci_low": 0.6481,
+          "ci_high": 0.7687
+        },
         "mrr": {
           "mean": 0.7778,
           "ci_low": 0.7139,
           "ci_high": 0.8361
         },
         "exact_version": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ver_precision": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ver_f1": {
           "mean": 0.0,
           "ci_low": 0.0,
           "ci_high": 0.0
@@ -133,9 +213,9 @@
           "ci_high": 3936.7119
         },
         "latency_ms": {
-          "mean": 37.6086,
-          "ci_low": 33.7461,
-          "ci_high": 41.5314
+          "mean": 51.2823,
+          "ci_low": 46.1666,
+          "ci_high": 56.5996
         }
       },
       "8000": {
@@ -144,12 +224,32 @@
           "ci_low": 0.7167,
           "ci_high": 0.8389
         },
+        "sym_precision": {
+          "mean": 0.5572,
+          "ci_low": 0.4943,
+          "ci_high": 0.6217
+        },
+        "sym_f1": {
+          "mean": 0.6075,
+          "ci_low": 0.5478,
+          "ci_high": 0.6673
+        },
         "mrr": {
           "mean": 0.7778,
           "ci_low": 0.7139,
           "ci_high": 0.8361
         },
         "exact_version": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ver_precision": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ver_f1": {
           "mean": 0.0,
           "ci_low": 0.0,
           "ci_high": 0.0
@@ -165,9 +265,9 @@
           "ci_high": 7863.0337
         },
         "latency_ms": {
-          "mean": 45.0349,
-          "ci_low": 41.6484,
-          "ci_high": 48.5074
+          "mean": 59.6756,
+          "ci_low": 55.2337,
+          "ci_high": 64.2518
         }
       }
     },
@@ -178,12 +278,32 @@
           "ci_low": 0.5278,
           "ci_high": 0.6667
         },
+        "sym_precision": {
+          "mean": 0.5722,
+          "ci_low": 0.5083,
+          "ci_high": 0.6417
+        },
+        "sym_f1": {
+          "mean": 0.5796,
+          "ci_low": 0.513,
+          "ci_high": 0.6519
+        },
         "mrr": {
           "mean": 0.5944,
           "ci_low": 0.5278,
           "ci_high": 0.6667
         },
         "exact_version": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ver_precision": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ver_f1": {
           "mean": 0.0,
           "ci_low": 0.0,
           "ci_high": 0.0
@@ -199,9 +319,9 @@
           "ci_high": 384.4375
         },
         "latency_ms": {
-          "mean": 9.6822,
-          "ci_low": 9.4634,
-          "ci_high": 9.8862
+          "mean": 15.3492,
+          "ci_low": 14.8222,
+          "ci_high": 15.9064
         }
       },
       "1000": {
@@ -210,12 +330,32 @@
           "ci_low": 0.65,
           "ci_high": 0.7778
         },
+        "sym_precision": {
+          "mean": 0.5292,
+          "ci_low": 0.4755,
+          "ci_high": 0.588
+        },
+        "sym_f1": {
+          "mean": 0.5901,
+          "ci_low": 0.533,
+          "ci_high": 0.6493
+        },
         "mrr": {
           "mean": 0.6491,
           "ci_low": 0.5889,
           "ci_high": 0.712
         },
         "exact_version": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ver_precision": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ver_f1": {
           "mean": 0.0,
           "ci_low": 0.0,
           "ci_high": 0.0
@@ -231,9 +371,9 @@
           "ci_high": 914.6303
         },
         "latency_ms": {
-          "mean": 9.6836,
-          "ci_low": 9.4142,
-          "ci_high": 9.9958
+          "mean": 14.3175,
+          "ci_low": 13.84,
+          "ci_high": 14.8028
         }
       },
       "2000": {
@@ -242,12 +382,32 @@
           "ci_low": 0.7333,
           "ci_high": 0.85
         },
+        "sym_precision": {
+          "mean": 0.4336,
+          "ci_low": 0.3927,
+          "ci_high": 0.4788
+        },
+        "sym_f1": {
+          "mean": 0.5337,
+          "ci_low": 0.4885,
+          "ci_high": 0.5803
+        },
         "mrr": {
           "mean": 0.6683,
           "ci_low": 0.6098,
           "ci_high": 0.7293
         },
         "exact_version": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ver_precision": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ver_f1": {
           "mean": 0.0,
           "ci_low": 0.0,
           "ci_high": 0.0
@@ -263,9 +423,9 @@
           "ci_high": 1909.7054
         },
         "latency_ms": {
-          "mean": 9.7803,
-          "ci_low": 9.5462,
-          "ci_high": 10.0753
+          "mean": 10.7712,
+          "ci_low": 10.5113,
+          "ci_high": 11.0535
         }
       },
       "4000": {
@@ -274,12 +434,32 @@
           "ci_low": 0.7667,
           "ci_high": 0.8778
         },
+        "sym_precision": {
+          "mean": 0.3221,
+          "ci_low": 0.2876,
+          "ci_high": 0.3598
+        },
+        "sym_f1": {
+          "mean": 0.438,
+          "ci_low": 0.3974,
+          "ci_high": 0.4809
+        },
         "mrr": {
           "mean": 0.6727,
           "ci_low": 0.6147,
           "ci_high": 0.7324
         },
         "exact_version": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ver_precision": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ver_f1": {
           "mean": 0.0,
           "ci_low": 0.0,
           "ci_high": 0.0
@@ -295,9 +475,9 @@
           "ci_high": 3907.6229
         },
         "latency_ms": {
-          "mean": 9.9624,
-          "ci_low": 9.7174,
-          "ci_high": 10.2439
+          "mean": 12.1206,
+          "ci_low": 11.79,
+          "ci_high": 12.505
         }
       },
       "8000": {
@@ -306,12 +486,32 @@
           "ci_low": 0.8,
           "ci_high": 0.9056
         },
+        "sym_precision": {
+          "mean": 0.2242,
+          "ci_low": 0.1989,
+          "ci_high": 0.2537
+        },
+        "sym_f1": {
+          "mean": 0.3327,
+          "ci_low": 0.3,
+          "ci_high": 0.3685
+        },
         "mrr": {
           "mean": 0.6743,
           "ci_low": 0.6168,
           "ci_high": 0.7335
         },
         "exact_version": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ver_precision": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ver_f1": {
           "mean": 0.0,
           "ci_low": 0.0,
           "ci_high": 0.0
@@ -327,9 +527,9 @@
           "ci_high": 7895.2079
         },
         "latency_ms": {
-          "mean": 9.8657,
-          "ci_low": 9.6356,
-          "ci_high": 10.0904
+          "mean": 11.9219,
+          "ci_low": 11.5573,
+          "ci_high": 12.3173
         }
       }
     },
@@ -340,6 +540,16 @@
           "ci_low": 0.3778,
           "ci_high": 0.5278
         },
+        "sym_precision": {
+          "mean": 0.3236,
+          "ci_low": 0.2643,
+          "ci_high": 0.3861
+        },
+        "sym_f1": {
+          "mean": 0.3616,
+          "ci_low": 0.2991,
+          "ci_high": 0.4248
+        },
         "mrr": {
           "mean": 0.4278,
           "ci_low": 0.3556,
@@ -349,6 +559,16 @@
           "mean": 0.0056,
           "ci_low": 0.0,
           "ci_high": 0.0167
+        },
+        "ver_precision": {
+          "mean": 0.0028,
+          "ci_low": 0.0,
+          "ci_high": 0.0083
+        },
+        "ver_f1": {
+          "mean": 0.0037,
+          "ci_low": 0.0,
+          "ci_high": 0.0111
         },
         "answer_correct": {
           "mean": 0.0778,
@@ -361,9 +581,9 @@
           "ci_high": 460.1171
         },
         "latency_ms": {
-          "mean": 62.5195,
-          "ci_low": 51.0936,
-          "ci_high": 75.3682
+          "mean": 112.3132,
+          "ci_low": 90.3816,
+          "ci_high": 135.1145
         }
       },
       "1000": {
@@ -371,6 +591,16 @@
           "mean": 0.5611,
           "ci_low": 0.4833,
           "ci_high": 0.6333
+        },
+        "sym_precision": {
+          "mean": 0.2599,
+          "ci_low": 0.2168,
+          "ci_high": 0.3044
+        },
+        "sym_f1": {
+          "mean": 0.3306,
+          "ci_low": 0.2816,
+          "ci_high": 0.3762
         },
         "mrr": {
           "mean": 0.4616,
@@ -381,6 +611,16 @@
           "mean": 0.0167,
           "ci_low": 0.0,
           "ci_high": 0.0389
+        },
+        "ver_precision": {
+          "mean": 0.0042,
+          "ci_low": 0.0,
+          "ci_high": 0.0097
+        },
+        "ver_f1": {
+          "mean": 0.0067,
+          "ci_low": 0.0,
+          "ci_high": 0.0156
         },
         "answer_correct": {
           "mean": 0.1056,
@@ -393,9 +633,9 @@
           "ci_high": 946.6753
         },
         "latency_ms": {
-          "mean": 13.2813,
-          "ci_low": 12.063,
-          "ci_high": 14.7525
+          "mean": 20.2083,
+          "ci_low": 18.6526,
+          "ci_high": 22.3376
         }
       },
       "2000": {
@@ -403,6 +643,16 @@
           "mean": 0.6556,
           "ci_low": 0.5833,
           "ci_high": 0.7167
+        },
+        "sym_precision": {
+          "mean": 0.2375,
+          "ci_low": 0.2001,
+          "ci_high": 0.2765
+        },
+        "sym_f1": {
+          "mean": 0.3239,
+          "ci_low": 0.2812,
+          "ci_high": 0.3674
         },
         "mrr": {
           "mean": 0.484,
@@ -413,6 +663,16 @@
           "mean": 0.0167,
           "ci_low": 0.0,
           "ci_high": 0.0389
+        },
+        "ver_precision": {
+          "mean": 0.0022,
+          "ci_low": 0.0,
+          "ci_high": 0.0051
+        },
+        "ver_f1": {
+          "mean": 0.0039,
+          "ci_low": 0.0,
+          "ci_high": 0.009
         },
         "answer_correct": {
           "mean": 0.1167,
@@ -425,9 +685,9 @@
           "ci_high": 1900.4507
         },
         "latency_ms": {
-          "mean": 12.977,
-          "ci_low": 11.9115,
-          "ci_high": 14.3083
+          "mean": 19.6152,
+          "ci_low": 17.9312,
+          "ci_high": 21.7283
         }
       },
       "4000": {
@@ -435,6 +695,16 @@
           "mean": 0.7278,
           "ci_low": 0.6556,
           "ci_high": 0.7889
+        },
+        "sym_precision": {
+          "mean": 0.2123,
+          "ci_low": 0.1779,
+          "ci_high": 0.2448
+        },
+        "sym_f1": {
+          "mean": 0.302,
+          "ci_low": 0.2619,
+          "ci_high": 0.3392
         },
         "mrr": {
           "mean": 0.4956,
@@ -445,6 +715,16 @@
           "mean": 0.0278,
           "ci_low": 0.0056,
           "ci_high": 0.0556
+        },
+        "ver_precision": {
+          "mean": 0.0027,
+          "ci_low": 0.0005,
+          "ci_high": 0.0053
+        },
+        "ver_f1": {
+          "mean": 0.0049,
+          "ci_low": 0.0009,
+          "ci_high": 0.0097
         },
         "answer_correct": {
           "mean": 0.15,
@@ -457,9 +737,9 @@
           "ci_high": 3660.9081
         },
         "latency_ms": {
-          "mean": 13.7659,
-          "ci_low": 12.6398,
-          "ci_high": 15.0583
+          "mean": 16.7927,
+          "ci_low": 15.2981,
+          "ci_high": 18.545
         }
       },
       "8000": {
@@ -467,6 +747,16 @@
           "mean": 0.7833,
           "ci_low": 0.7167,
           "ci_high": 0.8389
+        },
+        "sym_precision": {
+          "mean": 0.1993,
+          "ci_low": 0.1711,
+          "ci_high": 0.2269
+        },
+        "sym_f1": {
+          "mean": 0.2956,
+          "ci_low": 0.2597,
+          "ci_high": 0.33
         },
         "mrr": {
           "mean": 0.505,
@@ -477,6 +767,16 @@
           "mean": 0.0278,
           "ci_low": 0.0056,
           "ci_high": 0.0556
+        },
+        "ver_precision": {
+          "mean": 0.0025,
+          "ci_low": 0.0005,
+          "ci_high": 0.0053
+        },
+        "ver_f1": {
+          "mean": 0.0045,
+          "ci_low": 0.0009,
+          "ci_high": 0.0093
         },
         "answer_correct": {
           "mean": 0.1778,
@@ -489,9 +789,9 @@
           "ci_high": 6539.2518
         },
         "latency_ms": {
-          "mean": 14.9356,
-          "ci_low": 13.5283,
-          "ci_high": 16.6773
+          "mean": 18.053,
+          "ci_low": 16.4708,
+          "ci_high": 19.9013
         }
       }
     },
@@ -502,6 +802,16 @@
           "ci_low": 0.5667,
           "ci_high": 0.7111
         },
+        "sym_precision": {
+          "mean": 0.4874,
+          "ci_low": 0.4241,
+          "ci_high": 0.548
+        },
+        "sym_f1": {
+          "mean": 0.5354,
+          "ci_low": 0.4708,
+          "ci_high": 0.5978
+        },
         "mrr": {
           "mean": 0.6306,
           "ci_low": 0.5583,
@@ -511,6 +821,16 @@
           "mean": 0.0167,
           "ci_low": 0.0,
           "ci_high": 0.0389
+        },
+        "ver_precision": {
+          "mean": 0.0111,
+          "ci_low": 0.0,
+          "ci_high": 0.0251
+        },
+        "ver_f1": {
+          "mean": 0.013,
+          "ci_low": 0.0,
+          "ci_high": 0.0296
         },
         "answer_correct": {
           "mean": 0.1,
@@ -523,9 +843,9 @@
           "ci_high": 454.6057
         },
         "latency_ms": {
-          "mean": 97.5827,
-          "ci_low": 88.1262,
-          "ci_high": 109.5227
+          "mean": 181.7328,
+          "ci_low": 167.7204,
+          "ci_high": 198.8469
         }
       },
       "1000": {
@@ -533,6 +853,16 @@
           "mean": 0.7556,
           "ci_low": 0.6943,
           "ci_high": 0.8167
+        },
+        "sym_precision": {
+          "mean": 0.404,
+          "ci_low": 0.3541,
+          "ci_high": 0.4539
+        },
+        "sym_f1": {
+          "mean": 0.498,
+          "ci_low": 0.4455,
+          "ci_high": 0.5486
         },
         "mrr": {
           "mean": 0.6689,
@@ -543,6 +873,16 @@
           "mean": 0.0167,
           "ci_low": 0.0,
           "ci_high": 0.0389
+        },
+        "ver_precision": {
+          "mean": 0.0053,
+          "ci_low": 0.0,
+          "ci_high": 0.0125
+        },
+        "ver_f1": {
+          "mean": 0.0078,
+          "ci_low": 0.0,
+          "ci_high": 0.0178
         },
         "answer_correct": {
           "mean": 0.1278,
@@ -555,9 +895,9 @@
           "ci_high": 933.8946
         },
         "latency_ms": {
-          "mean": 68.4613,
-          "ci_low": 66.3968,
-          "ci_high": 70.5217
+          "mean": 121.3613,
+          "ci_low": 117.1314,
+          "ci_high": 125.2886
         }
       },
       "2000": {
@@ -565,6 +905,16 @@
           "mean": 0.8333,
           "ci_low": 0.7722,
           "ci_high": 0.8889
+        },
+        "sym_precision": {
+          "mean": 0.3651,
+          "ci_low": 0.3247,
+          "ci_high": 0.4058
+        },
+        "sym_f1": {
+          "mean": 0.479,
+          "ci_low": 0.4329,
+          "ci_high": 0.5236
         },
         "mrr": {
           "mean": 0.6902,
@@ -575,6 +925,16 @@
           "mean": 0.0167,
           "ci_low": 0.0,
           "ci_high": 0.0389
+        },
+        "ver_precision": {
+          "mean": 0.0038,
+          "ci_low": 0.0,
+          "ci_high": 0.0089
+        },
+        "ver_f1": {
+          "mean": 0.006,
+          "ci_low": 0.0,
+          "ci_high": 0.0139
         },
         "answer_correct": {
           "mean": 0.1611,
@@ -587,9 +947,9 @@
           "ci_high": 1899.6582
         },
         "latency_ms": {
-          "mean": 68.3709,
-          "ci_low": 66.4085,
-          "ci_high": 70.4581
+          "mean": 103.0143,
+          "ci_low": 98.4031,
+          "ci_high": 107.6245
         }
       },
       "4000": {
@@ -597,6 +957,16 @@
           "mean": 0.8556,
           "ci_low": 0.8,
           "ci_high": 0.9
+        },
+        "sym_precision": {
+          "mean": 0.3311,
+          "ci_low": 0.2942,
+          "ci_high": 0.3683
+        },
+        "sym_f1": {
+          "mean": 0.4474,
+          "ci_low": 0.4043,
+          "ci_high": 0.4886
         },
         "mrr": {
           "mean": 0.6941,
@@ -607,6 +977,16 @@
           "mean": 0.0167,
           "ci_low": 0.0,
           "ci_high": 0.0389
+        },
+        "ver_precision": {
+          "mean": 0.002,
+          "ci_low": 0.0,
+          "ci_high": 0.0045
+        },
+        "ver_f1": {
+          "mean": 0.0035,
+          "ci_low": 0.0,
+          "ci_high": 0.008
         },
         "answer_correct": {
           "mean": 0.1778,
@@ -619,9 +999,9 @@
           "ci_high": 3650.8232
         },
         "latency_ms": {
-          "mean": 69.0423,
-          "ci_low": 66.8913,
-          "ci_high": 71.3629
+          "mean": 131.4236,
+          "ci_low": 128.6076,
+          "ci_high": 134.4741
         }
       },
       "8000": {
@@ -629,6 +1009,16 @@
           "mean": 0.8722,
           "ci_low": 0.8167,
           "ci_high": 0.9167
+        },
+        "sym_precision": {
+          "mean": 0.3069,
+          "ci_low": 0.2737,
+          "ci_high": 0.3412
+        },
+        "sym_f1": {
+          "mean": 0.4276,
+          "ci_low": 0.3891,
+          "ci_high": 0.4663
         },
         "mrr": {
           "mean": 0.6967,
@@ -639,6 +1029,16 @@
           "mean": 0.0167,
           "ci_low": 0.0,
           "ci_high": 0.0389
+        },
+        "ver_precision": {
+          "mean": 0.0017,
+          "ci_low": 0.0,
+          "ci_high": 0.004
+        },
+        "ver_f1": {
+          "mean": 0.0031,
+          "ci_low": 0.0,
+          "ci_high": 0.0073
         },
         "answer_correct": {
           "mean": 0.1944,
@@ -651,9 +1051,9 @@
           "ci_high": 6723.5704
         },
         "latency_ms": {
-          "mean": 70.8539,
-          "ci_low": 68.4974,
-          "ci_high": 73.2182
+          "mean": 97.5032,
+          "ci_low": 92.3752,
+          "ci_high": 102.247
         }
       }
     },
@@ -664,6 +1064,16 @@
           "ci_low": 0.8778,
           "ci_high": 0.9556
         },
+        "sym_precision": {
+          "mean": 0.8351,
+          "ci_low": 0.7903,
+          "ci_high": 0.8792
+        },
+        "sym_f1": {
+          "mean": 0.8668,
+          "ci_low": 0.8257,
+          "ci_high": 0.9046
+        },
         "mrr": {
           "mean": 0.9194,
           "ci_low": 0.875,
@@ -673,6 +1083,16 @@
           "mean": 0.6722,
           "ci_low": 0.5944,
           "ci_high": 0.7389
+        },
+        "ver_precision": {
+          "mean": 0.5085,
+          "ci_low": 0.4415,
+          "ci_high": 0.5736
+        },
+        "ver_f1": {
+          "mean": 0.556,
+          "ci_low": 0.4862,
+          "ci_high": 0.618
         },
         "answer_correct": {
           "mean": 0.5556,
@@ -685,9 +1105,9 @@
           "ci_high": 477.9004
         },
         "latency_ms": {
-          "mean": 515.6278,
-          "ci_low": 382.6577,
-          "ci_high": 688.957
+          "mean": 833.2053,
+          "ci_low": 624.2788,
+          "ci_high": 1115.2445
         }
       },
       "1000": {
@@ -695,6 +1115,16 @@
           "mean": 0.9389,
           "ci_low": 0.9,
           "ci_high": 0.9722
+        },
+        "sym_precision": {
+          "mean": 0.7541,
+          "ci_low": 0.7097,
+          "ci_high": 0.7979
+        },
+        "sym_f1": {
+          "mean": 0.8127,
+          "ci_low": 0.7722,
+          "ci_high": 0.8513
         },
         "mrr": {
           "mean": 0.9224,
@@ -705,6 +1135,16 @@
           "mean": 0.7333,
           "ci_low": 0.6611,
           "ci_high": 0.7944
+        },
+        "ver_precision": {
+          "mean": 0.4374,
+          "ci_low": 0.3794,
+          "ci_high": 0.493
+        },
+        "ver_f1": {
+          "mean": 0.5071,
+          "ci_low": 0.4477,
+          "ci_high": 0.563
         },
         "answer_correct": {
           "mean": 0.6556,
@@ -717,9 +1157,9 @@
           "ci_high": 975.8836
         },
         "latency_ms": {
-          "mean": 155.7903,
-          "ci_low": 140.5296,
-          "ci_high": 171.4344
+          "mean": 353.4568,
+          "ci_low": 315.4606,
+          "ci_high": 398.35
         }
       },
       "2000": {
@@ -727,6 +1167,16 @@
           "mean": 0.9667,
           "ci_low": 0.9389,
           "ci_high": 0.9889
+        },
+        "sym_precision": {
+          "mean": 0.684,
+          "ci_low": 0.6381,
+          "ci_high": 0.7275
+        },
+        "sym_f1": {
+          "mean": 0.7592,
+          "ci_low": 0.7191,
+          "ci_high": 0.7968
         },
         "mrr": {
           "mean": 0.9278,
@@ -737,6 +1187,16 @@
           "mean": 0.8056,
           "ci_low": 0.7389,
           "ci_high": 0.8611
+        },
+        "ver_precision": {
+          "mean": 0.3455,
+          "ci_low": 0.2945,
+          "ci_high": 0.3977
+        },
+        "ver_f1": {
+          "mean": 0.4295,
+          "ci_low": 0.3785,
+          "ci_high": 0.48
         },
         "answer_correct": {
           "mean": 0.7556,
@@ -749,9 +1209,9 @@
           "ci_high": 1970.4781
         },
         "latency_ms": {
-          "mean": 167.1052,
-          "ci_low": 150.2606,
-          "ci_high": 187.0351
+          "mean": 344.222,
+          "ci_low": 310.5938,
+          "ci_high": 381.6978
         }
       },
       "4000": {
@@ -759,6 +1219,16 @@
           "mean": 0.9778,
           "ci_low": 0.9556,
           "ci_high": 0.9944
+        },
+        "sym_precision": {
+          "mean": 0.6146,
+          "ci_low": 0.5656,
+          "ci_high": 0.66
+        },
+        "sym_f1": {
+          "mean": 0.7024,
+          "ci_low": 0.661,
+          "ci_high": 0.743
         },
         "mrr": {
           "mean": 0.9288,
@@ -769,6 +1239,16 @@
           "mean": 0.8556,
           "ci_low": 0.8,
           "ci_high": 0.9056
+        },
+        "ver_precision": {
+          "mean": 0.2772,
+          "ci_low": 0.2315,
+          "ci_high": 0.326
+        },
+        "ver_f1": {
+          "mean": 0.3604,
+          "ci_low": 0.3158,
+          "ci_high": 0.4075
         },
         "answer_correct": {
           "mean": 0.8444,
@@ -781,9 +1261,9 @@
           "ci_high": 3968.1449
         },
         "latency_ms": {
-          "mean": 169.1937,
-          "ci_low": 154.3544,
-          "ci_high": 184.8039
+          "mean": 347.8787,
+          "ci_low": 316.0191,
+          "ci_high": 381.5352
         }
       },
       "8000": {
@@ -791,6 +1271,16 @@
           "mean": 0.9833,
           "ci_low": 0.9611,
           "ci_high": 1.0
+        },
+        "sym_precision": {
+          "mean": 0.4832,
+          "ci_low": 0.4398,
+          "ci_high": 0.5282
+        },
+        "sym_f1": {
+          "mean": 0.596,
+          "ci_low": 0.5544,
+          "ci_high": 0.6357
         },
         "mrr": {
           "mean": 0.9299,
@@ -801,6 +1291,16 @@
           "mean": 0.9389,
           "ci_low": 0.9,
           "ci_high": 0.9667
+        },
+        "ver_precision": {
+          "mean": 0.1976,
+          "ci_low": 0.1649,
+          "ci_high": 0.2308
+        },
+        "ver_f1": {
+          "mean": 0.2871,
+          "ci_low": 0.252,
+          "ci_high": 0.3214
         },
         "answer_correct": {
           "mean": 0.9111,
@@ -813,9 +1313,9 @@
           "ci_high": 7931.276
         },
         "latency_ms": {
-          "mean": 191.2461,
-          "ci_low": 172.5443,
-          "ci_high": 213.9297
+          "mean": 307.3977,
+          "ci_low": 281.4853,
+          "ci_high": 338.8553
         }
       }
     },
@@ -826,6 +1326,16 @@
           "ci_low": 0.5611,
           "ci_high": 0.7056
         },
+        "sym_precision": {
+          "mean": 0.4492,
+          "ci_low": 0.3913,
+          "ci_high": 0.5096
+        },
+        "sym_f1": {
+          "mean": 0.5062,
+          "ci_low": 0.4457,
+          "ci_high": 0.5692
+        },
         "mrr": {
           "mean": 0.6019,
           "ci_low": 0.5306,
@@ -835,6 +1345,16 @@
           "mean": 0.0111,
           "ci_low": 0.0,
           "ci_high": 0.0278
+        },
+        "ver_precision": {
+          "mean": 0.0083,
+          "ci_low": 0.0,
+          "ci_high": 0.0222
+        },
+        "ver_f1": {
+          "mean": 0.0093,
+          "ci_low": 0.0,
+          "ci_high": 0.0241
         },
         "answer_correct": {
           "mean": 0.1111,
@@ -847,9 +1367,9 @@
           "ci_high": 467.8185
         },
         "latency_ms": {
-          "mean": 101.4188,
-          "ci_low": 91.2602,
-          "ci_high": 112.8836
+          "mean": 168.8063,
+          "ci_low": 153.206,
+          "ci_high": 186.7146
         }
       },
       "1000": {
@@ -857,6 +1377,16 @@
           "mean": 0.7056,
           "ci_low": 0.6333,
           "ci_high": 0.7722
+        },
+        "sym_precision": {
+          "mean": 0.3621,
+          "ci_low": 0.3175,
+          "ci_high": 0.4089
+        },
+        "sym_f1": {
+          "mean": 0.4549,
+          "ci_low": 0.4055,
+          "ci_high": 0.5061
         },
         "mrr": {
           "mean": 0.6292,
@@ -867,6 +1397,16 @@
           "mean": 0.0167,
           "ci_low": 0.0,
           "ci_high": 0.0389
+        },
+        "ver_precision": {
+          "mean": 0.0044,
+          "ci_low": 0.0,
+          "ci_high": 0.0098
+        },
+        "ver_f1": {
+          "mean": 0.0069,
+          "ci_low": 0.0,
+          "ci_high": 0.0154
         },
         "answer_correct": {
           "mean": 0.1389,
@@ -879,9 +1419,9 @@
           "ci_high": 961.0839
         },
         "latency_ms": {
-          "mean": 54.4962,
-          "ci_low": 53.2415,
-          "ci_high": 55.8195
+          "mean": 122.7659,
+          "ci_low": 119.0456,
+          "ci_high": 126.5054
         }
       },
       "2000": {
@@ -889,6 +1429,16 @@
           "mean": 0.7944,
           "ci_low": 0.7333,
           "ci_high": 0.85
+        },
+        "sym_precision": {
+          "mean": 0.3291,
+          "ci_low": 0.2922,
+          "ci_high": 0.3686
+        },
+        "sym_f1": {
+          "mean": 0.4397,
+          "ci_low": 0.3957,
+          "ci_high": 0.4826
         },
         "mrr": {
           "mean": 0.6525,
@@ -899,6 +1449,16 @@
           "mean": 0.0167,
           "ci_low": 0.0,
           "ci_high": 0.0389
+        },
+        "ver_precision": {
+          "mean": 0.0036,
+          "ci_low": 0.0,
+          "ci_high": 0.009
+        },
+        "ver_f1": {
+          "mean": 0.0058,
+          "ci_low": 0.0,
+          "ci_high": 0.0139
         },
         "answer_correct": {
           "mean": 0.1667,
@@ -911,9 +1471,9 @@
           "ci_high": 1954.1503
         },
         "latency_ms": {
-          "mean": 55.0418,
-          "ci_low": 53.4976,
-          "ci_high": 56.6816
+          "mean": 137.9716,
+          "ci_low": 133.0481,
+          "ci_high": 142.8356
         }
       },
       "4000": {
@@ -921,6 +1481,16 @@
           "mean": 0.8389,
           "ci_low": 0.7833,
           "ci_high": 0.8889
+        },
+        "sym_precision": {
+          "mean": 0.282,
+          "ci_low": 0.249,
+          "ci_high": 0.3182
+        },
+        "sym_f1": {
+          "mean": 0.3915,
+          "ci_low": 0.3536,
+          "ci_high": 0.4309
         },
         "mrr": {
           "mean": 0.6621,
@@ -931,6 +1501,16 @@
           "mean": 0.0167,
           "ci_low": 0.0,
           "ci_high": 0.0389
+        },
+        "ver_precision": {
+          "mean": 0.0015,
+          "ci_low": 0.0,
+          "ci_high": 0.0035
+        },
+        "ver_f1": {
+          "mean": 0.0028,
+          "ci_low": 0.0,
+          "ci_high": 0.0064
         },
         "answer_correct": {
           "mean": 0.1833,
@@ -943,9 +1523,9 @@
           "ci_high": 3933.3851
         },
         "latency_ms": {
-          "mean": 55.2555,
-          "ci_low": 53.7979,
-          "ci_high": 56.6789
+          "mean": 96.3391,
+          "ci_low": 90.5997,
+          "ci_high": 101.4038
         }
       },
       "8000": {
@@ -953,6 +1533,16 @@
           "mean": 0.8833,
           "ci_low": 0.8333,
           "ci_high": 0.9278
+        },
+        "sym_precision": {
+          "mean": 0.2324,
+          "ci_low": 0.2073,
+          "ci_high": 0.2605
+        },
+        "sym_f1": {
+          "mean": 0.3436,
+          "ci_low": 0.3128,
+          "ci_high": 0.3781
         },
         "mrr": {
           "mean": 0.6712,
@@ -963,6 +1553,16 @@
           "mean": 0.0278,
           "ci_low": 0.0056,
           "ci_high": 0.0556
+        },
+        "ver_precision": {
+          "mean": 0.0022,
+          "ci_low": 0.0005,
+          "ci_high": 0.0043
+        },
+        "ver_f1": {
+          "mean": 0.004,
+          "ci_low": 0.0009,
+          "ci_high": 0.008
         },
         "answer_correct": {
           "mean": 0.1944,
@@ -975,9 +1575,9 @@
           "ci_high": 7571.1197
         },
         "latency_ms": {
-          "mean": 54.8416,
-          "ci_low": 53.3901,
-          "ci_high": 56.2012
+          "mean": 114.7218,
+          "ci_low": 111.5847,
+          "ci_high": 117.9667
         }
       }
     },
@@ -988,6 +1588,16 @@
           "ci_low": 0.8611,
           "ci_high": 0.9444
         },
+        "sym_precision": {
+          "mean": 0.7796,
+          "ci_low": 0.7305,
+          "ci_high": 0.8255
+        },
+        "sym_f1": {
+          "mean": 0.8218,
+          "ci_low": 0.7769,
+          "ci_high": 0.862
+        },
         "mrr": {
           "mean": 0.8769,
           "ci_low": 0.8287,
@@ -997,6 +1607,16 @@
           "mean": 0.2833,
           "ci_low": 0.2276,
           "ci_high": 0.35
+        },
+        "ver_precision": {
+          "mean": 0.1546,
+          "ci_low": 0.1167,
+          "ci_high": 0.1972
+        },
+        "ver_f1": {
+          "mean": 0.1889,
+          "ci_low": 0.1468,
+          "ci_high": 0.2369
         },
         "answer_correct": {
           "mean": 0.3556,
@@ -1009,9 +1629,9 @@
           "ci_high": 458.4511
         },
         "latency_ms": {
-          "mean": 267.3868,
-          "ci_low": 235.5404,
-          "ci_high": 299.8656
+          "mean": 400.4659,
+          "ci_low": 358.1255,
+          "ci_high": 446.7124
         }
       },
       "1000": {
@@ -1019,6 +1639,16 @@
           "mean": 0.9278,
           "ci_low": 0.8887,
           "ci_high": 0.9611
+        },
+        "sym_precision": {
+          "mean": 0.6997,
+          "ci_low": 0.6516,
+          "ci_high": 0.7454
+        },
+        "sym_f1": {
+          "mean": 0.7718,
+          "ci_low": 0.7283,
+          "ci_high": 0.8117
         },
         "mrr": {
           "mean": 0.8838,
@@ -1029,6 +1659,16 @@
           "mean": 0.4056,
           "ci_low": 0.3389,
           "ci_high": 0.4722
+        },
+        "ver_precision": {
+          "mean": 0.1284,
+          "ci_low": 0.1027,
+          "ci_high": 0.1571
+        },
+        "ver_f1": {
+          "mean": 0.1858,
+          "ci_low": 0.152,
+          "ci_high": 0.2222
         },
         "answer_correct": {
           "mean": 0.5222,
@@ -1041,9 +1681,9 @@
           "ci_high": 948.0746
         },
         "latency_ms": {
-          "mean": 67.7513,
-          "ci_low": 63.2563,
-          "ci_high": 73.1971
+          "mean": 124.3976,
+          "ci_low": 116.1242,
+          "ci_high": 132.978
         }
       },
       "2000": {
@@ -1051,6 +1691,16 @@
           "mean": 0.9333,
           "ci_low": 0.8944,
           "ci_high": 0.9667
+        },
+        "sym_precision": {
+          "mean": 0.6632,
+          "ci_low": 0.6152,
+          "ci_high": 0.709
+        },
+        "sym_f1": {
+          "mean": 0.7431,
+          "ci_low": 0.6974,
+          "ci_high": 0.7834
         },
         "mrr": {
           "mean": 0.8844,
@@ -1061,6 +1711,16 @@
           "mean": 0.5056,
           "ci_low": 0.4333,
           "ci_high": 0.5724
+        },
+        "ver_precision": {
+          "mean": 0.1065,
+          "ci_low": 0.0881,
+          "ci_high": 0.1289
+        },
+        "ver_f1": {
+          "mean": 0.167,
+          "ci_low": 0.1421,
+          "ci_high": 0.1932
         },
         "answer_correct": {
           "mean": 0.6222,
@@ -1073,9 +1733,9 @@
           "ci_high": 1940.1961
         },
         "latency_ms": {
-          "mean": 65.244,
-          "ci_low": 62.4227,
-          "ci_high": 68.0233
+          "mean": 134.712,
+          "ci_low": 129.3222,
+          "ci_high": 139.7179
         }
       },
       "4000": {
@@ -1083,6 +1743,16 @@
           "mean": 0.95,
           "ci_low": 0.9167,
           "ci_high": 0.9778
+        },
+        "sym_precision": {
+          "mean": 0.5998,
+          "ci_low": 0.5547,
+          "ci_high": 0.6442
+        },
+        "sym_f1": {
+          "mean": 0.6959,
+          "ci_low": 0.6535,
+          "ci_high": 0.7355
         },
         "mrr": {
           "mean": 0.889,
@@ -1093,6 +1763,16 @@
           "mean": 0.5667,
           "ci_low": 0.4944,
           "ci_high": 0.6279
+        },
+        "ver_precision": {
+          "mean": 0.0879,
+          "ci_low": 0.072,
+          "ci_high": 0.1059
+        },
+        "ver_f1": {
+          "mean": 0.1448,
+          "ci_low": 0.1225,
+          "ci_high": 0.1677
         },
         "answer_correct": {
           "mean": 0.7167,
@@ -1105,9 +1785,9 @@
           "ci_high": 3895.9175
         },
         "latency_ms": {
-          "mean": 67.4651,
-          "ci_low": 64.4133,
-          "ci_high": 70.4341
+          "mean": 118.2965,
+          "ci_low": 112.907,
+          "ci_high": 124.1673
         }
       },
       "8000": {
@@ -1115,6 +1795,16 @@
           "mean": 0.9778,
           "ci_low": 0.95,
           "ci_high": 0.9944
+        },
+        "sym_precision": {
+          "mean": 0.5623,
+          "ci_low": 0.5205,
+          "ci_high": 0.6047
+        },
+        "sym_f1": {
+          "mean": 0.6705,
+          "ci_low": 0.6317,
+          "ci_high": 0.7063
         },
         "mrr": {
           "mean": 0.8958,
@@ -1125,6 +1815,16 @@
           "mean": 0.6167,
           "ci_low": 0.5444,
           "ci_high": 0.6833
+        },
+        "ver_precision": {
+          "mean": 0.0797,
+          "ci_low": 0.0677,
+          "ci_high": 0.0945
+        },
+        "ver_f1": {
+          "mean": 0.1346,
+          "ci_low": 0.1155,
+          "ci_high": 0.1563
         },
         "answer_correct": {
           "mean": 0.7833,
@@ -1137,9 +1837,9 @@
           "ci_high": 7600.8615
         },
         "latency_ms": {
-          "mean": 72.4966,
-          "ci_low": 69.3882,
-          "ci_high": 75.9062
+          "mean": 144.5384,
+          "ci_low": 137.8444,
+          "ci_high": 151.0877
         }
       }
     },
@@ -1150,6 +1850,16 @@
           "ci_low": 0.8554,
           "ci_high": 0.9389
         },
+        "sym_precision": {
+          "mean": 0.8059,
+          "ci_low": 0.7577,
+          "ci_high": 0.8497
+        },
+        "sym_f1": {
+          "mean": 0.8401,
+          "ci_low": 0.7957,
+          "ci_high": 0.8811
+        },
         "mrr": {
           "mean": 0.8972,
           "ci_low": 0.85,
@@ -1159,6 +1869,16 @@
           "mean": 0.6667,
           "ci_low": 0.5889,
           "ci_high": 0.7333
+        },
+        "ver_precision": {
+          "mean": 0.4988,
+          "ci_low": 0.4324,
+          "ci_high": 0.5613
+        },
+        "ver_f1": {
+          "mean": 0.5475,
+          "ci_low": 0.4797,
+          "ci_high": 0.6093
         },
         "answer_correct": {
           "mean": 0.55,
@@ -1171,9 +1891,9 @@
           "ci_high": 479.1397
         },
         "latency_ms": {
-          "mean": 413.8791,
-          "ci_low": 297.4836,
-          "ci_high": 563.8487
+          "mean": 594.2681,
+          "ci_low": 436.7526,
+          "ci_high": 783.666
         }
       },
       "1000": {
@@ -1181,6 +1901,16 @@
           "mean": 0.9167,
           "ci_low": 0.8722,
           "ci_high": 0.9556
+        },
+        "sym_precision": {
+          "mean": 0.7301,
+          "ci_low": 0.6821,
+          "ci_high": 0.7742
+        },
+        "sym_f1": {
+          "mean": 0.7903,
+          "ci_low": 0.7456,
+          "ci_high": 0.8299
         },
         "mrr": {
           "mean": 0.9002,
@@ -1191,6 +1921,16 @@
           "mean": 0.7278,
           "ci_low": 0.6556,
           "ci_high": 0.7889
+        },
+        "ver_precision": {
+          "mean": 0.4328,
+          "ci_low": 0.3725,
+          "ci_high": 0.4892
+        },
+        "ver_f1": {
+          "mean": 0.5007,
+          "ci_low": 0.4433,
+          "ci_high": 0.558
         },
         "answer_correct": {
           "mean": 0.65,
@@ -1203,9 +1943,9 @@
           "ci_high": 973.9682
         },
         "latency_ms": {
-          "mean": 109.0679,
-          "ci_low": 93.4596,
-          "ci_high": 125.9816
+          "mean": 146.7702,
+          "ci_low": 123.1372,
+          "ci_high": 171.1442
         }
       },
       "2000": {
@@ -1213,6 +1953,16 @@
           "mean": 0.9333,
           "ci_low": 0.8944,
           "ci_high": 0.9667
+        },
+        "sym_precision": {
+          "mean": 0.6522,
+          "ci_low": 0.6041,
+          "ci_high": 0.7012
+        },
+        "sym_f1": {
+          "mean": 0.7279,
+          "ci_low": 0.6846,
+          "ci_high": 0.7699
         },
         "mrr": {
           "mean": 0.9037,
@@ -1223,6 +1973,16 @@
           "mean": 0.8,
           "ci_low": 0.7388,
           "ci_high": 0.8611
+        },
+        "ver_precision": {
+          "mean": 0.3441,
+          "ci_low": 0.2933,
+          "ci_high": 0.3968
+        },
+        "ver_f1": {
+          "mean": 0.4265,
+          "ci_low": 0.376,
+          "ci_high": 0.4768
         },
         "answer_correct": {
           "mean": 0.75,
@@ -1235,9 +1995,9 @@
           "ci_high": 1970.5114
         },
         "latency_ms": {
-          "mean": 120.6111,
-          "ci_low": 103.565,
-          "ci_high": 140.102
+          "mean": 169.4448,
+          "ci_low": 145.3812,
+          "ci_high": 197.6755
         }
       },
       "4000": {
@@ -1245,6 +2005,16 @@
           "mean": 0.95,
           "ci_low": 0.9167,
           "ci_high": 0.9778
+        },
+        "sym_precision": {
+          "mean": 0.569,
+          "ci_low": 0.5218,
+          "ci_high": 0.6188
+        },
+        "sym_f1": {
+          "mean": 0.6607,
+          "ci_low": 0.6164,
+          "ci_high": 0.7065
         },
         "mrr": {
           "mean": 0.9057,
@@ -1255,6 +2025,16 @@
           "mean": 0.8444,
           "ci_low": 0.7889,
           "ci_high": 0.8944
+        },
+        "ver_precision": {
+          "mean": 0.2713,
+          "ci_low": 0.2259,
+          "ci_high": 0.3199
+        },
+        "ver_f1": {
+          "mean": 0.3511,
+          "ci_low": 0.3071,
+          "ci_high": 0.4001
         },
         "answer_correct": {
           "mean": 0.8333,
@@ -1267,9 +2047,9 @@
           "ci_high": 3967.9511
         },
         "latency_ms": {
-          "mean": 117.6189,
-          "ci_low": 102.9084,
-          "ci_high": 132.4516
+          "mean": 163.6257,
+          "ci_low": 143.7768,
+          "ci_high": 183.7292
         }
       },
       "8000": {
@@ -1277,6 +2057,16 @@
           "mean": 0.9667,
           "ci_low": 0.9389,
           "ci_high": 0.9889
+        },
+        "sym_precision": {
+          "mean": 0.436,
+          "ci_low": 0.3948,
+          "ci_high": 0.4823
+        },
+        "sym_f1": {
+          "mean": 0.5516,
+          "ci_low": 0.5106,
+          "ci_high": 0.5928
         },
         "mrr": {
           "mean": 0.9099,
@@ -1287,6 +2077,16 @@
           "mean": 0.9111,
           "ci_low": 0.8667,
           "ci_high": 0.95
+        },
+        "ver_precision": {
+          "mean": 0.1902,
+          "ci_low": 0.1567,
+          "ci_high": 0.2238
+        },
+        "ver_f1": {
+          "mean": 0.2744,
+          "ci_low": 0.2388,
+          "ci_high": 0.3101
         },
         "answer_correct": {
           "mean": 0.8833,
@@ -1299,9 +2099,9 @@
           "ci_high": 7922.7083
         },
         "latency_ms": {
-          "mean": 138.3407,
-          "ci_low": 120.7434,
-          "ci_high": 159.9505
+          "mean": 192.0989,
+          "ci_low": 169.0794,
+          "ci_high": 218.941
         }
       }
     },
@@ -1312,12 +2112,32 @@
           "ci_low": 0.1722,
           "ci_high": 0.289
         },
+        "sym_precision": {
+          "mean": 0.2278,
+          "ci_low": 0.1722,
+          "ci_high": 0.289
+        },
+        "sym_f1": {
+          "mean": 0.2278,
+          "ci_low": 0.1722,
+          "ci_high": 0.289
+        },
         "mrr": {
           "mean": 0.2278,
           "ci_low": 0.1722,
           "ci_high": 0.289
         },
         "exact_version": {
+          "mean": 0.1056,
+          "ci_low": 0.0667,
+          "ci_high": 0.1556
+        },
+        "ver_precision": {
+          "mean": 0.1056,
+          "ci_low": 0.0667,
+          "ci_high": 0.1556
+        },
+        "ver_f1": {
           "mean": 0.1056,
           "ci_low": 0.0667,
           "ci_high": 0.1556
@@ -1333,9 +2153,9 @@
           "ci_high": 435.9335
         },
         "latency_ms": {
-          "mean": 810.8399,
-          "ci_low": 716.8381,
-          "ci_high": 929.6609
+          "mean": 1072.5184,
+          "ci_low": 952.041,
+          "ci_high": 1217.5207
         }
       },
       "1000": {
@@ -1343,6 +2163,16 @@
           "mean": 0.2444,
           "ci_low": 0.1833,
           "ci_high": 0.3056
+        },
+        "sym_precision": {
+          "mean": 0.2046,
+          "ci_low": 0.1528,
+          "ci_high": 0.2639
+        },
+        "sym_f1": {
+          "mean": 0.2185,
+          "ci_low": 0.1633,
+          "ci_high": 0.2778
         },
         "mrr": {
           "mean": 0.2361,
@@ -1353,6 +2183,16 @@
           "mean": 0.1222,
           "ci_low": 0.0778,
           "ci_high": 0.1722
+        },
+        "ver_precision": {
+          "mean": 0.0657,
+          "ci_low": 0.0407,
+          "ci_high": 0.0954
+        },
+        "ver_f1": {
+          "mean": 0.0839,
+          "ci_low": 0.0528,
+          "ci_high": 0.1191
         },
         "answer_correct": {
           "mean": 0.3167,
@@ -1365,9 +2205,9 @@
           "ci_high": 922.4903
         },
         "latency_ms": {
-          "mean": 489.7069,
-          "ci_low": 466.2598,
-          "ci_high": 516.0207
+          "mean": 665.8691,
+          "ci_low": 623.9829,
+          "ci_high": 717.8929
         }
       },
       "2000": {
@@ -1375,6 +2215,16 @@
           "mean": 0.3111,
           "ci_low": 0.2444,
           "ci_high": 0.3778
+        },
+        "sym_precision": {
+          "mean": 0.2253,
+          "ci_low": 0.1742,
+          "ci_high": 0.2832
+        },
+        "sym_f1": {
+          "mean": 0.2504,
+          "ci_low": 0.195,
+          "ci_high": 0.3116
         },
         "mrr": {
           "mean": 0.2542,
@@ -1385,6 +2235,16 @@
           "mean": 0.1611,
           "ci_low": 0.111,
           "ci_high": 0.2222
+        },
+        "ver_precision": {
+          "mean": 0.0574,
+          "ci_low": 0.0365,
+          "ci_high": 0.0824
+        },
+        "ver_f1": {
+          "mean": 0.0808,
+          "ci_low": 0.0525,
+          "ci_high": 0.1126
         },
         "answer_correct": {
           "mean": 0.3556,
@@ -1397,9 +2257,9 @@
           "ci_high": 1930.0321
         },
         "latency_ms": {
-          "mean": 551.2478,
-          "ci_low": 526.285,
-          "ci_high": 579.7471
+          "mean": 644.3162,
+          "ci_low": 612.4555,
+          "ci_high": 680.3054
         }
       },
       "4000": {
@@ -1407,6 +2267,16 @@
           "mean": 0.4111,
           "ci_low": 0.3389,
           "ci_high": 0.4833
+        },
+        "sym_precision": {
+          "mean": 0.2191,
+          "ci_low": 0.1718,
+          "ci_high": 0.2677
+        },
+        "sym_f1": {
+          "mean": 0.2665,
+          "ci_low": 0.214,
+          "ci_high": 0.3172
         },
         "mrr": {
           "mean": 0.267,
@@ -1417,6 +2287,16 @@
           "mean": 0.2722,
           "ci_low": 0.2111,
           "ci_high": 0.3389
+        },
+        "ver_precision": {
+          "mean": 0.0531,
+          "ci_low": 0.0385,
+          "ci_high": 0.0696
+        },
+        "ver_f1": {
+          "mean": 0.0848,
+          "ci_low": 0.0628,
+          "ci_high": 0.1088
         },
         "answer_correct": {
           "mean": 0.4333,
@@ -1429,9 +2309,9 @@
           "ci_high": 3934.98
         },
         "latency_ms": {
-          "mean": 653.9228,
-          "ci_low": 618.3911,
-          "ci_high": 695.8686
+          "mean": 655.005,
+          "ci_low": 608.5896,
+          "ci_high": 714.9494
         }
       },
       "8000": {
@@ -1439,6 +2319,16 @@
           "mean": 0.5167,
           "ci_low": 0.4444,
           "ci_high": 0.589
+        },
+        "sym_precision": {
+          "mean": 0.1984,
+          "ci_low": 0.1578,
+          "ci_high": 0.2377
+        },
+        "sym_f1": {
+          "mean": 0.2626,
+          "ci_low": 0.2153,
+          "ci_high": 0.3082
         },
         "mrr": {
           "mean": 0.2737,
@@ -1449,6 +2339,16 @@
           "mean": 0.3667,
           "ci_low": 0.2944,
           "ci_high": 0.4389
+        },
+        "ver_precision": {
+          "mean": 0.0439,
+          "ci_low": 0.0327,
+          "ci_high": 0.0563
+        },
+        "ver_f1": {
+          "mean": 0.0747,
+          "ci_low": 0.0572,
+          "ci_high": 0.0939
         },
         "answer_correct": {
           "mean": 0.5222,
@@ -1461,9 +2361,9 @@
           "ci_high": 7928.2581
         },
         "latency_ms": {
-          "mean": 661.6117,
-          "ci_low": 623.9371,
-          "ci_high": 705.338
+          "mean": 664.18,
+          "ci_low": 624.2048,
+          "ci_high": 709.7198
         }
       }
     }
@@ -2144,12 +3044,27 @@
           "ci_low": 0.12,
           "ci_high": 0.36
         },
+        "sym_precision": {
+          "mean": 0.24,
+          "ci_low": 0.12,
+          "ci_high": 0.36
+        },
+        "sym_f1": {
+          "mean": 0.24,
+          "ci_low": 0.12,
+          "ci_high": 0.36
+        },
         "mrr": {
           "mean": 0.24,
           "ci_low": 0.12,
           "ci_high": 0.36
         },
         "file_recall": {
+          "mean": 0.24,
+          "ci_low": 0.12,
+          "ci_high": 0.36
+        },
+        "file_precision": {
           "mean": 0.24,
           "ci_low": 0.12,
           "ci_high": 0.36
@@ -2160,13 +3075,23 @@
           "ci_high": 494.6015
         },
         "latency_ms": {
-          "mean": 24.5774,
-          "ci_low": 20.4644,
-          "ci_high": 29.464
+          "mean": 17.0558,
+          "ci_low": 14.1444,
+          "ci_high": 20.3983
         }
       },
       "1000": {
         "sym_recall": {
+          "mean": 0.24,
+          "ci_low": 0.12,
+          "ci_high": 0.36
+        },
+        "sym_precision": {
+          "mean": 0.24,
+          "ci_low": 0.12,
+          "ci_high": 0.36
+        },
+        "sym_f1": {
           "mean": 0.24,
           "ci_low": 0.12,
           "ci_high": 0.36
@@ -2177,6 +3102,11 @@
           "ci_high": 0.36
         },
         "file_recall": {
+          "mean": 0.24,
+          "ci_low": 0.12,
+          "ci_high": 0.36
+        },
+        "file_precision": {
           "mean": 0.24,
           "ci_low": 0.12,
           "ci_high": 0.36
@@ -2187,9 +3117,9 @@
           "ci_high": 990.48
         },
         "latency_ms": {
-          "mean": 20.6804,
-          "ci_low": 17.3593,
-          "ci_high": 24.4488
+          "mean": 14.4984,
+          "ci_low": 12.2839,
+          "ci_high": 17.2332
         }
       },
       "2000": {
@@ -2198,6 +3128,16 @@
           "ci_low": 0.12,
           "ci_high": 0.36
         },
+        "sym_precision": {
+          "mean": 0.2,
+          "ci_low": 0.1,
+          "ci_high": 0.31
+        },
+        "sym_f1": {
+          "mean": 0.2133,
+          "ci_low": 0.1067,
+          "ci_high": 0.3333
+        },
         "mrr": {
           "mean": 0.24,
           "ci_low": 0.12,
@@ -2208,15 +3148,20 @@
           "ci_low": 0.12,
           "ci_high": 0.36
         },
+        "file_precision": {
+          "mean": 0.2,
+          "ci_low": 0.1,
+          "ci_high": 0.31
+        },
         "tokens_used": {
           "mean": 1986.76,
           "ci_low": 1980.92,
           "ci_high": 1991.6415
         },
         "latency_ms": {
-          "mean": 32.1206,
-          "ci_low": 26.0163,
-          "ci_high": 38.9062
+          "mean": 19.1048,
+          "ci_low": 15.6669,
+          "ci_high": 22.9504
         }
       },
       "4000": {
@@ -2225,12 +3170,27 @@
           "ci_low": 0.12,
           "ci_high": 0.36
         },
+        "sym_precision": {
+          "mean": 0.24,
+          "ci_low": 0.12,
+          "ci_high": 0.36
+        },
+        "sym_f1": {
+          "mean": 0.24,
+          "ci_low": 0.12,
+          "ci_high": 0.36
+        },
         "mrr": {
           "mean": 0.24,
           "ci_low": 0.12,
           "ci_high": 0.36
         },
         "file_recall": {
+          "mean": 0.24,
+          "ci_low": 0.12,
+          "ci_high": 0.36
+        },
+        "file_precision": {
           "mean": 0.24,
           "ci_low": 0.12,
           "ci_high": 0.36
@@ -2241,15 +3201,25 @@
           "ci_high": 3980.281
         },
         "latency_ms": {
-          "mean": 37.5444,
-          "ci_low": 30.8106,
-          "ci_high": 44.9164
+          "mean": 28.4504,
+          "ci_low": 22.91,
+          "ci_high": 34.3766
         }
       }
     },
     "grep_sliding_window": {
       "500": {
         "sym_recall": {
+          "mean": 0.1,
+          "ci_low": 0.02,
+          "ci_high": 0.18
+        },
+        "sym_precision": {
+          "mean": 0.1,
+          "ci_low": 0.02,
+          "ci_high": 0.18
+        },
+        "sym_f1": {
           "mean": 0.1,
           "ci_low": 0.02,
           "ci_high": 0.18
@@ -2264,15 +3234,20 @@
           "ci_low": 0.1,
           "ci_high": 0.32
         },
+        "file_precision": {
+          "mean": 0.2,
+          "ci_low": 0.1,
+          "ci_high": 0.32
+        },
         "tokens_used": {
           "mean": 394.26,
           "ci_low": 377.9795,
           "ci_high": 409.6815
         },
         "latency_ms": {
-          "mean": 9.639,
-          "ci_low": 9.0372,
-          "ci_high": 10.2418
+          "mean": 10.958,
+          "ci_low": 8.7602,
+          "ci_high": 14.0233
         }
       },
       "1000": {
@@ -2280,6 +3255,16 @@
           "mean": 0.18,
           "ci_low": 0.08,
           "ci_high": 0.3
+        },
+        "sym_precision": {
+          "mean": 0.1033,
+          "ci_low": 0.04,
+          "ci_high": 0.1767
+        },
+        "sym_f1": {
+          "mean": 0.1267,
+          "ci_low": 0.0533,
+          "ci_high": 0.2133
         },
         "mrr": {
           "mean": 0.1367,
@@ -2291,15 +3276,20 @@
           "ci_low": 0.18,
           "ci_high": 0.42
         },
+        "file_precision": {
+          "mean": 0.1767,
+          "ci_low": 0.0999,
+          "ci_high": 0.2634
+        },
         "tokens_used": {
           "mean": 885.06,
           "ci_low": 856.576,
           "ci_high": 912.422
         },
         "latency_ms": {
-          "mean": 10.0092,
-          "ci_low": 9.639,
-          "ci_high": 10.3827
+          "mean": 10.504,
+          "ci_low": 9.8355,
+          "ci_high": 11.1726
         }
       },
       "2000": {
@@ -2307,6 +3297,16 @@
           "mean": 0.28,
           "ci_low": 0.16,
           "ci_high": 0.42
+        },
+        "sym_precision": {
+          "mean": 0.0923,
+          "ci_low": 0.047,
+          "ci_high": 0.1407
+        },
+        "sym_f1": {
+          "mean": 0.1337,
+          "ci_low": 0.071,
+          "ci_high": 0.1996
         },
         "mrr": {
           "mean": 0.1623,
@@ -2318,15 +3318,20 @@
           "ci_low": 0.32,
           "ci_high": 0.58
         },
+        "file_precision": {
+          "mean": 0.1783,
+          "ci_low": 0.1177,
+          "ci_high": 0.2434
+        },
         "tokens_used": {
           "mean": 1894.72,
           "ci_low": 1867.494,
           "ci_high": 1919.8005
         },
         "latency_ms": {
-          "mean": 10.6744,
-          "ci_low": 10.2103,
-          "ci_high": 11.1093
+          "mean": 9.199,
+          "ci_low": 8.6962,
+          "ci_high": 9.7265
         }
       },
       "4000": {
@@ -2334,6 +3339,16 @@
           "mean": 0.38,
           "ci_low": 0.26,
           "ci_high": 0.52
+        },
+        "sym_precision": {
+          "mean": 0.0699,
+          "ci_low": 0.0399,
+          "ci_high": 0.1046
+        },
+        "sym_f1": {
+          "mean": 0.1124,
+          "ci_low": 0.0671,
+          "ci_high": 0.1623
         },
         "mrr": {
           "mean": 0.1764,
@@ -2345,15 +3360,20 @@
           "ci_low": 0.5,
           "ci_high": 0.76
         },
+        "file_precision": {
+          "mean": 0.1709,
+          "ci_low": 0.1205,
+          "ci_high": 0.223
+        },
         "tokens_used": {
           "mean": 3878.72,
           "ci_low": 3858.5915,
           "ci_high": 3897.0005
         },
         "latency_ms": {
-          "mean": 12.2618,
-          "ci_low": 11.4626,
-          "ci_high": 13.1543
+          "mean": 8.3662,
+          "ci_low": 7.875,
+          "ci_high": 8.8582
         }
       }
     },
@@ -2363,6 +3383,16 @@
           "mean": 0.14,
           "ci_low": 0.06,
           "ci_high": 0.2405
+        },
+        "sym_precision": {
+          "mean": 0.13,
+          "ci_low": 0.0498,
+          "ci_high": 0.23
+        },
+        "sym_f1": {
+          "mean": 0.1333,
+          "ci_low": 0.0532,
+          "ci_high": 0.2333
         },
         "mrr": {
           "mean": 0.14,
@@ -2374,15 +3404,20 @@
           "ci_low": 0.16,
           "ci_high": 0.4
         },
+        "file_precision": {
+          "mean": 0.245,
+          "ci_low": 0.135,
+          "ci_high": 0.355
+        },
         "tokens_used": {
           "mean": 446.86,
           "ci_low": 429.47,
           "ci_high": 461.428
         },
         "latency_ms": {
-          "mean": 32.9748,
-          "ci_low": 26.6946,
-          "ci_high": 40.4489
+          "mean": 45.0144,
+          "ci_low": 34.2175,
+          "ci_high": 57.7394
         }
       },
       "1000": {
@@ -2390,6 +3425,16 @@
           "mean": 0.22,
           "ci_low": 0.1,
           "ci_high": 0.34
+        },
+        "sym_precision": {
+          "mean": 0.1153,
+          "ci_low": 0.0486,
+          "ci_high": 0.192
+        },
+        "sym_f1": {
+          "mean": 0.14,
+          "ci_low": 0.0633,
+          "ci_high": 0.2267
         },
         "mrr": {
           "mean": 0.1767,
@@ -2401,15 +3446,20 @@
           "ci_low": 0.2,
           "ci_high": 0.44
         },
+        "file_precision": {
+          "mean": 0.2113,
+          "ci_low": 0.1227,
+          "ci_high": 0.314
+        },
         "tokens_used": {
           "mean": 909.02,
           "ci_low": 862.331,
           "ci_high": 945.3045
         },
         "latency_ms": {
-          "mean": 10.5732,
-          "ci_low": 8.7433,
-          "ci_high": 12.7699
+          "mean": 9.3996,
+          "ci_low": 7.931,
+          "ci_high": 10.9732
         }
       },
       "2000": {
@@ -2417,6 +3467,16 @@
           "mean": 0.34,
           "ci_low": 0.2,
           "ci_high": 0.48
+        },
+        "sym_precision": {
+          "mean": 0.1338,
+          "ci_low": 0.0677,
+          "ci_high": 0.2106
+        },
+        "sym_f1": {
+          "mean": 0.1764,
+          "ci_low": 0.098,
+          "ci_high": 0.2618
         },
         "mrr": {
           "mean": 0.206,
@@ -2428,15 +3488,20 @@
           "ci_low": 0.3,
           "ci_high": 0.56
         },
+        "file_precision": {
+          "mean": 0.2169,
+          "ci_low": 0.1361,
+          "ci_high": 0.2999
+        },
         "tokens_used": {
           "mean": 1767.28,
           "ci_low": 1674.3585,
           "ci_high": 1844.3045
         },
         "latency_ms": {
-          "mean": 10.0934,
-          "ci_low": 8.2934,
-          "ci_high": 12.2878
+          "mean": 7.4864,
+          "ci_low": 6.2115,
+          "ci_high": 8.9702
         }
       },
       "4000": {
@@ -2444,6 +3509,16 @@
           "mean": 0.44,
           "ci_low": 0.3195,
           "ci_high": 0.58
+        },
+        "sym_precision": {
+          "mean": 0.1255,
+          "ci_low": 0.0635,
+          "ci_high": 0.1976
+        },
+        "sym_f1": {
+          "mean": 0.1701,
+          "ci_low": 0.0989,
+          "ci_high": 0.2469
         },
         "mrr": {
           "mean": 0.218,
@@ -2455,15 +3530,20 @@
           "ci_low": 0.34,
           "ci_high": 0.62
         },
+        "file_precision": {
+          "mean": 0.2202,
+          "ci_low": 0.1438,
+          "ci_high": 0.302
+        },
         "tokens_used": {
           "mean": 3015.5,
           "ci_low": 2729.36,
           "ci_high": 3294.8455
         },
         "latency_ms": {
-          "mean": 9.984,
-          "ci_low": 8.069,
-          "ci_high": 12.2089
+          "mean": 7.7942,
+          "ci_low": 6.3939,
+          "ci_high": 9.506
         }
       }
     },
@@ -2473,6 +3553,16 @@
           "mean": 0.24,
           "ci_low": 0.12,
           "ci_high": 0.36
+        },
+        "sym_precision": {
+          "mean": 0.23,
+          "ci_low": 0.12,
+          "ci_high": 0.3402
+        },
+        "sym_f1": {
+          "mean": 0.2333,
+          "ci_low": 0.12,
+          "ci_high": 0.3468
         },
         "mrr": {
           "mean": 0.23,
@@ -2484,15 +3574,20 @@
           "ci_low": 0.16,
           "ci_high": 0.4
         },
+        "file_precision": {
+          "mean": 0.27,
+          "ci_low": 0.15,
+          "ci_high": 0.39
+        },
         "tokens_used": {
           "mean": 396.34,
           "ci_low": 354.33,
           "ci_high": 432.1865
         },
         "latency_ms": {
-          "mean": 81.8968,
-          "ci_low": 77.0149,
-          "ci_high": 86.9588
+          "mean": 100.9802,
+          "ci_low": 90.1789,
+          "ci_high": 116.2361
         }
       },
       "1000": {
@@ -2500,6 +3595,16 @@
           "mean": 0.3,
           "ci_low": 0.18,
           "ci_high": 0.4205
+        },
+        "sym_precision": {
+          "mean": 0.2133,
+          "ci_low": 0.1199,
+          "ci_high": 0.3167
+        },
+        "sym_f1": {
+          "mean": 0.2393,
+          "ci_low": 0.1386,
+          "ci_high": 0.3487
         },
         "mrr": {
           "mean": 0.26,
@@ -2511,15 +3616,20 @@
           "ci_low": 0.24,
           "ci_high": 0.5
         },
+        "file_precision": {
+          "mean": 0.25,
+          "ci_low": 0.1566,
+          "ci_high": 0.3567
+        },
         "tokens_used": {
           "mean": 729.2,
           "ci_low": 639.935,
           "ci_high": 810.7585
         },
         "latency_ms": {
-          "mean": 89.019,
-          "ci_low": 83.9083,
-          "ci_high": 94.7797
+          "mean": 81.9338,
+          "ci_low": 73.9094,
+          "ci_high": 91.4304
         }
       },
       "2000": {
@@ -2527,6 +3637,16 @@
           "mean": 0.36,
           "ci_low": 0.24,
           "ci_high": 0.5
+        },
+        "sym_precision": {
+          "mean": 0.1913,
+          "ci_low": 0.11,
+          "ci_high": 0.2863
+        },
+        "sym_f1": {
+          "mean": 0.2335,
+          "ci_low": 0.143,
+          "ci_high": 0.3361
         },
         "mrr": {
           "mean": 0.2817,
@@ -2538,15 +3658,20 @@
           "ci_low": 0.24,
           "ci_high": 0.52
         },
+        "file_precision": {
+          "mean": 0.2277,
+          "ci_low": 0.1357,
+          "ci_high": 0.3317
+        },
         "tokens_used": {
           "mean": 1329.6,
           "ci_low": 1149.998,
           "ci_high": 1520.546
         },
         "latency_ms": {
-          "mean": 81.8608,
-          "ci_low": 77.673,
-          "ci_high": 86.006
+          "mean": 92.916,
+          "ci_low": 85.244,
+          "ci_high": 101.6742
         }
       },
       "4000": {
@@ -2554,6 +3679,16 @@
           "mean": 0.4,
           "ci_low": 0.28,
           "ci_high": 0.54
+        },
+        "sym_precision": {
+          "mean": 0.185,
+          "ci_low": 0.1062,
+          "ci_high": 0.2782
+        },
+        "sym_f1": {
+          "mean": 0.2318,
+          "ci_low": 0.1444,
+          "ci_high": 0.3339
         },
         "mrr": {
           "mean": 0.2912,
@@ -2565,15 +3700,20 @@
           "ci_low": 0.32,
           "ci_high": 0.6
         },
+        "file_precision": {
+          "mean": 0.2278,
+          "ci_low": 0.1488,
+          "ci_high": 0.3246
+        },
         "tokens_used": {
           "mean": 2498.22,
           "ci_low": 2082.8075,
           "ci_high": 2874.1295
         },
         "latency_ms": {
-          "mean": 79.9774,
-          "ci_low": 74.8712,
-          "ci_high": 85.0794
+          "mean": 95.7,
+          "ci_low": 87.6792,
+          "ci_high": 104.4293
         }
       }
     },
@@ -2583,6 +3723,16 @@
           "mean": 0.26,
           "ci_low": 0.14,
           "ci_high": 0.38
+        },
+        "sym_precision": {
+          "mean": 0.25,
+          "ci_low": 0.13,
+          "ci_high": 0.37
+        },
+        "sym_f1": {
+          "mean": 0.2533,
+          "ci_low": 0.1333,
+          "ci_high": 0.3733
         },
         "mrr": {
           "mean": 0.26,
@@ -2594,15 +3744,20 @@
           "ci_low": 0.2,
           "ci_high": 0.48
         },
+        "file_precision": {
+          "mean": 0.2933,
+          "ci_low": 0.1732,
+          "ci_high": 0.4133
+        },
         "tokens_used": {
           "mean": 456.7,
           "ci_low": 437.9755,
           "ci_high": 472.0
         },
         "latency_ms": {
-          "mean": 128.6672,
-          "ci_low": 119.842,
-          "ci_high": 137.9838
+          "mean": 222.7382,
+          "ci_low": 201.5395,
+          "ci_high": 252.9877
         }
       },
       "1000": {
@@ -2610,6 +3765,16 @@
           "mean": 0.28,
           "ci_low": 0.16,
           "ci_high": 0.4
+        },
+        "sym_precision": {
+          "mean": 0.1573,
+          "ci_low": 0.075,
+          "ci_high": 0.2473
+        },
+        "sym_f1": {
+          "mean": 0.1911,
+          "ci_low": 0.0976,
+          "ci_high": 0.2885
         },
         "mrr": {
           "mean": 0.27,
@@ -2621,15 +3786,20 @@
           "ci_low": 0.22,
           "ci_high": 0.48
         },
+        "file_precision": {
+          "mean": 0.2013,
+          "ci_low": 0.118,
+          "ci_high": 0.2997
+        },
         "tokens_used": {
           "mean": 918.18,
           "ci_low": 884.2335,
           "ci_high": 945.3615
         },
         "latency_ms": {
-          "mean": 89.6996,
-          "ci_low": 83.735,
-          "ci_high": 96.258
+          "mean": 125.654,
+          "ci_low": 116.3137,
+          "ci_high": 134.7177
         }
       },
       "2000": {
@@ -2637,6 +3807,16 @@
           "mean": 0.36,
           "ci_low": 0.22,
           "ci_high": 0.5
+        },
+        "sym_precision": {
+          "mean": 0.1516,
+          "ci_low": 0.0874,
+          "ci_high": 0.2216
+        },
+        "sym_f1": {
+          "mean": 0.1993,
+          "ci_low": 0.118,
+          "ci_high": 0.2859
         },
         "mrr": {
           "mean": 0.3033,
@@ -2648,15 +3828,20 @@
           "ci_low": 0.36,
           "ci_high": 0.64
         },
+        "file_precision": {
+          "mean": 0.2426,
+          "ci_low": 0.1552,
+          "ci_high": 0.3342
+        },
         "tokens_used": {
           "mean": 1853.08,
           "ci_low": 1787.461,
           "ci_high": 1906.0005
         },
         "latency_ms": {
-          "mean": 87.5536,
-          "ci_low": 82.1508,
-          "ci_high": 93.2677
+          "mean": 86.5256,
+          "ci_low": 78.055,
+          "ci_high": 96.2913
         }
       },
       "4000": {
@@ -2664,6 +3849,16 @@
           "mean": 0.54,
           "ci_low": 0.4,
           "ci_high": 0.68
+        },
+        "sym_precision": {
+          "mean": 0.1306,
+          "ci_low": 0.0846,
+          "ci_high": 0.1793
+        },
+        "sym_f1": {
+          "mean": 0.1969,
+          "ci_low": 0.134,
+          "ci_high": 0.2621
         },
         "mrr": {
           "mean": 0.3382,
@@ -2675,15 +3870,20 @@
           "ci_low": 0.52,
           "ci_high": 0.78
         },
+        "file_precision": {
+          "mean": 0.2265,
+          "ci_low": 0.1668,
+          "ci_high": 0.2883
+        },
         "tokens_used": {
           "mean": 3581.4,
           "ci_low": 3376.329,
           "ci_high": 3763.746
         },
         "latency_ms": {
-          "mean": 85.892,
-          "ci_low": 80.7124,
-          "ci_high": 91.2185
+          "mean": 80.5266,
+          "ci_low": 75.1149,
+          "ci_high": 86.1469
         }
       }
     },
@@ -2693,6 +3893,16 @@
           "mean": 0.2,
           "ci_low": 0.1,
           "ci_high": 0.32
+        },
+        "sym_precision": {
+          "mean": 0.1767,
+          "ci_low": 0.0767,
+          "ci_high": 0.2834
+        },
+        "sym_f1": {
+          "mean": 0.1833,
+          "ci_low": 0.08,
+          "ci_high": 0.2933
         },
         "mrr": {
           "mean": 0.2,
@@ -2704,15 +3914,20 @@
           "ci_low": 0.16,
           "ci_high": 0.42
         },
+        "file_precision": {
+          "mean": 0.2333,
+          "ci_low": 0.1267,
+          "ci_high": 0.3467
+        },
         "tokens_used": {
           "mean": 457.28,
           "ci_low": 437.959,
           "ci_high": 472.042
         },
         "latency_ms": {
-          "mean": 123.7722,
-          "ci_low": 116.3907,
-          "ci_high": 131.0574
+          "mean": 174.429,
+          "ci_low": 156.6732,
+          "ci_high": 194.5829
         }
       },
       "1000": {
@@ -2720,6 +3935,16 @@
           "mean": 0.24,
           "ci_low": 0.12,
           "ci_high": 0.36
+        },
+        "sym_precision": {
+          "mean": 0.1163,
+          "ci_low": 0.0507,
+          "ci_high": 0.1937
+        },
+        "sym_f1": {
+          "mean": 0.1473,
+          "ci_low": 0.0667,
+          "ci_high": 0.2314
         },
         "mrr": {
           "mean": 0.22,
@@ -2731,15 +3956,20 @@
           "ci_low": 0.18,
           "ci_high": 0.44
         },
+        "file_precision": {
+          "mean": 0.1723,
+          "ci_low": 0.091,
+          "ci_high": 0.263
+        },
         "tokens_used": {
           "mean": 918.9,
           "ci_low": 885.6445,
           "ci_high": 945.6405
         },
         "latency_ms": {
-          "mean": 84.1194,
-          "ci_low": 79.6647,
-          "ci_high": 89.0423
+          "mean": 136.3612,
+          "ci_low": 129.6716,
+          "ci_high": 143.3698
         }
       },
       "2000": {
@@ -2747,6 +3977,16 @@
           "mean": 0.34,
           "ci_low": 0.2,
           "ci_high": 0.48
+        },
+        "sym_precision": {
+          "mean": 0.1314,
+          "ci_low": 0.0699,
+          "ci_high": 0.2021
+        },
+        "sym_f1": {
+          "mean": 0.1753,
+          "ci_low": 0.101,
+          "ci_high": 0.2562
         },
         "mrr": {
           "mean": 0.2633,
@@ -2758,15 +3998,20 @@
           "ci_low": 0.34,
           "ci_high": 0.62
         },
+        "file_precision": {
+          "mean": 0.2188,
+          "ci_low": 0.1432,
+          "ci_high": 0.2999
+        },
         "tokens_used": {
           "mean": 1852.4,
           "ci_low": 1787.186,
           "ci_high": 1905.1115
         },
         "latency_ms": {
-          "mean": 86.2068,
-          "ci_low": 80.6056,
-          "ci_high": 92.6526
+          "mean": 139.934,
+          "ci_low": 132.2688,
+          "ci_high": 147.698
         }
       },
       "4000": {
@@ -2774,6 +4019,16 @@
           "mean": 0.52,
           "ci_low": 0.38,
           "ci_high": 0.66
+        },
+        "sym_precision": {
+          "mean": 0.1232,
+          "ci_low": 0.0785,
+          "ci_high": 0.1708
+        },
+        "sym_f1": {
+          "mean": 0.1852,
+          "ci_low": 0.124,
+          "ci_high": 0.2501
         },
         "mrr": {
           "mean": 0.2982,
@@ -2785,15 +4040,20 @@
           "ci_low": 0.52,
           "ci_high": 0.78
         },
+        "file_precision": {
+          "mean": 0.2213,
+          "ci_low": 0.1623,
+          "ci_high": 0.2827
+        },
         "tokens_used": {
           "mean": 3561.36,
           "ci_low": 3346.003,
           "ci_high": 3745.565
         },
         "latency_ms": {
-          "mean": 119.3578,
-          "ci_low": 110.7739,
-          "ci_high": 127.2433
+          "mean": 137.696,
+          "ci_low": 131.0474,
+          "ci_high": 146.2604
         }
       }
     },
@@ -2803,6 +4063,16 @@
           "mean": 0.26,
           "ci_low": 0.14,
           "ci_high": 0.38
+        },
+        "sym_precision": {
+          "mean": 0.25,
+          "ci_low": 0.13,
+          "ci_high": 0.37
+        },
+        "sym_f1": {
+          "mean": 0.2533,
+          "ci_low": 0.1333,
+          "ci_high": 0.3733
         },
         "mrr": {
           "mean": 0.26,
@@ -2814,15 +4084,20 @@
           "ci_low": 0.2,
           "ci_high": 0.48
         },
+        "file_precision": {
+          "mean": 0.2933,
+          "ci_low": 0.1732,
+          "ci_high": 0.4133
+        },
         "tokens_used": {
           "mean": 456.7,
           "ci_low": 437.9755,
           "ci_high": 472.0
         },
         "latency_ms": {
-          "mean": 162.4912,
-          "ci_low": 152.7733,
-          "ci_high": 173.3984
+          "mean": 158.5744,
+          "ci_low": 135.9417,
+          "ci_high": 187.8528
         }
       },
       "1000": {
@@ -2830,6 +4105,16 @@
           "mean": 0.28,
           "ci_low": 0.16,
           "ci_high": 0.4
+        },
+        "sym_precision": {
+          "mean": 0.1573,
+          "ci_low": 0.075,
+          "ci_high": 0.2473
+        },
+        "sym_f1": {
+          "mean": 0.1911,
+          "ci_low": 0.0976,
+          "ci_high": 0.2885
         },
         "mrr": {
           "mean": 0.27,
@@ -2841,15 +4126,20 @@
           "ci_low": 0.22,
           "ci_high": 0.48
         },
+        "file_precision": {
+          "mean": 0.2013,
+          "ci_low": 0.118,
+          "ci_high": 0.2997
+        },
         "tokens_used": {
           "mean": 918.18,
           "ci_low": 884.2335,
           "ci_high": 945.3615
         },
         "latency_ms": {
-          "mean": 105.4884,
-          "ci_low": 100.418,
-          "ci_high": 110.3096
+          "mean": 79.1666,
+          "ci_low": 73.4048,
+          "ci_high": 84.7049
         }
       },
       "2000": {
@@ -2857,6 +4147,16 @@
           "mean": 0.36,
           "ci_low": 0.22,
           "ci_high": 0.5
+        },
+        "sym_precision": {
+          "mean": 0.1516,
+          "ci_low": 0.0874,
+          "ci_high": 0.2216
+        },
+        "sym_f1": {
+          "mean": 0.1993,
+          "ci_low": 0.118,
+          "ci_high": 0.2859
         },
         "mrr": {
           "mean": 0.3033,
@@ -2868,15 +4168,20 @@
           "ci_low": 0.36,
           "ci_high": 0.64
         },
+        "file_precision": {
+          "mean": 0.2426,
+          "ci_low": 0.1552,
+          "ci_high": 0.3342
+        },
         "tokens_used": {
           "mean": 1853.08,
           "ci_low": 1787.461,
           "ci_high": 1906.0005
         },
         "latency_ms": {
-          "mean": 111.9286,
-          "ci_low": 105.8003,
-          "ci_high": 117.9653
+          "mean": 107.9948,
+          "ci_low": 94.6608,
+          "ci_high": 121.1983
         }
       },
       "4000": {
@@ -2884,6 +4189,16 @@
           "mean": 0.54,
           "ci_low": 0.4,
           "ci_high": 0.68
+        },
+        "sym_precision": {
+          "mean": 0.1306,
+          "ci_low": 0.0846,
+          "ci_high": 0.1793
+        },
+        "sym_f1": {
+          "mean": 0.1969,
+          "ci_low": 0.134,
+          "ci_high": 0.2621
         },
         "mrr": {
           "mean": 0.3382,
@@ -2895,15 +4210,20 @@
           "ci_low": 0.52,
           "ci_high": 0.78
         },
+        "file_precision": {
+          "mean": 0.2265,
+          "ci_low": 0.1668,
+          "ci_high": 0.2883
+        },
         "tokens_used": {
           "mean": 3581.4,
           "ci_low": 3376.329,
           "ci_high": 3763.746
         },
         "latency_ms": {
-          "mean": 105.8292,
-          "ci_low": 99.4596,
-          "ci_high": 112.6995
+          "mean": 149.112,
+          "ci_low": 140.7795,
+          "ci_high": 158.0608
         }
       }
     },
@@ -2913,6 +4233,16 @@
           "mean": 0.2,
           "ci_low": 0.1,
           "ci_high": 0.32
+        },
+        "sym_precision": {
+          "mean": 0.18,
+          "ci_low": 0.08,
+          "ci_high": 0.29
+        },
+        "sym_f1": {
+          "mean": 0.1867,
+          "ci_low": 0.0865,
+          "ci_high": 0.2933
         },
         "mrr": {
           "mean": 0.2,
@@ -2924,15 +4254,20 @@
           "ci_low": 0.18,
           "ci_high": 0.42
         },
+        "file_precision": {
+          "mean": 0.26,
+          "ci_low": 0.15,
+          "ci_high": 0.3734
+        },
         "tokens_used": {
           "mean": 447.48,
           "ci_low": 429.8105,
           "ci_high": 462.0835
         },
         "latency_ms": {
-          "mean": 40.83,
-          "ci_low": 32.6504,
-          "ci_high": 49.7683
+          "mean": 58.2108,
+          "ci_low": 44.8401,
+          "ci_high": 72.1224
         }
       },
       "1000": {
@@ -2940,6 +4275,16 @@
           "mean": 0.24,
           "ci_low": 0.12,
           "ci_high": 0.36
+        },
+        "sym_precision": {
+          "mean": 0.1103,
+          "ci_low": 0.0493,
+          "ci_high": 0.184
+        },
+        "sym_f1": {
+          "mean": 0.1407,
+          "ci_low": 0.0667,
+          "ci_high": 0.2247
         },
         "mrr": {
           "mean": 0.2167,
@@ -2951,15 +4296,20 @@
           "ci_low": 0.2,
           "ci_high": 0.44
         },
+        "file_precision": {
+          "mean": 0.1923,
+          "ci_low": 0.112,
+          "ci_high": 0.2867
+        },
         "tokens_used": {
           "mean": 908.26,
           "ci_low": 861.9665,
           "ci_high": 945.9205
         },
         "latency_ms": {
-          "mean": 11.7076,
-          "ci_low": 9.4812,
-          "ci_high": 14.3728
+          "mean": 12.515,
+          "ci_low": 10.4026,
+          "ci_high": 14.969
         }
       },
       "2000": {
@@ -2967,6 +4317,16 @@
           "mean": 0.36,
           "ci_low": 0.22,
           "ci_high": 0.5
+        },
+        "sym_precision": {
+          "mean": 0.1196,
+          "ci_low": 0.0664,
+          "ci_high": 0.1812
+        },
+        "sym_f1": {
+          "mean": 0.1666,
+          "ci_low": 0.0984,
+          "ci_high": 0.2417
         },
         "mrr": {
           "mean": 0.246,
@@ -2978,15 +4338,20 @@
           "ci_low": 0.3,
           "ci_high": 0.56
         },
+        "file_precision": {
+          "mean": 0.2024,
+          "ci_low": 0.1299,
+          "ci_high": 0.2806
+        },
         "tokens_used": {
           "mean": 1767.54,
           "ci_low": 1674.458,
           "ci_high": 1844.171
         },
         "latency_ms": {
-          "mean": 11.406,
-          "ci_low": 9.3253,
-          "ci_high": 13.8467
+          "mean": 12.0718,
+          "ci_low": 9.6051,
+          "ci_high": 14.6681
         }
       },
       "4000": {
@@ -2994,6 +4359,16 @@
           "mean": 0.44,
           "ci_low": 0.3195,
           "ci_high": 0.58
+        },
+        "sym_precision": {
+          "mean": 0.1073,
+          "ci_low": 0.0592,
+          "ci_high": 0.164
+        },
+        "sym_f1": {
+          "mean": 0.1534,
+          "ci_low": 0.0934,
+          "ci_high": 0.2211
         },
         "mrr": {
           "mean": 0.2555,
@@ -3005,21 +4380,36 @@
           "ci_low": 0.34,
           "ci_high": 0.62
         },
+        "file_precision": {
+          "mean": 0.2021,
+          "ci_low": 0.134,
+          "ci_high": 0.2741
+        },
         "tokens_used": {
           "mean": 3016.36,
           "ci_low": 2730.1985,
           "ci_high": 3296.5655
         },
         "latency_ms": {
-          "mean": 10.5478,
-          "ci_low": 8.4263,
-          "ci_high": 13.1275
+          "mean": 11.6562,
+          "ci_low": 9.6436,
+          "ci_high": 13.8791
         }
       }
     },
     "ablation_no_ast": {
       "500": {
         "sym_recall": {
+          "mean": 0.16,
+          "ci_low": 0.06,
+          "ci_high": 0.28
+        },
+        "sym_precision": {
+          "mean": 0.16,
+          "ci_low": 0.06,
+          "ci_high": 0.28
+        },
+        "sym_f1": {
           "mean": 0.16,
           "ci_low": 0.06,
           "ci_high": 0.28
@@ -3034,15 +4424,20 @@
           "ci_low": 0.14,
           "ci_high": 0.3805
         },
+        "file_precision": {
+          "mean": 0.26,
+          "ci_low": 0.14,
+          "ci_high": 0.3805
+        },
         "tokens_used": {
           "mean": 402.66,
           "ci_low": 385.6155,
           "ci_high": 420.6205
         },
         "latency_ms": {
-          "mean": 450.0836,
-          "ci_low": 432.2165,
-          "ci_high": 468.9179
+          "mean": 491.8622,
+          "ci_low": 459.4299,
+          "ci_high": 527.4392
         }
       },
       "1000": {
@@ -3050,6 +4445,16 @@
           "mean": 0.28,
           "ci_low": 0.16,
           "ci_high": 0.42
+        },
+        "sym_precision": {
+          "mean": 0.1867,
+          "ci_low": 0.1,
+          "ci_high": 0.2833
+        },
+        "sym_f1": {
+          "mean": 0.2167,
+          "ci_low": 0.1233,
+          "ci_high": 0.3233
         },
         "mrr": {
           "mean": 0.22,
@@ -3061,15 +4466,20 @@
           "ci_low": 0.2395,
           "ci_high": 0.5
         },
+        "file_precision": {
+          "mean": 0.2567,
+          "ci_low": 0.1567,
+          "ci_high": 0.3667
+        },
         "tokens_used": {
           "mean": 836.92,
           "ci_low": 804.316,
           "ci_high": 863.2605
         },
         "latency_ms": {
-          "mean": 418.9836,
-          "ci_low": 403.477,
-          "ci_high": 434.5924
+          "mean": 481.7356,
+          "ci_low": 453.304,
+          "ci_high": 512.7581
         }
       },
       "2000": {
@@ -3077,6 +4487,16 @@
           "mean": 0.42,
           "ci_low": 0.28,
           "ci_high": 0.58
+        },
+        "sym_precision": {
+          "mean": 0.178,
+          "ci_low": 0.107,
+          "ci_high": 0.2587
+        },
+        "sym_f1": {
+          "mean": 0.2357,
+          "ci_low": 0.1474,
+          "ci_high": 0.329
         },
         "mrr": {
           "mean": 0.26,
@@ -3088,15 +4508,20 @@
           "ci_low": 0.44,
           "ci_high": 0.72
         },
+        "file_precision": {
+          "mean": 0.258,
+          "ci_low": 0.178,
+          "ci_high": 0.343
+        },
         "tokens_used": {
           "mean": 1727.58,
           "ci_low": 1618.095,
           "ci_high": 1814.034
         },
         "latency_ms": {
-          "mean": 416.1048,
-          "ci_low": 398.87,
-          "ci_high": 433.3619
+          "mean": 385.4898,
+          "ci_low": 367.0769,
+          "ci_high": 404.2309
         }
       },
       "4000": {
@@ -3104,6 +4529,16 @@
           "mean": 0.56,
           "ci_low": 0.42,
           "ci_high": 0.7
+        },
+        "sym_precision": {
+          "mean": 0.165,
+          "ci_low": 0.1075,
+          "ci_high": 0.2287
+        },
+        "sym_f1": {
+          "mean": 0.2366,
+          "ci_low": 0.1635,
+          "ci_high": 0.3141
         },
         "mrr": {
           "mean": 0.2819,
@@ -3115,18 +4550,23 @@
           "ci_low": 0.5,
           "ci_high": 0.78
         },
+        "file_precision": {
+          "mean": 0.2594,
+          "ci_low": 0.1879,
+          "ci_high": 0.3336
+        },
         "tokens_used": {
           "mean": 2891.5,
           "ci_low": 2565.7255,
           "ci_high": 3167.0715
         },
         "latency_ms": {
-          "mean": 407.3564,
-          "ci_low": 391.8246,
-          "ci_high": 423.8137
+          "mean": 405.4112,
+          "ci_low": 381.7888,
+          "ci_high": 430.8373
         }
       }
     }
   },
-  "elapsed_sec": 1426.98
+  "elapsed_sec": 1990.03
 }

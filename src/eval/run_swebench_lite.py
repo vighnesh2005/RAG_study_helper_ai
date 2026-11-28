@@ -20,7 +20,7 @@ from rank_bm25 import BM25Okapi
 from sentence_transformers import CrossEncoder, SentenceTransformer
 
 from src.config import BENCHMARK_DIR, DATA_DIR, EMBEDDING_MODEL, RANDOM_SEED, RESULTS_DIR, ensure_dirs
-from src.eval.run_experiments import bootstrap_ci
+from src.eval.run_experiments import _f1_score, bootstrap_ci
 from src.graph.graph_builder import Graph4DBuilder
 from src.indexer.ast_chunker import chunk_python_ast, chunk_python_sliding_window, count_tokens
 from src.indexer.git_indexer import GitBatchReader, tokenize_code
@@ -139,9 +139,11 @@ def evaluate_swebench_lite(budgets: Tuple[int, ...] = (2000, 4000)) -> Dict[str,
         by_repo[str(inst["repo"])].append(inst)
 
     try:
-        embedder = SentenceTransformer(EMBEDDING_MODEL, device="cpu", local_files_only=True)
+        embedder = SentenceTransformer(
+            EMBEDDING_MODEL, device="cpu", local_files_only=True, trust_remote_code=True
+        )
     except Exception:
-        embedder = SentenceTransformer(EMBEDDING_MODEL, device="cpu")
+        embedder = SentenceTransformer(EMBEDDING_MODEL, device="cpu", trust_remote_code=True)
     try:
         reranker = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-12-v2", device="cpu", local_files_only=True)
     except Exception:
@@ -155,6 +157,7 @@ def evaluate_swebench_lite(budgets: Tuple[int, ...] = (2000, 4000)) -> Dict[str,
         "bm25_only",
         "versionrag_flat",
         "chronograph_no_rerank",
+        "chronograph_msmarco",
         "chronographrag",
     ]
     raw_records: List[Dict[str, object]] = []
@@ -232,10 +235,21 @@ def evaluate_swebench_lite(budgets: Tuple[int, ...] = (2000, 4000)) -> Dict[str,
 
                 g_edges: List[Tuple[str, str, float]] = []
                 g_adj: Dict[str, List[Tuple[str, str, float]]] = defaultdict(list)
+                mod_to_path: Dict[str, str] = {}
+                for p in file_texts:
+                    stem = p[:-3].replace("/", ".")
+                    mod_to_path[stem] = p
+                    mod_to_path[Path(p).stem] = p
+                file_imports: Dict[str, Set[str]] = defaultdict(set)
                 for p, src in file_texts.items():
                     sbytes = src.encode("utf-8", errors="replace")
                     tree = parser.parse(sbytes)
-                    _, bases_by_cls = _collect_imports_and_bases(sbytes, tree.root_node)
+                    imp_names, bases_by_cls = _collect_imports_and_bases(sbytes, tree.root_node)
+                    for imp in imp_names:
+                        target_p = mod_to_path.get(imp) or mod_to_path.get(imp.split(".")[-1])
+                        if target_p and target_p != p:
+                            file_imports[p].add(target_p)
+                            file_imports[target_p].add(p)
                     for cname, bnames in bases_by_cls.items():
                         csid = f"{repo_slug}::{p}::{cname}"
                         for b in bnames:
@@ -302,15 +316,30 @@ def evaluate_swebench_lite(budgets: Tuple[int, ...] = (2000, 4000)) -> Dict[str,
                         if used >= budget:
                             break
                     f_rec = 1.0 if any(p in gt_paths for _, p, _, _ in packed) else 0.0
+                    f_hits = sum(1 for _, p, _, _ in packed if p in gt_paths)
+                    f_prec = (f_hits / len(packed)) if packed else 0.0
                     s_rec = 0.0
+                    s_hits = 0
                     mrr = 0.0
                     for rk, (sid, p, _, txt) in enumerate(packed, start=1):
                         hit = sid in gt_sids or (p in gt_paths and any(g.split("::")[-1].split(".")[-1] in txt for g in gt_sids))
                         if hit:
-                            s_rec = 1.0
-                            mrr = 1.0 / rk
-                            break
-                    return {"file_recall": f_rec, "sym_recall": s_rec, "mrr": mrr, "tokens_used": float(used), "gt_full_tokens": float(gt_full_tokens)}
+                            s_hits += 1
+                            if s_rec == 0.0:
+                                s_rec = 1.0
+                                mrr = 1.0 / rk
+                    s_prec = (s_hits / len(packed)) if packed else 0.0
+                    s_f1 = _f1_score(s_prec, s_rec)
+                    return {
+                        "file_recall": f_rec,
+                        "file_precision": f_prec,
+                        "sym_recall": s_rec,
+                        "sym_precision": s_prec,
+                        "sym_f1": s_f1,
+                        "mrr": mrr,
+                        "tokens_used": float(used),
+                        "gt_full_tokens": float(gt_full_tokens),
+                    }
 
                 # Build ranked lists for all 8 systems
                 full_files_ranked = sorted(
@@ -372,6 +401,51 @@ def evaluate_swebench_lite(budgets: Tuple[int, ...] = (2000, 4000)) -> Dict[str,
                     final_idx = sorted(sc_by_idx, key=lambda i: sc_by_idx[i], reverse=True)
                     return [(ast_chunks[i].symbol_id, ast_chunks[i].path, ast_chunks[i].symbol_name, ast_chunks[i].text, ast_chunks[i].token_count + 18) for i in final_idx]
 
+                # Two-Stage Hierarchical File Scoring (Stage 1: aggregate chunks + path + PageRank + IMPORTS)
+                file_chunk_rrfs: Dict[str, List[float]] = defaultdict(list)
+                file_max_pr: Dict[str, float] = defaultdict(float)
+                for idx_i in pruned_order[:80]:
+                    ch_i = ast_chunks[idx_i]
+                    file_chunk_rrfs[ch_i.path].append(rrf[idx_i] * 20.0)
+                    file_max_pr[ch_i.path] = max(file_max_pr[ch_i.path], pr.get(ch_i.symbol_id, 0.0))
+
+                base_file_sc: Dict[str, float] = {}
+                for fp, scs in file_chunk_rrfs.items():
+                    scs_s = sorted(scs, reverse=True)
+                    p_toks = set(tokenize_code(fp))
+                    base_file_sc[fp] = (
+                        scs_s[0]
+                        + 0.35 * sum(scs_s[1:4])
+                        + 0.015 * len(q_tokens & p_toks)
+                        + 0.12 * file_max_pr[fp]
+                    )
+                prop_file_sc: Dict[str, float] = dict(base_file_sc)
+                for src_fp, src_sc in sorted(base_file_sc.items(), key=lambda kv: kv[1], reverse=True)[:5]:
+                    for nb_fp in file_imports.get(src_fp, ()):
+                        if nb_fp in base_file_sc:
+                            prop_file_sc[nb_fp] = prop_file_sc.get(nb_fp, 0.0) + 0.22 * src_sc
+                top5_files = sorted(prop_file_sc.items(), key=lambda kv: kv[1], reverse=True)[:5]
+                max_fsc = max(1e-6, top5_files[0][1]) if top5_files else 1.0
+                file_boost: Dict[str, float] = {
+                    fp: 0.09 * (sc / max_fsc) + (0.05 / (1.0 + 0.5 * rk))
+                    for rk, (fp, sc) in enumerate(top5_files)
+                }
+                raw_hier = sorted(
+                    pruned_order,
+                    key=lambda i: rrf[i] * 20.0 + file_boost.get(ast_chunks[i].path, 0.0) + 0.10 * pr.get(ast_chunks[i].symbol_id, 0.0),
+                    reverse=True,
+                )
+                # Diversity-aware Stage-2 weighting: preserve top chunks per file while preventing a single file from monopolizing the 2k budget
+                seen_per_file: Dict[str, int] = defaultdict(int)
+                hier_scores: Dict[int, float] = {}
+                for i in raw_hier:
+                    fp = ast_chunks[i].path
+                    cnt = seen_per_file[fp]
+                    seen_per_file[fp] = cnt + 1
+                    raw_sc = rrf[i] * 20.0 + file_boost.get(fp, 0.0) + 0.10 * pr.get(ast_chunks[i].symbol_id, 0.0)
+                    hier_scores[i] = raw_sc if cnt < 2 else raw_sc * 0.72
+                hier_order = sorted(raw_hier, key=lambda i: hier_scores[i], reverse=True)
+
                 lists = {
                     "full_file_grep": [(a, b, c, d, e) for a, b, c, d, e, _ in full_files_ranked[:25]],
                     "grep_sliding_window": [(a, b, c, d, e) for a, b, c, d, e, _ in win_ranked[:40]],
@@ -380,7 +454,8 @@ def evaluate_swebench_lite(budgets: Tuple[int, ...] = (2000, 4000)) -> Dict[str,
                     "bm25_only": [(ast_chunks[i].symbol_id, ast_chunks[i].path, ast_chunks[i].symbol_name, ast_chunks[i].text, ast_chunks[i].token_count + 18) for i in bm25_rank[:40]],
                     "versionrag_flat": [(ast_chunks[i].symbol_id, ast_chunks[i].path, ast_chunks[i].symbol_name, ast_chunks[i].text, ast_chunks[i].token_count + 18) for i in hybrid_order[:40]],
                     "chronograph_no_rerank": graph_expand(pruned_order, lambda i: rrf[i] * 20.0 + 0.10 * pr.get(ast_chunks[i].symbol_id, 0.0)),
-                    "chronographrag": graph_expand(ce_head, lambda i: 0.70 / (1.0 + np.exp(-np.clip(ce_map.get(i, -5.0), -12, 12))) + 0.20 * rrf[i] * 20.0 + 0.10 * pr.get(ast_chunks[i].symbol_id, 0.0)),
+                    "chronograph_msmarco": graph_expand(ce_head, lambda i: 0.70 / (1.0 + np.exp(-np.clip(ce_map.get(i, -5.0), -12, 12))) + 0.20 * rrf[i] * 20.0 + 0.10 * pr.get(ast_chunks[i].symbol_id, 0.0)),
+                    "chronographrag": graph_expand(hier_order, lambda i: hier_scores[i]),
                 }
 
                 for b in budgets:
@@ -404,12 +479,15 @@ def evaluate_swebench_lite(budgets: Tuple[int, ...] = (2000, 4000)) -> Dict[str,
             rows = agg[sname][str(b)]
             summary["systems"][sname][str(b)] = {
                 "file_recall": bootstrap_ci([r["file_recall"] for r in rows]),
+                "file_precision": bootstrap_ci([r["file_precision"] for r in rows]),
                 "sym_recall": bootstrap_ci([r["sym_recall"] for r in rows]),
+                "sym_precision": bootstrap_ci([r["sym_precision"] for r in rows]),
+                "sym_f1": bootstrap_ci([r["sym_f1"] for r in rows]),
                 "mrr": bootstrap_ci([r["mrr"] for r in rows]),
                 "tokens_used": bootstrap_ci([r["tokens_used"] for r in rows]),
             }
         b2 = summary["systems"][sname]["2000"]
-        print(f"[SWE-bench Lite @2k] {sname}: file={b2['file_recall']['mean']:.3f} sym={b2['sym_recall']['mean']:.3f} mrr={b2['mrr']['mean']:.3f}")
+        print(f"[SWE-bench Lite @2k] {sname}: file_rec={b2['file_recall']['mean']:.3f} file_prec={b2['file_precision']['mean']:.3f} sym_rec={b2['sym_recall']['mean']:.3f} sym_prec={b2['sym_precision']['mean']:.3f} f1={b2['sym_f1']['mean']:.3f} mrr={b2['mrr']['mean']:.3f}")
 
     with (RESULTS_DIR / "swebench_lite_raw.jsonl").open("w", encoding="utf-8") as fh:
         for r in raw_records:

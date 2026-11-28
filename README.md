@@ -35,56 +35,61 @@ Add this server to your MCP client config (e.g., `mcp_config.json` / `.codex/con
 
 ## Key Verified Results
 
-### 1. AST Index Deduplication & 4-Axis Graph (5 Repos, 955 Commits)
-- **AST Index**: `14,824` occurrences → `8,933` unique embedded chunks (`39.74%` dedup), `73.08 MB`, `101.06s` embed time.
-- **No-AST Sliding Window**: `40,892` occurrences → `32,104` unique embedded chunks (`21.49%` dedup), `173.43 MB`, `683.69s` embed time (**3.6× more chunks**).
+### 1. AST Index Deduplication & 4-Axis Graph (5 Repos, 955 Commits, `jina-embeddings-v2-base-code`)
+- **AST Index**: `14,824` occurrences → `8,933` unique embedded chunks (`39.74%` dedup), `82.37 MB`, `129.25s` embed time.
+- **No-AST Sliding Window**: `40,892` occurrences → `32,104` unique embedded chunks (`21.49%` dedup), `173.43 MB`, `856.67s` embed time (**3.6× more chunks, 6.6× slower embedding**).
 - **4-Axis Graph (`1.05s` build)**: `3,056` nodes and `26,162` edges (`3,051` `CONTAINS`, `6,925` `CALLS`, `592` `IMPORTS`, `198` `INHERITS`, `8,112` `EVOLVES_TO`, `6,930` `CO_CHANGED_WITH`, `354` `RENAMED_FROM`).
 
 ### 2. HistoryQA (`N=180` eval, `20` sanity), SHA-Free (`N=80`), & Bug Localization (`N=50`) @ 2,000 Tokens
-| System | HQA Exact-Ver (%) | HQA Answer (%) | SHA-Free Exact (%) | SHA-Free Ans (%) | Loc Sym Recall (%) | Loc MRR |
+| System | HQA Rec / Prec / F1 (%) | HQA Exact-Ver (%) | HQA Answer (%) | SHA-Free Exact / Ans (%) | Loc Sym Rec (%) | Loc MRR |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Full-File Grep | 0.0 | 8.9 | 0.0 | 10.0 | 24.0 | 0.240 |
-| Grep + Window | 0.0 | 11.7 | — | — | 28.0 | 0.162 |
+| Full-File Grep | 77.2 / 76.1 / 76.4 | 0.0 | 8.9 | 0.0 / — | 24.0 | 0.240 |
+| Grep + Window | 79.4 / 43.4 / 53.4 | 0.0 | 11.7 | — | 28.0 | 0.162 |
 | Repo-Map (PageRank) | — | — | — | — | 36.0 | 0.194 |
-| Dense Snapshot (HEAD) | 1.7 | 11.7 | 2.5 | 11.3 | 34.0 | 0.206 |
-| BM25-Only | 1.7 | 16.1 | 1.3 | 15.0 | 36.0 | 0.282 |
-| VersionRAG (Flat) | 80.6 | 75.6 | 61.3 | 57.5 | 36.0 | 0.303 |
-| **ChronoGraphRAG (Ours)** | **91.1 [86.7, 95.0]** | **93.3 [89.4, 96.7]** | **73.8 [63.8, 83.8]** | **72.5 [62.5, 82.5]** | **48.0 [34.0, 62.0]** | **0.360** |
+| Dense Snapshot (HEAD) | 65.6 / 23.8 / 32.4 | 1.7 | 11.7 | — | 34.0 | 0.206 |
+| BM25-Only | 83.3 / 36.5 / 47.9 | 1.7 | 16.1 | — | 36.0 | 0.282 |
+| VersionRAG (Flat) | **96.7** / 68.4 / **75.9** | 80.6 | 75.6 | 61.3 / 57.5 | 36.0 | **0.303** |
+| **ChronoGraphRAG (Ours)** | 96.1 / 68.1 / 75.8 | **91.1 [86.7, 95.0]** | **93.3 [89.4, 96.7]** | **73.8 / 72.5** | **42.0** | 0.299 |
 
-*ChronoGraphRAG HistoryQA scaling across budgets*: **81.7%** (`500` tok) → **88.9%** (`1k`) → **93.3%** (`2k`) → **96.1%** (`4k`) → **96.7%** (`8k`).
+*ChronoGraphRAG HistoryQA scaling across budgets*: **81.7%** (`500` tok, F1 `87.3%`) → **88.9%** (`1k`, F1 `81.5%`) → **93.3%** (`2k`, F1 `75.8%`) → **96.1%** (`4k`) → **96.7%** (`8k`).
 
 ### 3. Multi-Function Agent Coupling (`N=50`) & Hot-Chunk Cache
-| System | Cluster Recall @2k (%) | Full-Cluster Hit @2k (%) | Cluster Recall @4k (%) | Full-Cluster Hit @4k (%) | Token Savings @2k (%) |
+| System | Cluster Rec @2k (%) | Cluster Prec / F1 @2k (%) | Full Hit @2k (%) | Cluster Rec @4k (%) | Token Savings @2k (%) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Full-File Grep | 33.6 | 30.0 | 33.6 | 30.0 | 66.1 |
-| Repo-Map (PageRank) | 45.7 | 18.0 | 62.6 | 32.0 | 66.2 |
-| Dense Snapshot | 46.5 | 26.0 | 54.9 | 34.0 | 68.3 |
-| VersionRAG (Flat) | 62.2 | 34.0 | 68.7 | 42.0 | 67.5 |
-| ChronoGraph (No Rerank) | 65.6 | 38.0 | **75.8** | **56.0** | 66.9 |
-| **ChronoGraphRAG (Ours)** | **67.5** | **42.0** | 75.4 | **56.0** | 66.7 |
+| Full-File Grep | 33.6 | 36.0 / 34.4 | 30.0 | 33.6 | 66.1 |
+| Repo-Map (PageRank) | 45.7 | 11.0 / 16.5 | 18.0 | 62.6 | 66.2 |
+| Dense Snapshot | 46.5 | 36.6 / 38.4 | 26.0 | 54.9 | **68.3** |
+| VersionRAG (Flat) | 62.2 | **58.5 / 57.5** | 34.0 | 68.7 | 67.5 |
+| ChronoGraph (Flat Graph) | 65.6 | 41.2 / 48.3 | 38.0 | 75.8 | 66.9 |
+| ChronoGraph (+MS-MARCO) | 70.1 | 49.2 / 55.0 | 42.0 | **80.3** | 66.8 |
+| **ChronoGraphRAG (Ours)** | **71.5** | 48.2 / 55.1 | **48.0** | 78.6 | 66.8 |
 
-- **Hot-Chunk Cache** (`20` queries × `3` turns): cold **`2,018.2 ms`** → warm **`42.2 ms`** (**`47.84×` speedup**), `47.47%` overall hit rate, **`859,368` tokens saved** out of `977,364` full-file equivalent tokens (**`87.93%` token savings**).
+- **Hot-Chunk Cache** (`20` queries × `3` turns): cold **`1,938.7 ms`** → warm **`40.56 ms`** (**`47.79×` speedup**), `49.86%` overall hit rate, **`859,368` tokens saved** out of `977,364` full-file equivalent tokens (**`87.93%` token savings**).
 
 ### 4. External Benchmark: `SWE-bench Lite` Localization (`N=30` across `requests`, `flask`, `seaborn`, `pylint`, `pytest`)
-| System | File Recall @2k (%) | Sym Recall @2k (%) | File Recall @4k (%) | Sym Recall @4k (%) |
-| --- | ---: | ---: | ---: | ---: |
-| Full-File Grep | 20.0 | 20.0 | 20.0 | 20.0 |
-| Grep + Window | 33.3 | 16.7 | 46.7 | 36.7 |
-| Repo-Map (PageRank) | 66.7 | 26.7 | 76.7 | 36.7 |
-| Dense Snapshot (HEAD) | 66.7 | 46.7 | 70.0 | 50.0 |
-| BM25-Only | 43.3 | 40.0 | 53.3 | 50.0 |
-| VersionRAG (Flat) | 63.3 | 43.3 | 70.0 | **56.7** |
-| **ChronoGraph (No Rerank)** | **70.0** | **50.0** | **80.0** | **56.7** |
-| ChronoGraphRAG (+ MS-MARCO) | 56.7 | 36.7 | **80.0** | 53.3 |
+| System | File Rec @2k (%) | Sym Rec @2k (%) | MRR @2k | File Rec @4k (%) | Sym Rec @4k (%) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Full-File Grep | 20.0 | 20.0 | 0.200 | 20.0 | 20.0 |
+| Grep + Window | 33.3 | 16.7 | 0.123 | 53.3 | 30.0 |
+| Repo-Map (PageRank) | 66.7 | 26.7 | 0.017 | 73.3 | 30.0 |
+| Dense Snapshot (HEAD) | 66.7 | 46.7 | 0.331 | 70.0 | 56.7 |
+| BM25-Only | 43.3 | 40.0 | **0.339** | 53.3 | 50.0 |
+| VersionRAG (Flat) | 63.3 | 43.3 | 0.297 | 70.0 | 56.7 |
+| ChronoGraph (Flat Graph) | 70.0 | **50.0** | 0.280 | 80.0 | 56.7 |
+| ChronoGraph (+MS-MARCO) | 56.7 | 36.7 | 0.204 | 80.0 | 53.3 |
+| **ChronoGraphRAG (Ours)** | **73.3** | 46.7 | 0.308 | **83.3** | **63.3** |
 
-*(Note: Adding an English web-search cross-encoder `ms-marco-MiniLM-L-12-v2` helped short commit-subject localization but degraded long GitHub issue tracebacks, where pure 4-axis graph expansion led at `70.0%` file / `50.0%` symbol recall @ 2k.)*
+*(Diversity-aware Two-Stage Hierarchical Localization + 4D Graph leads SWE-bench Lite File Recall @2k and both File & Symbol Recall @4k, outperforming the English web-search cross-encoder `ms-marco-MiniLM-L-12-v2` across every metric.)*
 
-### 5. End-to-End Local LLM Evaluation (`qwen3:4b` via Ollama, `N=16` @ 2,000 Tokens)
-| System | Deterministic Answer (%) [95% CI] | LLM-Judge (%) [95% CI] | Avg Tokens Sent |
-| --- | ---: | ---: | ---: |
-| Full-File Grep | 0.0 [0.0, 0.0] | 6.3 [0.0, 18.8] | 1,964 |
-| Dense Snapshot (HEAD) | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 1,883 |
-| **ChronoGraphRAG (Ours)** | **50.0 [25.0, 75.0]** | **56.3 [31.3, 81.3]** | 1,979 |
+### 5. End-to-End Local 4 GB GPU LLM Evaluation (`N=16` @ 2,000 Tokens)
+| Local SLM (Ollama) | System | Deterministic Answer (%) [95% CI] | LLM-Judge (%) [95% CI] | Avg Tokens Sent |
+| --- | --- | ---: | ---: | ---: |
+| **gemma3:4b** | Full-File Grep / Dense | 18.8 / 12.5 | 31.3 / 18.8 | 1,964 / 1,883 |
+| **gemma3:4b** | **ChronoGraphRAG (Ours)** | **56.3 [31.3, 81.3]** | **62.5 [37.5, 87.5]** | 1,979 |
+| **qwen3:4b** | Full-File Grep / Dense | 0.0 / 6.3 | 0.0 / 18.8 | 1,964 / 1,883 |
+| **qwen3:4b** | **ChronoGraphRAG (Ours)** | **75.0 [50.0, 93.8]** | **50.0 [25.0, 75.0]** | 1,979 |
+| **qwen2.5-coder:3b** | Full-File Grep / Dense | 0.0 / 0.0 | 0.0 / 0.0 | 1,964 / 1,883 |
+| **qwen2.5-coder:3b** | **ChronoGraphRAG (Ours)** | **43.8 [18.8, 62.7]** | **31.3 [12.5, 56.3]** | 1,979 |
 
 ---
 

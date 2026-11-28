@@ -12,7 +12,22 @@
           "ci_low": 0.0667,
           "ci_high": 0.3667
         },
+        "file_precision": {
+          "mean": 0.2,
+          "ci_low": 0.0667,
+          "ci_high": 0.3667
+        },
         "sym_recall": {
+          "mean": 0.2,
+          "ci_low": 0.0667,
+          "ci_high": 0.3667
+        },
+        "sym_precision": {
+          "mean": 0.2,
+          "ci_low": 0.0667,
+          "ci_high": 0.3667
+        },
+        "sym_f1": {
           "mean": 0.2,
           "ci_low": 0.0667,
           "ci_high": 0.3667
@@ -34,7 +49,22 @@
           "ci_low": 0.0667,
           "ci_high": 0.3667
         },
+        "file_precision": {
+          "mean": 0.2,
+          "ci_low": 0.0667,
+          "ci_high": 0.3667
+        },
         "sym_recall": {
+          "mean": 0.2,
+          "ci_low": 0.0667,
+          "ci_high": 0.3667
+        },
+        "sym_precision": {
+          "mean": 0.2,
+          "ci_low": 0.0667,
+          "ci_high": 0.3667
+        },
+        "sym_f1": {
           "mean": 0.2,
           "ci_low": 0.0667,
           "ci_high": 0.3667
@@ -58,10 +88,25 @@
           "ci_low": 0.1667,
           "ci_high": 0.5
         },
+        "file_precision": {
+          "mean": 0.1833,
+          "ci_low": 0.0833,
+          "ci_high": 0.3022
+        },
         "sym_recall": {
           "mean": 0.1667,
           "ci_low": 0.0667,
           "ci_high": 0.3
+        },
+        "sym_precision": {
+          "mean": 0.0544,
+          "ci_low": 0.0133,
+          "ci_high": 0.1233
+        },
+        "sym_f1": {
+          "mean": 0.0747,
+          "ci_low": 0.0222,
+          "ci_high": 0.1546
         },
         "mrr": {
           "mean": 0.1233,
@@ -80,10 +125,25 @@
           "ci_low": 0.3667,
           "ci_high": 0.7
         },
+        "file_precision": {
+          "mean": 0.1558,
+          "ci_low": 0.0837,
+          "ci_high": 0.2483
+        },
         "sym_recall": {
           "mean": 0.3,
           "ci_low": 0.1658,
           "ci_high": 0.4667
+        },
+        "sym_precision": {
+          "mean": 0.0479,
+          "ci_low": 0.0188,
+          "ci_high": 0.091
+        },
+        "sym_f1": {
+          "mean": 0.0777,
+          "ci_low": 0.034,
+          "ci_high": 0.1378
         },
         "mrr": {
           "mean": 0.1368,
@@ -104,10 +164,25 @@
           "ci_low": 0.4667,
           "ci_high": 0.8333
         },
+        "file_precision": {
+          "mean": 0.0625,
+          "ci_low": 0.0329,
+          "ci_high": 0.1025
+        },
         "sym_recall": {
           "mean": 0.2667,
           "ci_low": 0.1333,
           "ci_high": 0.4333
+        },
+        "sym_precision": {
+          "mean": 0.0077,
+          "ci_low": 0.0034,
+          "ci_high": 0.0122
+        },
+        "sym_f1": {
+          "mean": 0.0149,
+          "ci_low": 0.0066,
+          "ci_high": 0.0238
         },
         "mrr": {
           "mean": 0.0173,
@@ -126,10 +201,25 @@
           "ci_low": 0.5667,
           "ci_high": 0.8667
         },
+        "file_precision": {
+          "mean": 0.064,
+          "ci_low": 0.0347,
+          "ci_high": 0.1087
+        },
         "sym_recall": {
           "mean": 0.3,
           "ci_low": 0.1658,
           "ci_high": 0.4667
+        },
+        "sym_precision": {
+          "mean": 0.0073,
+          "ci_low": 0.0033,
+          "ci_high": 0.0113
+        },
+        "sym_f1": {
+          "mean": 0.0143,
+          "ci_low": 0.0065,
+          "ci_high": 0.0221
         },
         "mrr": {
           "mean": 0.0181,
@@ -150,10 +240,25 @@
           "ci_low": 0.5,
           "ci_high": 0.8333
         },
+        "file_precision": {
+          "mean": 0.2533,
+          "ci_low": 0.1551,
+          "ci_high": 0.3645
+        },
         "sym_recall": {
           "mean": 0.4667,
           "ci_low": 0.3,
           "ci_high": 0.6667
+        },
+        "sym_precision": {
+          "mean": 0.1074,
+          "ci_low": 0.0463,
+          "ci_high": 0.1882
+        },
+        "sym_f1": {
+          "mean": 0.1536,
+          "ci_low": 0.0773,
+          "ci_high": 0.2429
         },
         "mrr": {
           "mean": 0.3312,
@@ -172,10 +277,25 @@
           "ci_low": 0.5333,
           "ci_high": 0.8667
         },
+        "file_precision": {
+          "mean": 0.2325,
+          "ci_low": 0.1393,
+          "ci_high": 0.3391
+        },
         "sym_recall": {
           "mean": 0.5667,
           "ci_low": 0.3667,
           "ci_high": 0.7333
+        },
+        "sym_precision": {
+          "mean": 0.0924,
+          "ci_low": 0.0434,
+          "ci_high": 0.1697
+        },
+        "sym_f1": {
+          "mean": 0.1371,
+          "ci_low": 0.0771,
+          "ci_high": 0.2145
         },
         "mrr": {
           "mean": 0.3421,
@@ -196,10 +316,25 @@
           "ci_low": 0.2667,
           "ci_high": 0.6333
         },
+        "file_precision": {
+          "mean": 0.2126,
+          "ci_low": 0.1131,
+          "ci_high": 0.3395
+        },
         "sym_recall": {
           "mean": 0.4,
           "ci_low": 0.2333,
           "ci_high": 0.5675
+        },
+        "sym_precision": {
+          "mean": 0.1606,
+          "ci_low": 0.0759,
+          "ci_high": 0.272
+        },
+        "sym_f1": {
+          "mean": 0.2055,
+          "ci_low": 0.1118,
+          "ci_high": 0.33
         },
         "mrr": {
           "mean": 0.3389,
@@ -218,10 +353,25 @@
           "ci_low": 0.3667,
           "ci_high": 0.7
         },
+        "file_precision": {
+          "mean": 0.2106,
+          "ci_low": 0.1217,
+          "ci_high": 0.3267
+        },
         "sym_recall": {
           "mean": 0.5,
           "ci_low": 0.3333,
           "ci_high": 0.6667
+        },
+        "sym_precision": {
+          "mean": 0.1535,
+          "ci_low": 0.0829,
+          "ci_high": 0.2481
+        },
+        "sym_f1": {
+          "mean": 0.213,
+          "ci_low": 0.1244,
+          "ci_high": 0.3163
         },
         "mrr": {
           "mean": 0.3589,
@@ -242,10 +392,25 @@
           "ci_low": 0.4667,
           "ci_high": 0.8
         },
+        "file_precision": {
+          "mean": 0.2444,
+          "ci_low": 0.157,
+          "ci_high": 0.3386
+        },
         "sym_recall": {
           "mean": 0.4333,
           "ci_low": 0.2667,
           "ci_high": 0.6
+        },
+        "sym_precision": {
+          "mean": 0.1135,
+          "ci_low": 0.0612,
+          "ci_high": 0.1739
+        },
+        "sym_f1": {
+          "mean": 0.1719,
+          "ci_low": 0.0993,
+          "ci_high": 0.2566
         },
         "mrr": {
           "mean": 0.2967,
@@ -264,10 +429,25 @@
           "ci_low": 0.5333,
           "ci_high": 0.8342
         },
+        "file_precision": {
+          "mean": 0.2248,
+          "ci_low": 0.1499,
+          "ci_high": 0.3101
+        },
         "sym_recall": {
           "mean": 0.5667,
           "ci_low": 0.4,
           "ci_high": 0.7667
+        },
+        "sym_precision": {
+          "mean": 0.0965,
+          "ci_low": 0.0567,
+          "ci_high": 0.1405
+        },
+        "sym_f1": {
+          "mean": 0.1577,
+          "ci_low": 0.0962,
+          "ci_high": 0.2235
         },
         "mrr": {
           "mean": 0.3328,
@@ -288,10 +468,25 @@
           "ci_low": 0.5333,
           "ci_high": 0.8667
         },
+        "file_precision": {
+          "mean": 0.215,
+          "ci_low": 0.1417,
+          "ci_high": 0.2946
+        },
         "sym_recall": {
           "mean": 0.5,
           "ci_low": 0.3333,
           "ci_high": 0.6667
+        },
+        "sym_precision": {
+          "mean": 0.0991,
+          "ci_low": 0.0517,
+          "ci_high": 0.155
+        },
+        "sym_f1": {
+          "mean": 0.1539,
+          "ci_low": 0.0872,
+          "ci_high": 0.228
         },
         "mrr": {
           "mean": 0.2803,
@@ -310,10 +505,25 @@
           "ci_low": 0.6333,
           "ci_high": 0.9333
         },
+        "file_precision": {
+          "mean": 0.1856,
+          "ci_low": 0.1192,
+          "ci_high": 0.2614
+        },
         "sym_recall": {
           "mean": 0.5667,
           "ci_low": 0.4,
           "ci_high": 0.7333
+        },
+        "sym_precision": {
+          "mean": 0.0662,
+          "ci_low": 0.0387,
+          "ci_high": 0.0987
+        },
+        "sym_f1": {
+          "mean": 0.1142,
+          "ci_low": 0.0689,
+          "ci_high": 0.1644
         },
         "mrr": {
           "mean": 0.2892,
@@ -321,23 +531,38 @@
           "ci_high": 0.4217
         },
         "tokens_used": {
-          "mean": 3986.6,
+          "mean": 3986.5333,
           "ci_low": 3983.0992,
-          "ci_high": 3990.1342
+          "ci_high": 3990.0675
         }
       }
     },
-    "chronographrag": {
+    "chronograph_msmarco": {
       "2000": {
         "file_recall": {
           "mean": 0.5667,
           "ci_low": 0.3992,
           "ci_high": 0.7333
         },
+        "file_precision": {
+          "mean": 0.1494,
+          "ci_low": 0.0777,
+          "ci_high": 0.2282
+        },
         "sym_recall": {
           "mean": 0.3667,
           "ci_low": 0.2,
           "ci_high": 0.5333
+        },
+        "sym_precision": {
+          "mean": 0.0597,
+          "ci_low": 0.0274,
+          "ci_high": 0.1062
+        },
+        "sym_f1": {
+          "mean": 0.0973,
+          "ci_low": 0.0476,
+          "ci_high": 0.1634
         },
         "mrr": {
           "mean": 0.204,
@@ -356,10 +581,25 @@
           "ci_low": 0.6333,
           "ci_high": 0.9333
         },
+        "file_precision": {
+          "mean": 0.1846,
+          "ci_low": 0.1083,
+          "ci_high": 0.2721
+        },
         "sym_recall": {
           "mean": 0.5333,
           "ci_low": 0.3667,
           "ci_high": 0.7333
+        },
+        "sym_precision": {
+          "mean": 0.064,
+          "ci_low": 0.0319,
+          "ci_high": 0.1097
+        },
+        "sym_f1": {
+          "mean": 0.1057,
+          "ci_low": 0.0572,
+          "ci_high": 0.17
         },
         "mrr": {
           "mean": 0.2241,
@@ -372,7 +612,83 @@
           "ci_high": 3988.9342
         }
       }
+    },
+    "chronographrag": {
+      "2000": {
+        "file_recall": {
+          "mean": 0.7333,
+          "ci_low": 0.5667,
+          "ci_high": 0.8667
+        },
+        "file_precision": {
+          "mean": 0.1893,
+          "ci_low": 0.1334,
+          "ci_high": 0.2526
+        },
+        "sym_recall": {
+          "mean": 0.4667,
+          "ci_low": 0.3,
+          "ci_high": 0.6333
+        },
+        "sym_precision": {
+          "mean": 0.0771,
+          "ci_low": 0.0395,
+          "ci_high": 0.1201
+        },
+        "sym_f1": {
+          "mean": 0.1259,
+          "ci_low": 0.0692,
+          "ci_high": 0.1893
+        },
+        "mrr": {
+          "mean": 0.3081,
+          "ci_low": 0.175,
+          "ci_high": 0.4597
+        },
+        "tokens_used": {
+          "mean": 1983.9667,
+          "ci_low": 1980.3333,
+          "ci_high": 1987.2342
+        }
+      },
+      "4000": {
+        "file_recall": {
+          "mean": 0.8333,
+          "ci_low": 0.6992,
+          "ci_high": 0.9667
+        },
+        "file_precision": {
+          "mean": 0.1553,
+          "ci_low": 0.1061,
+          "ci_high": 0.2144
+        },
+        "sym_recall": {
+          "mean": 0.6333,
+          "ci_low": 0.4667,
+          "ci_high": 0.8
+        },
+        "sym_precision": {
+          "mean": 0.0609,
+          "ci_low": 0.0387,
+          "ci_high": 0.0852
+        },
+        "sym_f1": {
+          "mean": 0.1084,
+          "ci_low": 0.0695,
+          "ci_high": 0.1494
+        },
+        "mrr": {
+          "mean": 0.3237,
+          "ci_low": 0.1978,
+          "ci_high": 0.472
+        },
+        "tokens_used": {
+          "mean": 3988.7667,
+          "ci_low": 3984.9667,
+          "ci_high": 3992.4008
+        }
+      }
     }
   },
-  "elapsed_sec": 1150.24
+  "elapsed_sec": 703.01
 }

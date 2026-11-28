@@ -18,8 +18,11 @@ SYSTEM_LABELS = {
     "bm25_only": "BM25-Only",
     "versionrag": "VersionRAG (Flat)",
     "versionrag_flat": "VersionRAG (Flat)",
-    "chrono_graph_only": "ChronoGraph (No Rerank)",
-    "chronograph_no_rerank": "ChronoGraph (No Rerank)",
+    "chrono_graph_only": "ChronoGraph (Flat Graph)",
+    "chrono_flat_graph": "ChronoGraph (Flat Graph)",
+    "chrono_msmarco": "ChronoGraph (+MS-MARCO)",
+    "chronograph_no_rerank": "ChronoGraph (Flat Graph)",
+    "chronograph_msmarco": "ChronoGraph (+MS-MARCO)",
     "chronographrag": "ChronoGraphRAG (Ours)",
     "ablation_no_ast": "w/o AST Chunking",
     "ablation_no_router": "w/o Query Router",
@@ -133,7 +136,7 @@ def plot_coupling_and_swebench(chrono_sum: Dict, swe_sum: Dict, out_dir: Path) -
     # Left: Multi-Function Coupling @2k & @4k
     if chrono_sum and "coupling" in chrono_sum:
         cpl = chrono_sum["coupling"]
-        sys_order = ["full_file_grep", "repo_map_pagerank", "dense_snapshot", "versionrag_flat", "chrono_graph_only", "chronographrag"]
+        sys_order = ["full_file_grep", "repo_map_pagerank", "dense_snapshot", "versionrag_flat", "chrono_flat_graph", "chrono_graph_only", "chronographrag"]
         present = [s for s in sys_order if s in cpl]
         x = list(range(len(present)))
         w = 0.35
@@ -208,7 +211,7 @@ def write_markdown_report(
     base_sum: Dict,
     chrono_sum: Dict,
     swe_sum: Dict,
-    llm_sum: Dict,
+    llm_sums: List[Dict],
     index_report: Dict,
     out_path: Path,
 ) -> None:
@@ -230,30 +233,38 @@ def write_markdown_report(
         loc.update(chrono_sum["localization"])
 
     lines.append("\n## HistoryQA & Bug Localization @ 2,000-Token Budget\n")
-    lines.append("| System | HQA Recall (%) | HQA MRR | Exact-Version (%) [95% CI] | Answer Correct (%) [95% CI] | Loc Recall (%) | Loc MRR |")
-    lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: |")
+    lines.append("| System | HQA Recall (%) | HQA Prec (%) | HQA F1 (%) | Exact-Ver (%) [95% CI] | Answer Correct (%) [95% CI] | Loc Rec (%) | Loc Prec (%) | Loc F1 (%) | Loc MRR |")
+    lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
     for s in ["full_file_grep", "grep_sliding_window", "dense_snapshot", "bm25_only", "versionrag", "chronographrag"]:
         if s not in hqa:
             continue
         r = hqa[s]["2000"]
-        lr = loc.get(s, loc.get("versionrag_flat"))["2000"]
+        lr = loc.get(s, loc.get("versionrag_flat", {}))["2000"]
+        hp = r.get("sym_precision", {}).get("mean", 0.0) * 100.0
+        hf = r.get("sym_f1", {}).get("mean", 0.0) * 100.0
+        lp = lr.get("sym_precision", {}).get("mean", 0.0) * 100.0
+        lf = lr.get("sym_f1", {}).get("mean", 0.0) * 100.0
         lines.append(
-            f"| {SYSTEM_LABELS.get(s, s)} | {r['sym_recall']['mean']*100:.1f} | {r['mrr']['mean']:.3f} | "
+            f"| {SYSTEM_LABELS.get(s, s)} | {r['sym_recall']['mean']*100:.1f} | {hp:.1f} | {hf:.1f} | "
             f"{r['exact_version']['mean']*100:.1f} [{r['exact_version']['ci_low']*100:.1f}, {r['exact_version']['ci_high']*100:.1f}] | "
             f"{r['answer_correct']['mean']*100:.1f} [{r['answer_correct']['ci_low']*100:.1f}, {r['answer_correct']['ci_high']*100:.1f}] | "
-            f"{lr['sym_recall']['mean']*100:.1f} | {lr['mrr']['mean']:.3f} |"
+            f"{lr['sym_recall']['mean']*100:.1f} | {lp:.1f} | {lf:.1f} | {lr['mrr']['mean']:.3f} |"
         )
 
     if chrono_sum and "coupling" in chrono_sum:
         lines.append("\n## Multi-Function Agent Coupling (N=50) & Hot-Chunk Cache\n")
-        lines.append("| System | Cluster Recall @2k (%) | Full-Cluster Hit @2k (%) | Cluster Recall @4k (%) | Token Savings @2k (%) |")
-        lines.append("| --- | ---: | ---: | ---: | ---: |")
-        for s in ["full_file_grep", "repo_map_pagerank", "dense_snapshot", "versionrag_flat", "chrono_graph_only", "chronographrag"]:
+        lines.append("| System | Cluster Rec @2k (%) | Cluster Prec @2k (%) | Cluster F1 @2k (%) | Full Hit @2k (%) | Cluster Rec @4k (%) | Token Savings @2k (%) |")
+        lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: |")
+        for s in ["full_file_grep", "repo_map_pagerank", "dense_snapshot", "versionrag_flat", "chrono_flat_graph", "chrono_msmarco", "chrono_graph_only", "chronographrag"]:
+            if s not in chrono_sum["coupling"]:
+                continue
             c2 = chrono_sum["coupling"][s]["2000"]
             c4 = chrono_sum["coupling"][s]["4000"]
+            cp = c2.get("cluster_precision", {}).get("mean", 0.0) * 100.0
+            cf = c2.get("cluster_f1", {}).get("mean", 0.0) * 100.0
             lines.append(
-                f"| {SYSTEM_LABELS.get(s, s)} | {c2['cluster_recall']['mean']*100:.1f} | {c2['full_cluster_hit']['mean']*100:.1f} | "
-                f"{c4['cluster_recall']['mean']*100:.1f} | {c2['token_savings_pct']['mean']*100:.1f} |"
+                f"| {SYSTEM_LABELS.get(s, s)} | {c2['cluster_recall']['mean']*100:.1f} | {cp:.1f} | {cf:.1f} | "
+                f"{c2['full_cluster_hit']['mean']*100:.1f} | {c4['cluster_recall']['mean']*100:.1f} | {c2['token_savings_pct']['mean']*100:.1f} |"
             )
         hc = chrono_sum.get("hot_cache", {})
         if hc:
@@ -264,22 +275,28 @@ def write_markdown_report(
 
     if swe_sum and "systems" in swe_sum:
         lines.append(f"\n## SWE-bench Lite Localization (N={swe_sum.get('n_instances', 30)})\n")
-        lines.append("| System | File Recall @2k (%) | Sym Recall @2k (%) | File Recall @4k (%) | Sym Recall @4k (%) |")
-        lines.append("| --- | ---: | ---: | ---: | ---: |")
+        lines.append("| System | File Rec @2k (%) | File Prec @2k (%) | Sym Rec @2k (%) | Sym Prec @2k (%) | Sym F1 @2k (%) | File Rec @4k (%) | Sym Rec @4k (%) |")
+        lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
         for s, bd in swe_sum["systems"].items():
+            b2 = bd["2000"]
+            b4 = bd["4000"]
+            fp = b2.get("file_precision", {}).get("mean", 0.0) * 100.0
+            sp = b2.get("sym_precision", {}).get("mean", 0.0) * 100.0
+            sf = b2.get("sym_f1", {}).get("mean", 0.0) * 100.0
             lines.append(
-                f"| {SYSTEM_LABELS.get(s, s)} | {bd['2000']['file_recall']['mean']*100:.1f} | {bd['2000']['sym_recall']['mean']*100:.1f} | "
-                f"{bd['4000']['file_recall']['mean']*100:.1f} | {bd['4000']['sym_recall']['mean']*100:.1f} |"
+                f"| {SYSTEM_LABELS.get(s, s)} | {b2['file_recall']['mean']*100:.1f} | {fp:.1f} | {b2['sym_recall']['mean']*100:.1f} | {sp:.1f} | {sf:.1f} | "
+                f"{b4['file_recall']['mean']*100:.1f} | {b4['sym_recall']['mean']*100:.1f} |"
             )
 
-    if llm_sum and "systems" in llm_sum:
-        lines.append(f"\n## End-to-End Local LLM Eval ({llm_sum.get('model')}, N={llm_sum.get('n_questions')})\n")
-        lines.append("| System | Deterministic Answer (%) | LLM-Judge (%) | Avg Tokens Sent |")
-        lines.append("| --- | ---: | ---: | ---: |")
-        for s, metrics in llm_sum["systems"].items():
-            lines.append(
-                f"| {SYSTEM_LABELS.get(s, s)} | {metrics['det_correct']['mean']*100:.1f} | {metrics['judge_correct']['mean']*100:.1f} | {metrics['tokens_sent']['mean']:.0f} |"
-            )
+    for llm_sum in llm_sums:
+        if llm_sum and "systems" in llm_sum:
+            lines.append(f"\n## End-to-End Local LLM Eval ({llm_sum.get('model')}, N={llm_sum.get('n_questions')})\n")
+            lines.append("| System | Deterministic Answer (%) | LLM-Judge (%) | Avg Tokens Sent |")
+            lines.append("| --- | ---: | ---: | ---: |")
+            for s, metrics in llm_sum["systems"].items():
+                lines.append(
+                    f"| {SYSTEM_LABELS.get(s, s)} | {metrics['det_correct']['mean']*100:.1f} | {metrics['judge_correct']['mean']*100:.1f} | {metrics['tokens_sent']['mean']:.0f} |"
+                )
 
     lines.append("\n## Figures\n")
     for fname in ("accuracy_vs_budget.png", "historyqa_by_type.png", "ablations.png", "localization_vs_budget.png", "coupling_and_swebench.png"):
@@ -295,9 +312,16 @@ def main() -> None:
     chrono_sum = json.loads(chrono_p.read_text(encoding="utf-8")) if chrono_p.exists() else {}
     swe_p = RESULTS_DIR / "swebench_lite_summary.json"
     swe_sum = json.loads(swe_p.read_text(encoding="utf-8")) if swe_p.exists() else {}
-    llm_p = RESULTS_DIR / "llm_eval_summary.json"
-    llm_sum = json.loads(llm_p.read_text(encoding="utf-8")) if llm_p.exists() else {}
-    idx_rep_p = INDEX_DIR / "index_report.json"
+    llm_sums = []
+    for lp in (
+        RESULTS_DIR / "llm_eval_gemma3_4b_summary.json",
+        RESULTS_DIR / "llm_eval_summary.json",
+        RESULTS_DIR / "llm_eval_qwen25coder3b_summary.json",
+    ):
+        if lp.exists():
+            llm_sums.append(json.loads(lp.read_text(encoding="utf-8")))
+    idx_reembed = INDEX_DIR / "reembed_report.json"
+    idx_rep_p = idx_reembed if idx_reembed.exists() else (INDEX_DIR / "index_report.json")
     index_report = json.loads(idx_rep_p.read_text(encoding="utf-8")) if idx_rep_p.exists() else {}
 
     plot_accuracy_vs_budget(base_sum, chrono_sum, FIGURES_DIR)
@@ -305,7 +329,7 @@ def main() -> None:
     plot_ablations(base_sum, FIGURES_DIR)
     plot_localization_curve(base_sum, chrono_sum, FIGURES_DIR)
     plot_coupling_and_swebench(chrono_sum, swe_sum, FIGURES_DIR)
-    write_markdown_report(base_sum, chrono_sum, swe_sum, llm_sum, index_report, RESULTS_DIR / "RESULTS.md")
+    write_markdown_report(base_sum, chrono_sum, swe_sum, llm_sums, index_report, RESULTS_DIR / "RESULTS.md")
     print(f"Updated figures and {RESULTS_DIR / 'RESULTS.md'}")
 
 

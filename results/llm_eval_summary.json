@@ -1,6 +1,7 @@
 {
   "provider": "ollama",
   "model": "qwen3:4b",
+  "judge_model": "qwen3:4b",
   "budget": 2000,
   "n_questions": 16,
   "systems": {
@@ -11,9 +12,9 @@
         "ci_high": 0.0
       },
       "judge_correct": {
-        "mean": 0.0625,
+        "mean": 0.0,
         "ci_low": 0.0,
-        "ci_high": 0.1875
+        "ci_high": 0.0
       },
       "tokens_sent": {
         "mean": 1964.0,
@@ -23,14 +24,14 @@
     },
     "dense_snapshot": {
       "det_correct": {
-        "mean": 0.0,
+        "mean": 0.0625,
         "ci_low": 0.0,
-        "ci_high": 0.0
+        "ci_high": 0.1875
       },
       "judge_correct": {
-        "mean": 0.0,
+        "mean": 0.1875,
         "ci_low": 0.0,
-        "ci_high": 0.0
+        "ci_high": 0.375
       },
       "tokens_sent": {
         "mean": 1883.1875,
@@ -40,14 +41,14 @@
     },
     "chronographrag": {
       "det_correct": {
+        "mean": 0.75,
+        "ci_low": 0.5,
+        "ci_high": 0.9375
+      },
+      "judge_correct": {
         "mean": 0.5,
         "ci_low": 0.25,
         "ci_high": 0.75
-      },
-      "judge_correct": {
-        "mean": 0.5625,
-        "ci_low": 0.3125,
-        "ci_high": 0.8125
       },
       "tokens_sent": {
         "mean": 1979.0625,
@@ -56,5 +57,5 @@
       }
     }
   },
-  "elapsed_sec": 710.73
+  "elapsed_sec": 2024.61
 }

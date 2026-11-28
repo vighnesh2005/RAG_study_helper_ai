@@ -1,0 +1,61 @@
+{
+  "provider": "ollama",
+  "model": "qwen2.5-coder:3b",
+  "judge_model": "qwen3:4b",
+  "budget": 2000,
+  "n_questions": 16,
+  "systems": {
+    "full_file_grep": {
+      "det_correct": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "judge_correct": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "tokens_sent": {
+        "mean": 1964.0,
+        "ci_low": 1935.4344,
+        "ci_high": 1988.8781
+      }
+    },
+    "dense_snapshot": {
+      "det_correct": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "judge_correct": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "tokens_sent": {
+        "mean": 1883.1875,
+        "ci_low": 1792.0656,
+        "ci_high": 1948.5703
+      }
+    },
+    "chronographrag": {
+      "det_correct": {
+        "mean": 0.4375,
+        "ci_low": 0.1875,
+        "ci_high": 0.6266
+      },
+      "judge_correct": {
+        "mean": 0.3125,
+        "ci_low": 0.125,
+        "ci_high": 0.5625
+      },
+      "tokens_sent": {
+        "mean": 1979.0625,
+        "ci_low": 1961.3125,
+        "ci_high": 1991.8156
+      }
+    }
+  },
+  "elapsed_sec": 498.07
+}

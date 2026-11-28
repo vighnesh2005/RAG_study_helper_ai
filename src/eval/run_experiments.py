@@ -49,6 +49,10 @@ def bootstrap_ci(values: List[float], n_boot: int = 1000, seed: int = RANDOM_SEE
     return {"mean": round(mean, 4), "ci_low": round(float(lo), 4), "ci_high": round(float(hi), 4)}
 
 
+def _f1_score(precision: float, recall: float) -> float:
+    return (2.0 * precision * recall / (precision + recall)) if (precision + recall) > 0.0 else 0.0
+
+
 def _item_matches_symbol(item: Dict[str, object], q: Dict[str, object]) -> bool:
     sid = str(q.get("symbol_id", ""))
     sym = str(q.get("symbol_name", ""))
@@ -92,13 +96,23 @@ def score_historyqa_item(q: Dict[str, object], resp_dict: Dict[str, object]) -> 
     sym_recall = 0.0
     mrr = 0.0
     exact_version = 0.0
+    sym_hits = 0
+    exact_hits = 0
 
     for rank, it in enumerate(items, start=1):
-        if sym_recall == 0.0 and _item_matches_symbol(it, q):
-            sym_recall = 1.0
-            mrr = 1.0 / rank
+        if _item_matches_symbol(it, q):
+            sym_hits += 1
+            if sym_recall == 0.0:
+                sym_recall = 1.0
+                mrr = 1.0 / rank
         if _item_matches_exact_version(it, q):
+            exact_hits += 1
             exact_version = 1.0
+
+    sym_precision = (sym_hits / len(items)) if items else 0.0
+    ver_precision = (exact_hits / len(items)) if items else 0.0
+    sym_f1 = _f1_score(sym_precision, sym_recall)
+    ver_f1 = _f1_score(ver_precision, exact_version)
 
     # Deterministic answer-level correctness from packed context returned to the coding agent
     ctx_norm = normalize_code(ctx)
@@ -146,8 +160,12 @@ def score_historyqa_item(q: Dict[str, object], resp_dict: Dict[str, object]) -> 
         "type": qtype,
         "repo": q["repo"],
         "sym_recall": sym_recall,
+        "sym_precision": sym_precision,
+        "sym_f1": sym_f1,
         "mrr": mrr,
         "exact_version": exact_version,
+        "ver_precision": ver_precision,
+        "ver_f1": ver_f1,
         "answer_correct": ans_correct,
         "tokens_used": int(resp_dict.get("tokens_used", 0)),
         "latency_ms": float(resp_dict.get("latency_ms", 0.0)),
@@ -164,23 +182,37 @@ def score_localization_item(q: Dict[str, object], resp_dict: Dict[str, object]) 
     sym_recall = 0.0
     mrr = 0.0
     file_recall = 0.0
+    sym_hits = 0
+    file_hits = 0
     for rank, it in enumerate(items, start=1):
-        if file_recall == 0.0 and it["path"] in gt_paths:
-            file_recall = 1.0
+        in_gt_path = it["path"] in gt_paths
+        if in_gt_path:
+            file_hits += 1
+            if file_recall == 0.0:
+                file_recall = 1.0
         matched_sym = (
             it["symbol_id"] in gt_sids
-            or (it["path"] in gt_paths and any(n in str(it["text"]) for n in gt_names))
+            or (in_gt_path and any(n in str(it["text"]) for n in gt_names))
         )
-        if sym_recall == 0.0 and matched_sym:
-            sym_recall = 1.0
-            mrr = 1.0 / rank
+        if matched_sym:
+            sym_hits += 1
+            if sym_recall == 0.0:
+                sym_recall = 1.0
+                mrr = 1.0 / rank
+
+    sym_precision = (sym_hits / len(items)) if items else 0.0
+    file_precision = (file_hits / len(items)) if items else 0.0
+    sym_f1 = _f1_score(sym_precision, sym_recall)
 
     return {
         "qid": q["qid"],
         "repo": q["repo"],
         "sym_recall": sym_recall,
+        "sym_precision": sym_precision,
+        "sym_f1": sym_f1,
         "mrr": mrr,
         "file_recall": file_recall,
+        "file_precision": file_precision,
         "tokens_used": int(resp_dict.get("tokens_used", 0)),
         "latency_ms": float(resp_dict.get("latency_ms", 0.0)),
     }
@@ -257,8 +289,12 @@ def run_all(
 
                 summary["historyqa"][sys_name][str(b)] = {
                     "sym_recall": bootstrap_ci([r["sym_recall"] for r in rows]),
+                    "sym_precision": bootstrap_ci([r["sym_precision"] for r in rows]),
+                    "sym_f1": bootstrap_ci([r["sym_f1"] for r in rows]),
                     "mrr": bootstrap_ci([r["mrr"] for r in rows]),
                     "exact_version": bootstrap_ci([r["exact_version"] for r in rows]),
+                    "ver_precision": bootstrap_ci([r["ver_precision"] for r in rows]),
+                    "ver_f1": bootstrap_ci([r["ver_f1"] for r in rows]),
                     "answer_correct": bootstrap_ci([r["answer_correct"] for r in rows]),
                     "tokens_used": bootstrap_ci([float(r["tokens_used"]) for r in rows]),
                     "latency_ms": bootstrap_ci([float(r["latency_ms"]) for r in rows]),
@@ -291,8 +327,11 @@ def run_all(
                     fh_loc.write(json.dumps(sc) + "\n")
                 summary["localization"][sys_name][str(b)] = {
                     "sym_recall": bootstrap_ci([r["sym_recall"] for r in rows]),
+                    "sym_precision": bootstrap_ci([r["sym_precision"] for r in rows]),
+                    "sym_f1": bootstrap_ci([r["sym_f1"] for r in rows]),
                     "mrr": bootstrap_ci([r["mrr"] for r in rows]),
                     "file_recall": bootstrap_ci([r["file_recall"] for r in rows]),
+                    "file_precision": bootstrap_ci([r["file_precision"] for r in rows]),
                     "tokens_used": bootstrap_ci([float(r["tokens_used"]) for r in rows]),
                     "latency_ms": bootstrap_ci([float(r["latency_ms"]) for r in rows]),
                 }
