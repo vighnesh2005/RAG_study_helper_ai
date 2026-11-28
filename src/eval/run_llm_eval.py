@@ -12,6 +12,7 @@ from typing import Dict, List
 
 from src.config import INDEX_DIR, RESULTS_DIR, ensure_dirs
 from src.eval.run_experiments import bootstrap_ci, build_systems, load_jsonl
+from src.graph.graph_retriever import ChronoGraphRetriever
 from src.indexer.ast_chunker import normalize_code
 from src.indexer.git_indexer import tokenize_code
 from src.llm import CachedLLMClient
@@ -124,8 +125,10 @@ def run_llm_eval(
     hqa = load_jsonl(INDEX_DIR.parent / "benchmarks" / "historyqa_eval.jsonl")
     subset = stratified_subset(hqa, per_type=per_type)
     systems = build_systems(INDEX_DIR, INDEX_DIR.parent / "index_no_ast")
+    chrono = ChronoGraphRetriever(index_dir=INDEX_DIR, use_cache=False, use_dual_state=False)
+    systems["chronographrag"] = lambda q, b, r: chrono.search(q, budget=b, repo=r, state="committed").to_dict()
     if eval_sys is None:
-        eval_sys = ["full_file_grep", "dense_snapshot", "versionrag"]
+        eval_sys = ["full_file_grep", "dense_snapshot", "chronographrag"]
 
     llm = CachedLLMClient(provider=provider, model=model)
     raw_path = RESULTS_DIR / "llm_eval_raw.jsonl"
@@ -143,7 +146,7 @@ def run_llm_eval(
             rows = []
             for idx, q in enumerate(subset, start=1):
                 resp = fn(str(q["question"]), budget, str(q["repo"]))
-                ctx = str(resp.get("context_text", ""))[:8500]
+                ctx = str(resp.get("context_text", ""))[:14000]
                 ans_prompt = f"Context:\n{ctx}\n\nQuestion: {q['question']}\nDirect final answer (no repetition):"
                 llm_resp = llm.complete(prompt=ans_prompt, system=ANSWER_SYSTEM_PROMPT, max_tokens=300, json_mode=False)
                 ans_text = llm_resp.text.strip()
@@ -186,7 +189,7 @@ def main() -> None:
     parser.add_argument("--model", default="qwen3:4b")
     parser.add_argument("--per-type", type=int, default=5)
     parser.add_argument("--budget", type=int, default=2000)
-    parser.add_argument("--systems", nargs="+", default=["full_file_grep", "dense_snapshot", "versionrag"])
+    parser.add_argument("--systems", nargs="+", default=["full_file_grep", "dense_snapshot", "chronographrag"])
     args = parser.parse_args()
     res = run_llm_eval(
         provider=args.provider,

@@ -1,0 +1,1303 @@
+{
+  "historyqa": {
+    "chronographrag": {
+      "500": {
+        "sym_recall": {
+          "mean": 0.9333,
+          "ci_low": 0.8944,
+          "ci_high": 0.9667
+        },
+        "mrr": {
+          "mean": 0.9306,
+          "ci_low": 0.8889,
+          "ci_high": 0.964
+        },
+        "exact_version": {
+          "mean": 0.8667,
+          "ci_low": 0.8111,
+          "ci_high": 0.9111
+        },
+        "answer_correct": {
+          "mean": 0.8167,
+          "ci_low": 0.7611,
+          "ci_high": 0.8667
+        },
+        "tokens_used": {
+          "mean": 474.7444,
+          "ci_low": 469.2714,
+          "ci_high": 479.6389
+        },
+        "latency_ms": {
+          "mean": 858.9789,
+          "ci_low": 695.7835,
+          "ci_high": 1067.146
+        }
+      },
+      "1000": {
+        "sym_recall": {
+          "mean": 0.95,
+          "ci_low": 0.9167,
+          "ci_high": 0.9779
+        },
+        "mrr": {
+          "mean": 0.9349,
+          "ci_low": 0.8971,
+          "ci_high": 0.9667
+        },
+        "exact_version": {
+          "mean": 0.8833,
+          "ci_low": 0.8278,
+          "ci_high": 0.9278
+        },
+        "answer_correct": {
+          "mean": 0.8889,
+          "ci_low": 0.8389,
+          "ci_high": 0.9333
+        },
+        "tokens_used": {
+          "mean": 970.1167,
+          "ci_low": 964.4274,
+          "ci_high": 975.3893
+        },
+        "latency_ms": {
+          "mean": 545.1311,
+          "ci_low": 488.2843,
+          "ci_high": 610.5476
+        }
+      },
+      "2000": {
+        "sym_recall": {
+          "mean": 0.9611,
+          "ci_low": 0.9278,
+          "ci_high": 0.9835
+        },
+        "mrr": {
+          "mean": 0.9379,
+          "ci_low": 0.9011,
+          "ci_high": 0.9685
+        },
+        "exact_version": {
+          "mean": 0.9111,
+          "ci_low": 0.8665,
+          "ci_high": 0.95
+        },
+        "answer_correct": {
+          "mean": 0.9333,
+          "ci_low": 0.8944,
+          "ci_high": 0.9667
+        },
+        "tokens_used": {
+          "mean": 1964.3278,
+          "ci_low": 1957.0203,
+          "ci_high": 1971.7293
+        },
+        "latency_ms": {
+          "mean": 545.0434,
+          "ci_low": 498.52,
+          "ci_high": 598.8424
+        }
+      },
+      "4000": {
+        "sym_recall": {
+          "mean": 0.9778,
+          "ci_low": 0.9556,
+          "ci_high": 0.9944
+        },
+        "mrr": {
+          "mean": 0.9393,
+          "ci_low": 0.9033,
+          "ci_high": 0.9695
+        },
+        "exact_version": {
+          "mean": 0.9333,
+          "ci_low": 0.8944,
+          "ci_high": 0.9667
+        },
+        "answer_correct": {
+          "mean": 0.9611,
+          "ci_low": 0.9278,
+          "ci_high": 0.9833
+        },
+        "tokens_used": {
+          "mean": 3962.0333,
+          "ci_low": 3953.6444,
+          "ci_high": 3968.7411
+        },
+        "latency_ms": {
+          "mean": 549.1304,
+          "ci_low": 506.1148,
+          "ci_high": 597.4688
+        }
+      },
+      "8000": {
+        "sym_recall": {
+          "mean": 0.9833,
+          "ci_low": 0.9611,
+          "ci_high": 1.0
+        },
+        "mrr": {
+          "mean": 0.9404,
+          "ci_low": 0.905,
+          "ci_high": 0.97
+        },
+        "exact_version": {
+          "mean": 0.9611,
+          "ci_low": 0.9278,
+          "ci_high": 0.9833
+        },
+        "answer_correct": {
+          "mean": 0.9667,
+          "ci_low": 0.9389,
+          "ci_high": 0.9889
+        },
+        "tokens_used": {
+          "mean": 7920.6,
+          "ci_low": 7887.2149,
+          "ci_high": 7947.5297
+        },
+        "latency_ms": {
+          "mean": 563.304,
+          "ci_low": 508.5031,
+          "ci_high": 624.0065
+        }
+      }
+    }
+  },
+  "historyqa_by_type_2k": {
+    "version_at_commit": {
+      "exact_version": {
+        "mean": 0.7556,
+        "ci_low": 0.6222,
+        "ci_high": 0.8667
+      },
+      "answer_correct": {
+        "mean": 0.8444,
+        "ci_low": 0.7333,
+        "ci_high": 0.9333
+      },
+      "mrr": {
+        "mean": 0.8978,
+        "ci_low": 0.8089,
+        "ci_high": 0.9778
+      }
+    },
+    "param_added_commit": {
+      "exact_version": {
+        "mean": 0.9333,
+        "ci_low": 0.8444,
+        "ci_high": 1.0
+      },
+      "answer_correct": {
+        "mean": 0.9333,
+        "ci_low": 0.8444,
+        "ci_high": 1.0
+      },
+      "mrr": {
+        "mean": 0.9444,
+        "ci_low": 0.8667,
+        "ci_high": 1.0
+      }
+    },
+    "version_diff": {
+      "exact_version": {
+        "mean": 0.9778,
+        "ci_low": 0.9333,
+        "ci_high": 1.0
+      },
+      "answer_correct": {
+        "mean": 0.9556,
+        "ci_low": 0.8889,
+        "ci_high": 1.0
+      },
+      "mrr": {
+        "mean": 0.9778,
+        "ci_low": 0.9333,
+        "ci_high": 1.0
+      }
+    },
+    "why_changed": {
+      "exact_version": {
+        "mean": 0.9778,
+        "ci_low": 0.9333,
+        "ci_high": 1.0
+      },
+      "answer_correct": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "mrr": {
+        "mean": 0.9315,
+        "ci_low": 0.8593,
+        "ci_high": 0.9852
+      }
+    }
+  },
+  "nosha_2k": {
+    "chronographrag": {
+      "sym_recall": {
+        "mean": 0.95,
+        "ci_low": 0.9,
+        "ci_high": 0.9875
+      },
+      "exact_version": {
+        "mean": 0.7375,
+        "ci_low": 0.6375,
+        "ci_high": 0.8375
+      },
+      "answer_correct": {
+        "mean": 0.725,
+        "ci_low": 0.625,
+        "ci_high": 0.825
+      }
+    }
+  },
+  "localization": {
+    "repo_map_pagerank": {
+      "500": {
+        "sym_recall": {
+          "mean": 0.18,
+          "ci_low": 0.08,
+          "ci_high": 0.3
+        },
+        "mrr": {
+          "mean": 0.1533,
+          "ci_low": 0.06,
+          "ci_high": 0.26
+        },
+        "file_recall": {
+          "mean": 0.32,
+          "ci_low": 0.2,
+          "ci_high": 0.4405
+        },
+        "tokens_used": {
+          "mean": 489.3,
+          "ci_low": 485.96,
+          "ci_high": 492.2005
+        }
+      },
+      "1000": {
+        "sym_recall": {
+          "mean": 0.26,
+          "ci_low": 0.14,
+          "ci_high": 0.4
+        },
+        "mrr": {
+          "mean": 0.175,
+          "ci_low": 0.0816,
+          "ci_high": 0.2817
+        },
+        "file_recall": {
+          "mean": 0.48,
+          "ci_low": 0.34,
+          "ci_high": 0.62
+        },
+        "tokens_used": {
+          "mean": 988.0,
+          "ci_low": 984.8395,
+          "ci_high": 990.96
+        }
+      },
+      "2000": {
+        "sym_recall": {
+          "mean": 0.36,
+          "ci_low": 0.24,
+          "ci_high": 0.5
+        },
+        "mrr": {
+          "mean": 0.1943,
+          "ci_low": 0.103,
+          "ci_high": 0.2997
+        },
+        "file_recall": {
+          "mean": 0.66,
+          "ci_low": 0.52,
+          "ci_high": 0.78
+        },
+        "tokens_used": {
+          "mean": 1988.62,
+          "ci_low": 1985.3595,
+          "ci_high": 1991.6605
+        }
+      },
+      "4000": {
+        "sym_recall": {
+          "mean": 0.5,
+          "ci_low": 0.38,
+          "ci_high": 0.64
+        },
+        "mrr": {
+          "mean": 0.2022,
+          "ci_low": 0.1132,
+          "ci_high": 0.3055
+        },
+        "file_recall": {
+          "mean": 0.88,
+          "ci_low": 0.78,
+          "ci_high": 0.96
+        },
+        "tokens_used": {
+          "mean": 3986.6,
+          "ci_low": 3983.4995,
+          "ci_high": 3989.6805
+        }
+      }
+    },
+    "versionrag_flat": {
+      "500": {
+        "sym_recall": {
+          "mean": 0.26,
+          "ci_low": 0.14,
+          "ci_high": 0.38
+        },
+        "mrr": {
+          "mean": 0.26,
+          "ci_low": 0.14,
+          "ci_high": 0.38
+        },
+        "file_recall": {
+          "mean": 0.34,
+          "ci_low": 0.2,
+          "ci_high": 0.48
+        },
+        "tokens_used": {
+          "mean": 456.7,
+          "ci_low": 437.9755,
+          "ci_high": 472.0
+        }
+      },
+      "1000": {
+        "sym_recall": {
+          "mean": 0.28,
+          "ci_low": 0.16,
+          "ci_high": 0.4
+        },
+        "mrr": {
+          "mean": 0.27,
+          "ci_low": 0.15,
+          "ci_high": 0.3902
+        },
+        "file_recall": {
+          "mean": 0.34,
+          "ci_low": 0.22,
+          "ci_high": 0.48
+        },
+        "tokens_used": {
+          "mean": 918.18,
+          "ci_low": 884.2335,
+          "ci_high": 945.3615
+        }
+      },
+      "2000": {
+        "sym_recall": {
+          "mean": 0.36,
+          "ci_low": 0.22,
+          "ci_high": 0.5
+        },
+        "mrr": {
+          "mean": 0.3033,
+          "ci_low": 0.18,
+          "ci_high": 0.4234
+        },
+        "file_recall": {
+          "mean": 0.5,
+          "ci_low": 0.36,
+          "ci_high": 0.64
+        },
+        "tokens_used": {
+          "mean": 1853.08,
+          "ci_low": 1787.461,
+          "ci_high": 1906.0005
+        }
+      },
+      "4000": {
+        "sym_recall": {
+          "mean": 0.54,
+          "ci_low": 0.4,
+          "ci_high": 0.68
+        },
+        "mrr": {
+          "mean": 0.3382,
+          "ci_low": 0.2166,
+          "ci_high": 0.4574
+        },
+        "file_recall": {
+          "mean": 0.66,
+          "ci_low": 0.52,
+          "ci_high": 0.78
+        },
+        "tokens_used": {
+          "mean": 3581.4,
+          "ci_low": 3376.329,
+          "ci_high": 3763.746
+        }
+      }
+    },
+    "chrono_graph_only": {
+      "500": {
+        "sym_recall": {
+          "mean": 0.14,
+          "ci_low": 0.06,
+          "ci_high": 0.24
+        },
+        "mrr": {
+          "mean": 0.13,
+          "ci_low": 0.05,
+          "ci_high": 0.23
+        },
+        "file_recall": {
+          "mean": 0.24,
+          "ci_low": 0.12,
+          "ci_high": 0.36
+        },
+        "tokens_used": {
+          "mean": 460.96,
+          "ci_low": 451.233,
+          "ci_high": 471.0865
+        }
+      },
+      "1000": {
+        "sym_recall": {
+          "mean": 0.22,
+          "ci_low": 0.1,
+          "ci_high": 0.34
+        },
+        "mrr": {
+          "mean": 0.1497,
+          "ci_low": 0.063,
+          "ci_high": 0.2504
+        },
+        "file_recall": {
+          "mean": 0.34,
+          "ci_low": 0.22,
+          "ci_high": 0.46
+        },
+        "tokens_used": {
+          "mean": 937.9,
+          "ci_low": 911.0165,
+          "ci_high": 956.8825
+        }
+      },
+      "2000": {
+        "sym_recall": {
+          "mean": 0.38,
+          "ci_low": 0.24,
+          "ci_high": 0.52
+        },
+        "mrr": {
+          "mean": 0.1837,
+          "ci_low": 0.1,
+          "ci_high": 0.2857
+        },
+        "file_recall": {
+          "mean": 0.48,
+          "ci_low": 0.36,
+          "ci_high": 0.62
+        },
+        "tokens_used": {
+          "mean": 1920.86,
+          "ci_low": 1871.32,
+          "ci_high": 1953.024
+        }
+      },
+      "4000": {
+        "sym_recall": {
+          "mean": 0.54,
+          "ci_low": 0.4,
+          "ci_high": 0.68
+        },
+        "mrr": {
+          "mean": 0.2046,
+          "ci_low": 0.1246,
+          "ci_high": 0.3018
+        },
+        "file_recall": {
+          "mean": 0.68,
+          "ci_low": 0.56,
+          "ci_high": 0.8
+        },
+        "tokens_used": {
+          "mean": 3800.56,
+          "ci_low": 3634.476,
+          "ci_high": 3915.4465
+        }
+      }
+    },
+    "chrono_no_deps": {
+      "500": {
+        "sym_recall": {
+          "mean": 0.36,
+          "ci_low": 0.22,
+          "ci_high": 0.5
+        },
+        "mrr": {
+          "mean": 0.34,
+          "ci_low": 0.2098,
+          "ci_high": 0.48
+        },
+        "file_recall": {
+          "mean": 0.42,
+          "ci_low": 0.28,
+          "ci_high": 0.5605
+        },
+        "tokens_used": {
+          "mean": 458.94,
+          "ci_low": 441.155,
+          "ci_high": 472.8045
+        }
+      },
+      "1000": {
+        "sym_recall": {
+          "mean": 0.4,
+          "ci_low": 0.26,
+          "ci_high": 0.54
+        },
+        "mrr": {
+          "mean": 0.355,
+          "ci_low": 0.225,
+          "ci_high": 0.49
+        },
+        "file_recall": {
+          "mean": 0.44,
+          "ci_low": 0.3,
+          "ci_high": 0.58
+        },
+        "tokens_used": {
+          "mean": 912.34,
+          "ci_low": 881.7175,
+          "ci_high": 936.0485
+        }
+      },
+      "2000": {
+        "sym_recall": {
+          "mean": 0.5,
+          "ci_low": 0.36,
+          "ci_high": 0.64
+        },
+        "mrr": {
+          "mean": 0.3957,
+          "ci_low": 0.2766,
+          "ci_high": 0.5173
+        },
+        "file_recall": {
+          "mean": 0.6,
+          "ci_low": 0.48,
+          "ci_high": 0.74
+        },
+        "tokens_used": {
+          "mean": 1862.08,
+          "ci_low": 1796.259,
+          "ci_high": 1916.8015
+        }
+      },
+      "4000": {
+        "sym_recall": {
+          "mean": 0.52,
+          "ci_low": 0.38,
+          "ci_high": 0.66
+        },
+        "mrr": {
+          "mean": 0.3905,
+          "ci_low": 0.268,
+          "ci_high": 0.5155
+        },
+        "file_recall": {
+          "mean": 0.68,
+          "ci_low": 0.54,
+          "ci_high": 0.8
+        },
+        "tokens_used": {
+          "mean": 3538.38,
+          "ci_low": 3300.4855,
+          "ci_high": 3740.002
+        }
+      }
+    },
+    "chrono_no_temporal": {
+      "500": {
+        "sym_recall": {
+          "mean": 0.32,
+          "ci_low": 0.2,
+          "ci_high": 0.46
+        },
+        "mrr": {
+          "mean": 0.31,
+          "ci_low": 0.19,
+          "ci_high": 0.44
+        },
+        "file_recall": {
+          "mean": 0.4,
+          "ci_low": 0.26,
+          "ci_high": 0.54
+        },
+        "tokens_used": {
+          "mean": 470.82,
+          "ci_low": 462.8585,
+          "ci_high": 478.5005
+        }
+      },
+      "1000": {
+        "sym_recall": {
+          "mean": 0.4,
+          "ci_low": 0.26,
+          "ci_high": 0.54
+        },
+        "mrr": {
+          "mean": 0.339,
+          "ci_low": 0.219,
+          "ci_high": 0.47
+        },
+        "file_recall": {
+          "mean": 0.48,
+          "ci_low": 0.36,
+          "ci_high": 0.62
+        },
+        "tokens_used": {
+          "mean": 947.04,
+          "ci_low": 920.0135,
+          "ci_high": 963.883
+        }
+      },
+      "2000": {
+        "sym_recall": {
+          "mean": 0.48,
+          "ci_low": 0.34,
+          "ci_high": 0.62
+        },
+        "mrr": {
+          "mean": 0.3597,
+          "ci_low": 0.24,
+          "ci_high": 0.485
+        },
+        "file_recall": {
+          "mean": 0.56,
+          "ci_low": 0.42,
+          "ci_high": 0.68
+        },
+        "tokens_used": {
+          "mean": 1893.8,
+          "ci_low": 1829.675,
+          "ci_high": 1944.582
+        }
+      },
+      "4000": {
+        "sym_recall": {
+          "mean": 0.54,
+          "ci_low": 0.4,
+          "ci_high": 0.68
+        },
+        "mrr": {
+          "mean": 0.3667,
+          "ci_low": 0.2513,
+          "ci_high": 0.4903
+        },
+        "file_recall": {
+          "mean": 0.68,
+          "ci_low": 0.54,
+          "ci_high": 0.8
+        },
+        "tokens_used": {
+          "mean": 3791.74,
+          "ci_low": 3622.6265,
+          "ci_high": 3916.39
+        }
+      }
+    },
+    "chrono_no_hier": {
+      "500": {
+        "sym_recall": {
+          "mean": 0.36,
+          "ci_low": 0.22,
+          "ci_high": 0.5
+        },
+        "mrr": {
+          "mean": 0.35,
+          "ci_low": 0.22,
+          "ci_high": 0.49
+        },
+        "file_recall": {
+          "mean": 0.42,
+          "ci_low": 0.3,
+          "ci_high": 0.54
+        },
+        "tokens_used": {
+          "mean": 475.44,
+          "ci_low": 467.0,
+          "ci_high": 482.881
+        }
+      },
+      "1000": {
+        "sym_recall": {
+          "mean": 0.4,
+          "ci_low": 0.26,
+          "ci_high": 0.54
+        },
+        "mrr": {
+          "mean": 0.359,
+          "ci_low": 0.23,
+          "ci_high": 0.499
+        },
+        "file_recall": {
+          "mean": 0.48,
+          "ci_low": 0.36,
+          "ci_high": 0.6005
+        },
+        "tokens_used": {
+          "mean": 968.52,
+          "ci_low": 959.7775,
+          "ci_high": 976.4805
+        }
+      },
+      "2000": {
+        "sym_recall": {
+          "mean": 0.44,
+          "ci_low": 0.3,
+          "ci_high": 0.58
+        },
+        "mrr": {
+          "mean": 0.3722,
+          "ci_low": 0.2422,
+          "ci_high": 0.5095
+        },
+        "file_recall": {
+          "mean": 0.52,
+          "ci_low": 0.4,
+          "ci_high": 0.66
+        },
+        "tokens_used": {
+          "mean": 1942.28,
+          "ci_low": 1894.357,
+          "ci_high": 1965.561
+        }
+      },
+      "4000": {
+        "sym_recall": {
+          "mean": 0.44,
+          "ci_low": 0.3,
+          "ci_high": 0.58
+        },
+        "mrr": {
+          "mean": 0.3722,
+          "ci_low": 0.2422,
+          "ci_high": 0.5095
+        },
+        "file_recall": {
+          "mean": 0.56,
+          "ci_low": 0.42,
+          "ci_high": 0.7
+        },
+        "tokens_used": {
+          "mean": 3904.32,
+          "ci_low": 3738.0325,
+          "ci_high": 3968.4435
+        }
+      }
+    },
+    "chronographrag": {
+      "500": {
+        "sym_recall": {
+          "mean": 0.32,
+          "ci_low": 0.2,
+          "ci_high": 0.46
+        },
+        "mrr": {
+          "mean": 0.31,
+          "ci_low": 0.19,
+          "ci_high": 0.44
+        },
+        "file_recall": {
+          "mean": 0.4,
+          "ci_low": 0.26,
+          "ci_high": 0.54
+        },
+        "tokens_used": {
+          "mean": 468.76,
+          "ci_low": 460.458,
+          "ci_high": 477.0045
+        }
+      },
+      "1000": {
+        "sym_recall": {
+          "mean": 0.36,
+          "ci_low": 0.22,
+          "ci_high": 0.5
+        },
+        "mrr": {
+          "mean": 0.324,
+          "ci_low": 0.2,
+          "ci_high": 0.46
+        },
+        "file_recall": {
+          "mean": 0.46,
+          "ci_low": 0.3395,
+          "ci_high": 0.6
+        },
+        "tokens_used": {
+          "mean": 945.4,
+          "ci_low": 918.858,
+          "ci_high": 962.0805
+        }
+      },
+      "2000": {
+        "sym_recall": {
+          "mean": 0.48,
+          "ci_low": 0.34,
+          "ci_high": 0.62
+        },
+        "mrr": {
+          "mean": 0.3597,
+          "ci_low": 0.24,
+          "ci_high": 0.485
+        },
+        "file_recall": {
+          "mean": 0.58,
+          "ci_low": 0.4595,
+          "ci_high": 0.7
+        },
+        "tokens_used": {
+          "mean": 1912.7,
+          "ci_low": 1863.9365,
+          "ci_high": 1946.6
+        }
+      },
+      "4000": {
+        "sym_recall": {
+          "mean": 0.52,
+          "ci_low": 0.38,
+          "ci_high": 0.66
+        },
+        "mrr": {
+          "mean": 0.3649,
+          "ci_low": 0.2495,
+          "ci_high": 0.4885
+        },
+        "file_recall": {
+          "mean": 0.66,
+          "ci_low": 0.52,
+          "ci_high": 0.78
+        },
+        "tokens_used": {
+          "mean": 3825.48,
+          "ci_low": 3668.609,
+          "ci_high": 3936.1305
+        }
+      }
+    }
+  },
+  "coupling": {
+    "full_file_grep": {
+      "2000": {
+        "cluster_recall": {
+          "mean": 0.336,
+          "ci_low": 0.222,
+          "ci_high": 0.46
+        },
+        "full_cluster_hit": {
+          "mean": 0.3,
+          "ci_low": 0.18,
+          "ci_high": 0.4205
+        },
+        "tokens_used": {
+          "mean": 1994.8,
+          "ci_low": 1989.339,
+          "ci_high": 1998.92
+        },
+        "gt_full_tokens": {
+          "mean": 8618.4,
+          "ci_low": 7421.44,
+          "ci_high": 9789.171
+        },
+        "token_savings_pct": {
+          "mean": 0.6613,
+          "ci_low": 0.5932,
+          "ci_high": 0.7233
+        }
+      },
+      "4000": {
+        "cluster_recall": {
+          "mean": 0.336,
+          "ci_low": 0.222,
+          "ci_high": 0.46
+        },
+        "full_cluster_hit": {
+          "mean": 0.3,
+          "ci_low": 0.18,
+          "ci_high": 0.4205
+        },
+        "tokens_used": {
+          "mean": 3974.46,
+          "ci_low": 3947.8145,
+          "ci_high": 3991.182
+        },
+        "gt_full_tokens": {
+          "mean": 8875.14,
+          "ci_low": 7746.1525,
+          "ci_high": 9976.1945
+        },
+        "token_savings_pct": {
+          "mean": 0.4327,
+          "ci_low": 0.351,
+          "ci_high": 0.5038
+        }
+      }
+    },
+    "repo_map_pagerank": {
+      "2000": {
+        "cluster_recall": {
+          "mean": 0.4573,
+          "ci_low": 0.3587,
+          "ci_high": 0.5517
+        },
+        "full_cluster_hit": {
+          "mean": 0.18,
+          "ci_low": 0.08,
+          "ci_high": 0.3
+        },
+        "tokens_used": {
+          "mean": 1986.52,
+          "ci_low": 1983.358,
+          "ci_high": 1989.4805
+        },
+        "gt_full_tokens": {
+          "mean": 8618.98,
+          "ci_low": 7422.5775,
+          "ci_high": 9790.0855
+        },
+        "token_savings_pct": {
+          "mean": 0.6621,
+          "ci_low": 0.594,
+          "ci_high": 0.7241
+        }
+      },
+      "4000": {
+        "cluster_recall": {
+          "mean": 0.6263,
+          "ci_low": 0.533,
+          "ci_high": 0.719
+        },
+        "full_cluster_hit": {
+          "mean": 0.32,
+          "ci_low": 0.2,
+          "ci_high": 0.46
+        },
+        "tokens_used": {
+          "mean": 3983.34,
+          "ci_low": 3976.517,
+          "ci_high": 3988.661
+        },
+        "gt_full_tokens": {
+          "mean": 8886.64,
+          "ci_low": 7757.07,
+          "ci_high": 9986.052
+        },
+        "token_savings_pct": {
+          "mean": 0.433,
+          "ci_low": 0.3515,
+          "ci_high": 0.5039
+        }
+      }
+    },
+    "dense_snapshot": {
+      "2000": {
+        "cluster_recall": {
+          "mean": 0.465,
+          "ci_low": 0.36,
+          "ci_high": 0.5724
+        },
+        "full_cluster_hit": {
+          "mean": 0.26,
+          "ci_low": 0.14,
+          "ci_high": 0.38
+        },
+        "tokens_used": {
+          "mean": 1841.42,
+          "ci_low": 1753.143,
+          "ci_high": 1909.421
+        },
+        "gt_full_tokens": {
+          "mean": 8617.32,
+          "ci_low": 7419.2925,
+          "ci_high": 9788.644
+        },
+        "token_savings_pct": {
+          "mean": 0.6835,
+          "ci_low": 0.6161,
+          "ci_high": 0.745
+        }
+      },
+      "4000": {
+        "cluster_recall": {
+          "mean": 0.5487,
+          "ci_low": 0.4336,
+          "ci_high": 0.658
+        },
+        "full_cluster_hit": {
+          "mean": 0.34,
+          "ci_low": 0.22,
+          "ci_high": 0.48
+        },
+        "tokens_used": {
+          "mean": 3468.9,
+          "ci_low": 3208.9255,
+          "ci_high": 3669.252
+        },
+        "gt_full_tokens": {
+          "mean": 8836.5,
+          "ci_low": 7712.108,
+          "ci_high": 9947.6155
+        },
+        "token_savings_pct": {
+          "mean": 0.4855,
+          "ci_low": 0.3994,
+          "ci_high": 0.5657
+        }
+      }
+    },
+    "versionrag_flat": {
+      "2000": {
+        "cluster_recall": {
+          "mean": 0.622,
+          "ci_low": 0.5273,
+          "ci_high": 0.7103
+        },
+        "full_cluster_hit": {
+          "mean": 0.34,
+          "ci_low": 0.2,
+          "ci_high": 0.48
+        },
+        "tokens_used": {
+          "mean": 1898.04,
+          "ci_low": 1845.8785,
+          "ci_high": 1933.261
+        },
+        "gt_full_tokens": {
+          "mean": 8613.52,
+          "ci_low": 7411.663,
+          "ci_high": 9789.604
+        },
+        "token_savings_pct": {
+          "mean": 0.675,
+          "ci_low": 0.608,
+          "ci_high": 0.7371
+        }
+      },
+      "4000": {
+        "cluster_recall": {
+          "mean": 0.6873,
+          "ci_low": 0.5917,
+          "ci_high": 0.7814
+        },
+        "full_cluster_hit": {
+          "mean": 0.42,
+          "ci_low": 0.28,
+          "ci_high": 0.56
+        },
+        "tokens_used": {
+          "mean": 3822.72,
+          "ci_low": 3665.5735,
+          "ci_high": 3909.6415
+        },
+        "gt_full_tokens": {
+          "mean": 8871.64,
+          "ci_low": 7729.313,
+          "ci_high": 9970.7915
+        },
+        "token_savings_pct": {
+          "mean": 0.4519,
+          "ci_low": 0.3706,
+          "ci_high": 0.5249
+        }
+      }
+    },
+    "chrono_graph_only": {
+      "2000": {
+        "cluster_recall": {
+          "mean": 0.656,
+          "ci_low": 0.5683,
+          "ci_high": 0.7397
+        },
+        "full_cluster_hit": {
+          "mean": 0.38,
+          "ci_low": 0.26,
+          "ci_high": 0.5
+        },
+        "tokens_used": {
+          "mean": 1942.6,
+          "ci_low": 1928.739,
+          "ci_high": 1955.463
+        },
+        "gt_full_tokens": {
+          "mean": 8616.82,
+          "ci_low": 7418.271,
+          "ci_high": 9789.465
+        },
+        "token_savings_pct": {
+          "mean": 0.6688,
+          "ci_low": 0.6021,
+          "ci_high": 0.7304
+        }
+      },
+      "4000": {
+        "cluster_recall": {
+          "mean": 0.758,
+          "ci_low": 0.666,
+          "ci_high": 0.8417
+        },
+        "full_cluster_hit": {
+          "mean": 0.56,
+          "ci_low": 0.42,
+          "ci_high": 0.68
+        },
+        "tokens_used": {
+          "mean": 3875.84,
+          "ci_low": 3805.543,
+          "ci_high": 3925.193
+        },
+        "gt_full_tokens": {
+          "mean": 8869.34,
+          "ci_low": 7726.632,
+          "ci_high": 9968.3545
+        },
+        "token_savings_pct": {
+          "mean": 0.4431,
+          "ci_low": 0.3607,
+          "ci_high": 0.5134
+        }
+      }
+    },
+    "chronographrag": {
+      "2000": {
+        "cluster_recall": {
+          "mean": 0.6753,
+          "ci_low": 0.585,
+          "ci_high": 0.7633
+        },
+        "full_cluster_hit": {
+          "mean": 0.42,
+          "ci_low": 0.3,
+          "ci_high": 0.54
+        },
+        "tokens_used": {
+          "mean": 1957.96,
+          "ci_low": 1947.1385,
+          "ci_high": 1967.966
+        },
+        "gt_full_tokens": {
+          "mean": 8619.36,
+          "ci_low": 7423.3285,
+          "ci_high": 9790.447
+        },
+        "token_savings_pct": {
+          "mean": 0.667,
+          "ci_low": 0.5992,
+          "ci_high": 0.7288
+        }
+      },
+      "4000": {
+        "cluster_recall": {
+          "mean": 0.754,
+          "ci_low": 0.658,
+          "ci_high": 0.8387
+        },
+        "full_cluster_hit": {
+          "mean": 0.56,
+          "ci_low": 0.44,
+          "ci_high": 0.68
+        },
+        "tokens_used": {
+          "mean": 3916.76,
+          "ci_low": 3877.3395,
+          "ci_high": 3943.1255
+        },
+        "gt_full_tokens": {
+          "mean": 8871.4,
+          "ci_low": 7728.7205,
+          "ci_high": 9972.6435
+        },
+        "token_savings_pct": {
+          "mean": 0.4391,
+          "ci_low": 0.3568,
+          "ci_high": 0.5094
+        }
+      }
+    }
+  },
+  "hot_cache": {
+    "cold_latency_ms": {
+      "mean": 2018.2395,
+      "ci_low": 1043.182,
+      "ci_high": 3382.5451
+    },
+    "warm_latency_ms": {
+      "mean": 42.1829,
+      "ci_low": 41.5743,
+      "ci_high": 42.916
+    },
+    "speedup_x": 47.84,
+    "chunk_hits": 596,
+    "chunk_misses": 3621,
+    "blob_hits": 3396,
+    "blob_misses": 821,
+    "query_hits": 40,
+    "query_misses": 20,
+    "overall_hit_rate": 0.4747,
+    "cached_chunks_in_ram": 2048,
+    "served_tokens": 117996,
+    "full_file_equiv_tokens": 977364,
+    "tokens_saved": 859368,
+    "token_savings_pct": 87.93,
+    "top_hot_chunks": [
+      {
+        "content_hash": "7539488a8652",
+        "symbol_name": "Group.group",
+        "access_count": 16
+      },
+      {
+        "content_hash": "e6e1c1ea17b6",
+        "symbol_name": "Group.command",
+        "access_count": 16
+      },
+      {
+        "content_hash": "e29d56868cb7",
+        "symbol_name": "BaseClient.event_hooks",
+        "access_count": 14
+      },
+      {
+        "content_hash": "c1156733c478",
+        "symbol_name": "Group.group",
+        "access_count": 13
+      },
+      {
+        "content_hash": "c4d77b2d21da",
+        "symbol_name": "Group.command",
+        "access_count": 13
+      },
+      {
+        "content_hash": "da19c4022411",
+        "symbol_name": "progressbar",
+        "access_count": 12
+      },
+      {
+        "content_hash": "b77fad59746f",
+        "symbol_name": "Response.encoding",
+        "access_count": 12
+      },
+      {
+        "content_hash": "43707f88e659",
+        "symbol_name": "progressbar",
+        "access_count": 11
+      },
+      {
+        "content_hash": "706b41d6d720",
+        "symbol_name": "RequestEncodingMixin._encode_params",
+        "access_count": 11
+      },
+      {
+        "content_hash": "6ce66a189358",
+        "symbol_name": "RequestEncodingMixin._encode_params",
+        "access_count": 11
+      }
+    ]
+  },
+  "elapsed_sec": 1399.25
+}

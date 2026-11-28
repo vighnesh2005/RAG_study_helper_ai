@@ -28,9 +28,9 @@
         "ci_high": 0.0
       },
       "judge_correct": {
-        "mean": 0.0625,
+        "mean": 0.0,
         "ci_low": 0.0,
-        "ci_high": 0.1891
+        "ci_high": 0.0
       },
       "tokens_sent": {
         "mean": 1883.1875,
@@ -38,7 +38,7 @@
         "ci_high": 1948.5703
       }
     },
-    "versionrag": {
+    "chronographrag": {
       "det_correct": {
         "mean": 0.5,
         "ci_low": 0.25,
@@ -50,11 +50,11 @@
         "ci_high": 0.8125
       },
       "tokens_sent": {
-        "mean": 1976.5,
-        "ci_low": 1964.0625,
-        "ci_high": 1987.6906
+        "mean": 1979.0625,
+        "ci_low": 1961.3125,
+        "ci_high": 1991.8156
       }
     }
   },
-  "elapsed_sec": 1082.11
+  "elapsed_sec": 710.73
 }

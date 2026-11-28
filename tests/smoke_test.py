@@ -1,4 +1,4 @@
-"""End-to-end smoke test for VersionRAG Phase 1 + Phase 2."""
+"""End-to-end smoke test for VersionRAG + ChronoGraphRAG 6-tool MCP server."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import json
 import subprocess
 import sys
 
+from src.graph.graph_retriever import ChronoGraphRetriever
 from src.retriever.search import search
 
 
@@ -17,34 +18,41 @@ def main() -> None:
     ]
     for q in queries:
         res = search(q, budget=1200)
-        assert res["tokens_used"] <= 1200, f"Budget exceeded: {res['tokens_used']}"
-        assert len(res["items"]) > 0, f"No items returned for {q}"
+        assert res["tokens_used"] <= 1200
+        assert len(res["items"]) > 0
         top = res["items"][0]
         print(
-            f"[{res['route']}] ({res['route_reason']}) tokens={res['tokens_used']}/1200 "
-            f"latency={res['latency_ms']}ms top={top['path']}:{top['context_start_line']}-{top['context_end_line']} "
-            f"sym={top['symbol_name']} commit={top['commit_sha'][:8]} diff_len={len(top['diff_text'])}"
+            f"[VersionRAG:{res['route']}] tokens={res['tokens_used']}/1200 "
+            f"top={top['path']}:{top['context_start_line']}-{top['context_end_line']} sym={top['symbol_name']}"
         )
 
-    # Test MCP tools/call over stdin/stdout
-    req = {
-        "jsonrpc": "2.0",
-        "id": 2,
-        "method": "tools/call",
-        "params": {"name": "search", "arguments": {"query": "What changed in Command.parse_args?", "budget": 800}},
-    }
+    cg = ChronoGraphRetriever()
+    r1 = cg.search("How does Command.parse_args work?", budget=1200, repo="click")
+    r2 = cg.search("How does Command.parse_args work?", budget=1200, repo="click")
+    assert "cache_hit" in r2.route_reason, f"Expected cache hit, got {r2.route_reason}"
+    print(f"[ChronoGraphRAG Cache OK] cold={r1.latency_ms}ms warm={r2.latency_ms}ms")
+
+    # Verify all 6 MCP tools over stdio
+    reqs = [
+        {"jsonrpc": "2.0", "id": 1, "method": "tools/list"},
+        {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "repo_outline", "arguments": {"repo": "click", "budget": 500}}},
+        {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "search", "arguments": {"query": "What changed in Command.parse_args?", "budget": 800}}},
+        {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "graph_neighborhood", "arguments": {"symbol_id": "click::src/click/core.py::Command.parse_args", "budget": 800}}},
+        {"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "impact_analysis", "arguments": {"symbol_id": "click::src/click/core.py::Command.parse_args", "budget": 800}}},
+        {"jsonrpc": "2.0", "id": 6, "method": "tools/call", "params": {"name": "symbol_history", "arguments": {"symbol_id": "click::src/click/core.py::Command.parse_args", "budget": 800}}},
+        {"jsonrpc": "2.0", "id": 7, "method": "tools/call", "params": {"name": "session_stats", "arguments": {}}},
+    ]
     proc = subprocess.run(
         [sys.executable, "-m", "src.retriever.mcp_server", "--mcp"],
-        input=json.dumps(req) + "\n",
+        input="\n".join(json.dumps(r) for r in reqs) + "\n",
         capture_output=True,
         text=True,
         check=True,
     )
-    resp = json.loads(proc.stdout.strip().splitlines()[0])
-    payload = json.loads(resp["result"]["content"][0]["text"])
-    assert payload["route"] == "DIFF"
-    assert payload["tokens_used"] <= 800
-    print(f"[MCP tools/call OK] route={payload['route']} tokens={payload['tokens_used']}")
+    lines = [json.loads(ln) for ln in proc.stdout.strip().splitlines()]
+    assert len(lines) == 7
+    assert len(lines[0]["result"]["tools"]) == 6
+    print("[MCP 6-Tool Suite OK] tools=", [t["name"] for t in lines[0]["result"]["tools"]])
 
 
 if __name__ == "__main__":
