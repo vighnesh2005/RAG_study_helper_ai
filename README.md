@@ -84,6 +84,8 @@ Add this server to your MCP client config (e.g., `mcp_config.json` / `.codex/con
 ### 5. End-to-End Local 4 GB GPU LLM Evaluation (`N=16` @ 2,000 Tokens)
 | Local SLM (Ollama) | System | Deterministic Answer (%) [95% CI] | LLM-Judge (%) [95% CI] | Avg Tokens Sent |
 | --- | --- | ---: | ---: | ---: |
+| **gemma4:e4b** | Full-File Grep / Dense | 0.0 / 0.0 | 0.0 / 0.0 | 1,964 / 1,883 |
+| **gemma4:e4b** | **ChronoGraphRAG (Ours)** | **62.5 [37.5, 87.5]** | **62.5 [37.5, 87.5]** | 1,979 |
 | **gemma3:4b** | Full-File Grep / Dense | 18.8 / 12.5 | 31.3 / 18.8 | 1,964 / 1,883 |
 | **gemma3:4b** | **ChronoGraphRAG (Ours)** | **56.3 [31.3, 81.3]** | **62.5 [37.5, 87.5]** | 1,979 |
 | **qwen3:4b** | Full-File Grep / Dense | 0.0 / 6.3 | 0.0 / 18.8 | 1,964 / 1,883 |

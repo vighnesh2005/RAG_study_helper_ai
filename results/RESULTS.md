@@ -45,6 +45,14 @@
 | ChronoGraph (+MS-MARCO) | 56.7 | 14.9 | 36.7 | 6.0 | 9.7 | 80.0 | 53.3 |
 | ChronoGraphRAG (Ours) | 73.3 | 18.9 | 46.7 | 7.7 | 12.6 | 83.3 | 63.3 |
 
+## End-to-End Local LLM Eval (gemma4:e4b, N=16)
+
+| System | Deterministic Answer (%) | LLM-Judge (%) | Avg Tokens Sent |
+| --- | ---: | ---: | ---: |
+| Full-File Grep | 0.0 | 0.0 | 1964 |
+| Dense Snapshot (HEAD) | 0.0 | 0.0 | 1883 |
+| ChronoGraphRAG (Ours) | 62.5 | 62.5 | 1979 |
+
 ## End-to-End Local LLM Eval (gemma3:4b, N=16)
 
 | System | Deterministic Answer (%) | LLM-Judge (%) | Avg Tokens Sent |
